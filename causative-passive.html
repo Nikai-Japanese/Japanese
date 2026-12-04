@@ -88,7 +88,6 @@ header{display:none}
 }
 .subpage-link-btn:hover{background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.75)}
 
-.edge-trigger{position:fixed;right:0;top:0;width:18px;height:100vh;height:100dvh;z-index:35;background:transparent}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:39;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .drawer-backdrop.open{opacity:1;visibility:visible}
 .teacher-drawer{position:fixed;z-index:40;right:0;top:0;height:100vh;height:100dvh;width:min(var(--drawer-w),calc(100vw - 36px));padding:14px;overflow-y:auto;background:#111827;border-left:1px solid var(--line);box-shadow:-18px 0 45px rgba(0,0,0,.38);transform:translateX(105%);transition:transform .26s cubic-bezier(.22,1,.36,1)}
@@ -216,7 +215,6 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 </head>
 <body>
 <div class="left-edge-trigger" id="leftEdgeTrigger" aria-hidden="true"></div>
-<div class="edge-trigger" id="edgeTrigger" aria-hidden="true"></div>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
 <aside class="left-drawer" id="leftDrawer" aria-label="設定メニュー" aria-hidden="true">
@@ -871,10 +869,7 @@ function scheduleModeDrawerClose(){
   clearTimeout(closeModeTimer);
   closeModeTimer = setTimeout(() => { if(!modeDrawerLocked) setModeDrawerState(false, false); }, 180);
 }
-$("edgeTrigger").addEventListener("mouseenter", () => setModeDrawerState(true, false));
-$("edgeTrigger").addEventListener("click", () => setModeDrawerState(true, true));
-$("teacherDrawer").addEventListener("mouseenter", () => clearTimeout(closeModeTimer));
-$("teacherDrawer").addEventListener("mouseleave", scheduleModeDrawerClose);
+
 $("drawerClose").addEventListener("click", () => setModeDrawerState(false, false));
 $("mobileModeBtn").addEventListener("click", () => setModeDrawerState(true, true));
 
