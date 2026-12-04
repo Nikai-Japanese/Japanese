@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>日本語活用ルーレット【敬語】</title>
+<title>敬語ルーレット（尊敬語・謙譲語）</title>
 <style>
 :root{
   --bg:#111827;--panel:#1f2937;--panel2:#273449;--text:#f9fafb;
   --muted:#aab6c8;--accent:#facc15;--accent2:#fb923c;--green:#34d399;
   --line:rgba(255,255,255,.12);--shadow:0 18px 45px rgba(0,0,0,.28);
-  --drawer-w:340px;--action-h:50px
+  --drawer-w:340px
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-button:focus,button:focus-visible,select:focus,select:focus-visible,input:focus,input:focus-visible,a:focus,a:focus-visible{outline:none;box-shadow:none}
+button:focus,button:focus-visible,select:focus,select:focus-visible,input:focus,input:focus-visible{outline:none;box-shadow:none}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 16px 36px;background:radial-gradient(circle at 50% 45%,#334155 0,#111827 62%);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
 button,select,input{font:inherit}
 button{cursor:pointer}
@@ -20,32 +20,6 @@ header{display:none}
 .app{width:min(960px,100%);margin:0 auto;display:block}
 .app>.panel{width:100%;padding:22px 28px}
 
-/* 一番左に置く丸い「←」矢印ボタン */
-.back-circle-btn{
-  width:var(--action-h);
-  height:var(--action-h);
-  flex:0 0 var(--action-h);
-  border-radius:999px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  text-decoration:none;
-  font-size:20px;
-  font-weight:800;
-  line-height:1;
-  color:var(--green);
-  background:rgba(255,255,255,.04);
-  border:1.5px solid rgba(52,211,153,.55);
-  transition:background .14s,border-color .14s,transform .12s,color .14s
-}
-.back-circle-btn:hover{
-  background:rgba(52,211,153,.18);
-  border-color:rgba(52,211,153,.85);
-  color:#a7f3d0
-}
-.back-circle-btn:active{transform:scale(.95)}
-
-/* スマホ用クイックバー */
 .mobile-top-bar{display:none}
 .mobile-chip{
   display:inline-flex;align-items:center;gap:6px;
@@ -54,7 +28,6 @@ header{display:none}
 }
 .mobile-chip .current-mode-badge{color:var(--accent);font-weight:700}
 
-/* 左端＝設定ドロワー、右端＝出題モードドロワー */
 .left-edge-trigger{position:fixed;left:0;top:0;width:18px;height:100vh;height:100dvh;z-index:35;background:transparent}
 .left-drawer{position:fixed;z-index:40;left:0;top:0;height:100vh;height:100dvh;width:min(var(--drawer-w),calc(100vw - 36px));padding:14px;overflow-y:auto;background:#111827;border-right:1px solid var(--line);box-shadow:18px 0 45px rgba(0,0,0,.38);transform:translateX(-105%);transition:transform .22s cubic-bezier(.22,1,.36,1)}
 .left-drawer.open{transform:translateX(0)}
@@ -103,6 +76,14 @@ header{display:none}
 .mode-item{width:100%;text-align:left;border:1px solid transparent;background:rgba(255,255,255,.03);color:var(--text);border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:600;transition:background .14s,border-color .14s,color .14s}
 .mode-item:hover{background:rgba(255,255,255,.08);border-color:var(--line)}
 .mode-item.active{background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.55);color:var(--accent)}
+.subpage-link-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;text-decoration:none;
+  border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.12);
+  color:var(--green);border-radius:10px;padding:9px 12px;
+  font-size:13.5px;font-weight:700;transition:background .14s,border-color .14s
+}
+.subpage-link-btn:hover{background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.75)}
 
 .edge-trigger{position:fixed;right:0;top:0;width:18px;height:100vh;height:100dvh;z-index:35;background:transparent}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:39;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
@@ -117,194 +98,115 @@ header{display:none}
 
 .panel{background:rgba(31,41,55,.94);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
 select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid var(--line);background:#111827;color:var(--text);outline:none}
-.wheel-area{display:flex;justify-content:center;align-items:center;padding:6px 0 10px;min-height:min(38vh,280px)}
+.wheel-area{display:flex;justify-content:center;align-items:center;padding:10px 0 12px;min-height:min(38vh,280px)}
 
 .timer-ring{
-  width:100%;
-  height:min(34vh,260px);
-  min-height:200px;
-  max-width:100%;
-  max-height:260px;
-  border-radius:30px;
-  padding:10px;
-  background:rgba(255,255,255,.08);
-  transition:border-radius .24s ease,padding .24s ease;
-  position:relative;
-  box-shadow:0 20px 50px rgba(0,0,0,.35)
+  width:100%;height:min(34vh,260px);min-height:200px;max-width:100%;max-height:260px;
+  border-radius:30px;padding:10px;background:rgba(255,255,255,.08);
+  transition:border-radius .24s ease,padding .24s ease;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.35)
 }
 .ring-svg{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:hidden;display:block}
 .ring-path{fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round}
 .wheel{
   width:100%;height:100%;border-radius:22px;
   background:radial-gradient(circle at 50% 35%,#475569,#1e293b 70%);
-  border:3px solid rgba(255,255,255,.15);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:20px 32px;position:relative;overflow:hidden;
-  z-index:1;cursor:pointer;transition:border-radius .24s ease,padding .24s ease,border-color .15s ease
+  border:3px solid rgba(255,255,255,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:20px 32px;position:relative;overflow:hidden;z-index:1;cursor:pointer;
+  transition:border-radius .24s ease,padding .24s ease,border-color .15s ease
 }
 .wheel:hover{border-color:rgba(250,204,21,.35)}
-.wheel::before{
-  content:"";position:absolute;inset:10px;border:1px dashed rgba(255,255,255,.14);
-  border-radius:16px;pointer-events:none;transition:border-radius .24s ease,inset .24s ease
+.wheel::before{content:"";position:absolute;inset:10px;border:1px dashed rgba(255,255,255,.14);border-radius:16px;pointer-events:none}
+
+.main-char{font-size:clamp(36px,6.5vw,68px);font-weight:800;line-height:1.15;z-index:1;letter-spacing:.03em;transition:transform .18s ease,font-size .18s ease}
+.main-char.mode-banner{font-size:clamp(30px,4.6vw,48px);letter-spacing:.04em;white-space:pre-line;line-height:1.25}
+
+.in-wheel-answer{
+  display:none;flex-direction:column;align-items:center;gap:4px;margin-top:8px;z-index:1;animation:inPop .18s ease-out
 }
-
-.main-char{font-size:clamp(76px,13vw,136px);font-weight:800;line-height:1.08;z-index:1;letter-spacing:.03em;white-space:nowrap;transition:transform .18s ease,font-size .18s ease}
-.main-char.mode-banner{font-size:clamp(34px,5.2vw,56px);letter-spacing:.04em;white-space:pre-line;line-height:1.25}
-.main-char.len-2{font-size:clamp(68px,11.5vw,116px)}
-.main-char.len-3{font-size:clamp(58px,9.8vw,98px)}
-.main-char.len-4{font-size:clamp(48px,8vw,80px)}
-.main-char.len-5{font-size:clamp(40px,6.6vw,64px)}
-.main-char.len-6{font-size:clamp(34px,5.4vw,52px)}
-
+.in-wheel-answer.visible{display:flex}
 @keyframes inPop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.status{color:var(--muted);font-size:14px;min-height:16px;text-align:center}
+.in-romaji{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:clamp(18px,2.7vw,28px);font-weight:800;color:var(--accent);letter-spacing:.03em;line-height:1.2
+}
+.in-romaji.hidden{display:none}
+.in-extra{font-size:clamp(14px,1.9vw,19px);font-weight:600;color:#e2e8f0;line-height:1.35}
+.wheel.has-answer .main-char:not(.mode-banner){transform:translateY(-2px);font-size:clamp(32px,5.4vw,56px)}
 
-.actions{
-  display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;
-  gap:16px;width:100%;margin:10px auto 6px
-}
-.btn{
-  flex:0 0 auto;border:0;border-radius:12px;padding:13px 26px;
-  min-height:var(--action-h);font-weight:750;font-size:15px;
-  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
-  transition:transform .12s,filter .12s,background .15s,border-color .15s,color .15s
-}
+.status{color:var(--muted);font-size:14px;min-height:16px;text-align:center}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(120px,180px));gap:14px;justify-content:center;margin:10px auto 6px;max-width:560px}
+.btn{width:100%;height:50px;padding:0 14px;border-radius:12px;font-weight:750;font-size:15px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,filter .12s,background .15s,border-color .15s,color .15s}
 .btn:active{transform:scale(.97)}
-.btn-primary{background:var(--accent);color:#1f2937}
+.btn-primary{border:0;background:var(--accent);color:#1f2937}
 .btn-pause{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
 .btn-pause.active{background:rgba(251,146,60,.18);border-color:rgba(251,146,60,.65);color:var(--accent2)}
 .btn-quiet{background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--line)}
 
-/* 十字（上：肯定／下：否定／左：過去／右：非過去） */
-.cross-matrix-box{
-  display:none;margin-top:20px;padding:18px 22px;border-radius:18px;
-  background:rgba(17,24,39,.78);border:1px solid var(--line)
-}
-.cross-matrix-box.visible{display:block}
-.cross-header{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-bottom:12px;flex-wrap:wrap
-}
-.cross-title{font-size:17px;font-weight:800;color:var(--accent)}
-.cross-note{font-size:13.5px;color:var(--muted);font-weight:600}
-.cross-layout{
-  display:grid;grid-template-columns:72px minmax(0,1fr) 72px;
-  grid-template-rows:34px minmax(0,1fr) 34px;
-  align-items:center;justify-items:center;gap:8px
-}
-.axis-label{
-  font-size:13.5px;font-weight:800;letter-spacing:.04em;
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.06);white-space:nowrap
-}
-.axis-top{grid-column:2;grid-row:1;color:var(--green);border:1px solid rgba(52,211,153,.35)}
-.axis-bottom{grid-column:2;grid-row:3;color:#fca5a5;border:1px solid rgba(252,165,165,.35)}
-.axis-left{grid-column:1;grid-row:2;color:#93c5fd;border:1px solid rgba(147,197,253,.35)}
-.axis-right{grid-column:3;grid-row:2;color:var(--accent);border:1px solid rgba(250,204,21,.35)}
-
-.cross-grid{
-  grid-column:2;grid-row:2;width:100%;display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));position:relative;
-  border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.18);
-  background:rgba(30,41,59,.75)
-}
-.cross-grid::before{
-  content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;
-  background:rgba(250,204,21,.45);transform:translateX(-50%);pointer-events:none;z-index:2
-}
-.cross-grid::after{
-  content:"";position:absolute;top:50%;left:0;right:0;height:2px;
-  background:rgba(250,204,21,.45);transform:translateY(-50%);pointer-events:none;z-index:2
-}
-.cross-cell{
-  min-height:104px;padding:14px 16px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;gap:6px;position:relative;z-index:1
-}
-.cross-tag{font-size:12px;font-weight:700;color:var(--muted)}
-.cross-val{font-size:clamp(20px,2.5vw,28px);font-weight:800;color:var(--text);line-height:1.35}
-.cross-val.hidden-ans{color:var(--accent);font-size:clamp(24px,3vw,32px)}
-.cross-val.revealed-ans{color:var(--green)}
-
-/* 下部例文エリア */
 .example-box{
   display:none;margin-top:20px;padding:18px 22px;border-radius:18px;
   background:rgba(17,24,39,.78);border:1px solid var(--line)
 }
 .example-box.visible{display:block}
-.example-head{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-bottom:14px;flex-wrap:wrap
-}
+.example-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .example-title{font-size:18px;font-weight:800;color:var(--accent)}
 .example-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .example-reveal-btn{
   border:1px solid rgba(250,204,21,.55);background:rgba(250,204,21,.16);
   color:var(--accent);border-radius:10px;padding:8px 16px;font-size:15px;font-weight:800
 }
-.example-reveal-btn.next-step{
-  border-color:rgba(96,165,250,.65);background:rgba(59,130,246,.2);color:#93c5fd
-}
-.example-reveal-btn.shown{
-  border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.16);color:var(--green)
-}
-.example-reset-btn{
-  border:1px solid var(--line);background:rgba(255,255,255,.05);
-  color:var(--muted);border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:700
-}
+.example-reveal-btn.next-step{border-color:rgba(96,165,250,.65);background:rgba(59,130,246,.2);color:#93c5fd}
+.example-reveal-btn.shown{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.16);color:var(--green)}
+.example-reset-btn{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:700}
 .example-reset-btn:hover{color:var(--text);background:rgba(255,255,255,.1)}
 .example-list{display:grid;gap:12px}
 .example-item{
   padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.1);font-size:clamp(20px,2.4vw,26px);
-  font-weight:700;line-height:1.65;letter-spacing:.02em;animation:inPop .18s ease-out
+  border:1px solid rgba(255,255,255,.1);font-size:clamp(19px,2.2vw,24px);font-weight:700;line-height:1.65;animation:inPop .18s ease-out
 }
-.example-blank{display:inline;padding:0 2px;font-weight:800;color:var(--accent)}
-.example-blank.answered{color:var(--green)}
+.kana-word-answer{margin-left:10px;font-size:clamp(15px,1.8vw,20px);font-weight:700;color:var(--green)}
 
 .settings-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .settings-head h2{margin:0!important}
+.bulk-btn{border:1px solid var(--line);background:#273449;color:var(--accent);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;transition:.15s}
+.bulk-btn:hover{filter:brightness(1.12)}
+.bulk-btn.all-off{color:#cbd5e1}
 .settings h2{font-size:18px;margin:0 0 14px}
 .setting-group{padding:10px 0;border-bottom:1px solid var(--line)}
 .setting-group:last-child{border-bottom:0}
 .setting-title{font-size:13px;color:var(--muted);margin-bottom:9px}
+.toggle-list{display:grid;gap:10px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.switch{appearance:none;width:44px;height:25px;border-radius:99px;background:#475569;position:relative;outline:none;cursor:pointer;transition:.2s;flex:none}
+.switch::after{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
+.switch:checked{background:#d4a900}
+.switch:checked::after{transform:translateX(19px)}
 
 @media(max-width:768px){
-  :root{--action-h:42px}
   body{padding:10px 8px 24px;align-items:flex-start}
   .app{width:100%}
   .app>.panel{padding:14px 14px 18px;border-radius:20px}
   .mobile-top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-  .mobile-chip{
-    padding:7px 12px;font-size:12.5px;min-height:36px;max-width:74%;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap
-  }
+  .mobile-chip{padding:7px 12px;font-size:12.5px;min-height:36px;max-width:74%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mobile-chip .current-mode-badge{overflow:hidden;text-overflow:ellipsis}
   .wheel-area{padding:6px 0 8px;min-height:auto}
   .timer-ring{width:100%;height:min(28vh,220px);min-height:176px;max-height:220px;border-radius:24px;padding:8px}
   .wheel{border-radius:18px;padding:14px 16px}
   .wheel::before{inset:8px;border-radius:12px}
-  .main-char{font-size:clamp(56px,15vw,92px)}
-  .main-char.mode-banner{font-size:clamp(26px,6.8vw,40px)}
-  .main-char.len-2{font-size:clamp(48px,13vw,78px)}
-  .main-char.len-3{font-size:clamp(42px,11vw,66px)}
-  .main-char.len-4{font-size:clamp(35px,9.2vw,54px)}
-  .main-char.len-5{font-size:clamp(30px,7.8vw,46px)}
-  .main-char.len-6{font-size:clamp(26px,6.5vw,38px)}
+  .main-char{font-size:clamp(28px,7.5vw,44px)}
+  .main-char.mode-banner{font-size:clamp(24px,6.2vw,36px)}
+  .in-wheel-answer{margin-top:4px;gap:2px}
+  .in-romaji{font-size:clamp(15px,4.2vw,20px)}
+  .in-extra{font-size:12px}
+  .wheel.has-answer .main-char:not(.mode-banner){font-size:clamp(24px,6.5vw,38px)}
   .status{min-height:14px;font-size:12.5px}
-  .actions{flex-wrap:nowrap;gap:8px;margin:6px auto 0;max-width:100%}
-  .back-circle-btn{font-size:17px}
-  .btn{padding:10px 12px;font-size:12.5px;border-radius:11px}
-  .cross-matrix-box{padding:14px 10px}
-  .cross-layout{grid-template-columns:56px minmax(0,1fr) 64px;grid-template-rows:30px minmax(0,1fr) 30px;gap:5px}
-  .axis-label{font-size:11.5px;padding:3px 6px}
-  .cross-cell{min-height:84px;padding:10px 8px}
-  .cross-val{font-size:17px}
-  .cross-val.hidden-ans{font-size:22px}
+  .actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px auto 0;max-width:100%}
+  .btn{height:46px;font-size:13px;padding:0 6px;border-radius:12px}
   .example-box{padding:14px}
   .example-title{font-size:16px}
   .example-reveal-btn{font-size:13.5px;padding:6px 12px}
   .example-reset-btn{font-size:12.5px;padding:6px 10px}
   .example-item{padding:12px 14px;font-size:18px;line-height:1.6}
+  .kana-word-answer{display:block;margin-left:0;margin-top:4px;font-size:14.5px}
   .left-drawer,.teacher-drawer{padding:12px;width:min(320px,calc(100vw - 24px))}
 }
 </style>
@@ -318,7 +220,8 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
   <div class="drawer-head"><strong>設定</strong><button class="drawer-close" id="leftDrawerClose" type="button">閉じる ✕</button></div>
   <section class="panel settings">
     <div class="settings-head">
-      <h2>時間の設定</h2>
+      <h2>表示・音・時間の設定</h2>
+      <button class="bulk-btn" id="bulkToggleBtn" type="button">すべてON</button>
     </div>
     <div class="setting-group">
       <div class="setting-title">制限時間</div>
@@ -332,6 +235,14 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
         </select>
       </div>
     </div>
+    <div class="setting-group">
+      <div class="setting-title">補助表示</div>
+      <div class="toggle-list">
+        <label class="toggle">ローマ字を表示する<input class="switch" type="checkbox" id="showRomaji"></label>
+        <label class="toggle">英語を表示する<input class="switch" type="checkbox" id="showEnglish"></label>
+        <label class="toggle">中国語（繁体字）を表示する<input class="switch" type="checkbox" id="showChinese"></label>
+      </div>
+    </div>
   </section>
 </aside>
 
@@ -341,7 +252,7 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
       <button class="mobile-chip" id="mobileSettingsBtn" type="button">設定</button>
       <button class="mobile-chip" id="mobileModeBtn" type="button">
         <span>モード:</span>
-        <span class="current-mode-badge" id="mobileModeLabel">敬語①：（ら）れる形</span>
+        <span class="current-mode-badge" id="mobileModeLabel">① 可能動詞化（少数精鋭）</span>
       </button>
     </div>
 
@@ -350,68 +261,38 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
         <svg class="ring-svg" id="ringSvg" aria-hidden="true">
           <path class="ring-path" id="ringPath" d=""></path>
         </svg>
-        <div class="wheel" id="wheelBox" title="クリック／タップで十字表の答えを表示・非表示">
-          <div class="main-char mode-banner" id="mainChar">敬語①：
-（ら）れる形</div>
+        <div class="wheel" id="wheelBox" title="クリック／タップで答えの表示・非表示を切り替え">
+          <div class="main-char mode-banner" id="mainChar">① 可能動詞化\n（少数精鋭）</div>
+          <div class="in-wheel-answer" id="inWheelAnswer">
+            <div class="in-romaji" id="inRomaji"></div>
+            <div class="in-extra" id="inExtra"></div>
+          </div>
         </div>
       </div>
     </div>
     <div class="status" id="status" aria-live="polite"></div>
     <div class="actions">
-      <a class="back-circle-btn" href="./index.html" aria-label="メインページに戻る" title="メインページに戻る">←</a>
       <button class="btn btn-primary" id="startBtn">▶ スタート</button>
       <button class="btn btn-pause" id="pauseBtn" type="button">❚❚ 一時停止</button>
       <button class="btn btn-quiet" id="resetBtn">リセット</button>
     </div>
 
-    <!-- 十字（上：肯定／下：否定／左：過去／右：非過去） -->
-    <section class="cross-matrix-box" id="crossMatrixBox" aria-label="時制・肯定否定の十字表">
-      <div class="cross-header">
-        <div class="cross-title" id="crossTitle"></div>
-        <div class="cross-note" id="crossNote"></div>
-      </div>
-      <div class="cross-layout">
-        <div class="axis-label axis-top">▲ 肯定</div>
-        <div class="axis-label axis-left">◀ 過去</div>
-        <div class="cross-grid">
-          <div class="cross-cell">
-            <div class="cross-tag">過去 × 肯定</div>
-            <div class="cross-val hidden-ans" id="cellPastPos">？</div>
-          </div>
-          <div class="cross-cell">
-            <div class="cross-tag">非過去 × 肯定</div>
-            <div class="cross-val hidden-ans" id="cellFuturePos">？</div>
-          </div>
-          <div class="cross-cell">
-            <div class="cross-tag">過去 × 否定</div>
-            <div class="cross-val hidden-ans" id="cellPastNeg">？</div>
-          </div>
-          <div class="cross-cell">
-            <div class="cross-tag">非過去 × 否定</div>
-            <div class="cross-val hidden-ans" id="cellFutureNeg">？</div>
-          </div>
-        </div>
-        <div class="axis-label axis-right">非過去 ▶</div>
-        <div class="axis-label axis-bottom">▼ 否定</div>
-      </div>
-    </section>
-
-    <section class="example-box" id="exampleBox" aria-label="例文練習カード">
+    <section class="example-box" id="exampleBox" aria-label="敬語変換ステップ">
       <div class="example-head">
-        <div class="example-title" id="exampleBoxTitle">例文を考えましょう（1/3）</div>
+        <div class="example-title" id="exampleBoxTitle">敬語変換ステップ（1/3）</div>
         <div class="example-controls">
           <button class="example-reveal-btn" id="exampleRevealBtn" type="button">答えを見る</button>
-          <button class="example-reset-btn" id="exampleResetBtn" type="button">1問目から</button>
+          <button class="example-reset-btn" id="exampleResetBtn" type="button">1段階目から</button>
         </div>
       </div>
       <div class="example-list" id="exampleList"></div>
     </section>
   </section>
 
-  <aside class="teacher-drawer" id="teacherDrawer" aria-label="敬語モードメニュー" aria-hidden="true">
-    <div class="drawer-head"><strong>敬語モード</strong><button class="drawer-close" id="drawerClose" type="button">閉じる ✕</button></div>
+  <aside class="teacher-drawer" id="teacherDrawer" aria-label="出題モードメニュー" aria-hidden="true">
+    <div class="drawer-head"><strong>出題モード（敬語）</strong><button class="drawer-close" id="drawerClose" type="button">閉じる ✕</button></div>
     <div class="search-box">
-      <input class="search-input" id="modeSearchInput" type="search" placeholder="敬語・変化・例文を検索..." aria-label="敬語・変化・例文を検索" autocomplete="off">
+      <input class="search-input" id="modeSearchInput" type="search" placeholder="動詞・尊敬語・謙譲語を検索..." aria-label="動詞・尊敬語・謙譲語を検索" autocomplete="off">
       <div class="search-results" id="searchResults"></div>
     </div>
     <div id="modeMenuContainer"></div>
@@ -419,188 +300,298 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 </main>
 
 <script>
+const SUBPAGES = [
+  {
+    beforeGroup: "ページ移動",
+    label: "メインルーレットに戻る",
+    href: "./index.html"
+  }
+];
+
 const modeSections = [
   {
-    label: "敬語",
+    label: "ページ移動",
+    items: []
+  },
+  {
+    label: "尊敬語（3パターン）",
     items: [
-      { value: "keigo_reru", text: "敬語①：（ら）れる形" },
-      { value: "keigo_onaru", text: "敬語②：お／ご〜になる" },
-      { value: "keigo_special", text: "敬語③：特別敬語" },
-      { value: "keigo_random", text: "ランダム" }
+      { value: "sonkei_kano", text: "① 可能動詞にする方法" },
+      { value: "sonkei_o", text: "② 「お〜になる」形（網羅）" },
+      { value: "sonkei_special", text: "③ 特別尊敬語（全部網羅）" }
+    ]
+  },
+  {
+    label: "謙譲語",
+    items: [
+      { value: "kenjo_special", text: "特別謙譲語（全部網羅）" }
     ]
   }
 ];
 
-/* データ要素順:
-   [基本形, { pastPos, futurePos, pastNeg, futureNeg }, ルール補足, 例文3つ配列 [前文, 空欄の答え, 後文]] */
-const data = {
-  keigo_reru: [
-    [
-      "行く",
-      { pastPos: "行かれました", futurePos: "行かれます", pastNeg: "行かれませんでした", futureNeg: "行かれません" },
-      "敬語①：ない形の「ない」をとって ＋ れます",
-      [
-        ["しゃちょう は もう かいしゃ へ ","行かれました"," か？"],
-        ["せんせい は きょう かいぎ に ","行かれない"," そうです。"],
-        ["らいしゅう の しゅちょう には ぶちょう も ","行かれます","。"]
-      ]
-    ],
-    [
-      "書く",
-      { pastPos: "書かれました", futurePos: "書かれます", pastNeg: "書かれませんでした", futureNeg: "書かれません" },
-      "敬語①：ない形の「ない」をとって ＋ れます",
-      [
-        ["この ほん は ゆうめいな せんせい が ","書かれた"," もの です。"],
-        ["まだ すいせんじょう は ","書かれていません","。"],
-        ["ここに おなまえ を ","書かれて"," ください。"]
-      ]
-    ],
-    [
-      "読む",
-      { pastPos: "読まれました", futurePos: "読まれます", pastNeg: "読まれませんでした", futureNeg: "読まれません" },
-      "敬語①：ない形の「ない」をとって ＋ れます",
-      [
-        ["ぶちょう は その しりょう を もう ","読まれました"," か？"],
-        ["まだ ニュース は ","読まれていない"," ようです。"],
-        ["あとで メール を かならず ","読まれて"," くださいね。"]
-      ]
-    ],
-    [
-      "食べる",
-      { pastPos: "食べられました", futurePos: "食べられます", pastNeg: "食べられませんでした", futureNeg: "食べられません" },
-      "敬語①：第2グループは 〜る → 〜られる",
-      [
-        ["おきゃくさま は もう りょうり を ","食べられました"," か？"],
-        ["せんせい は あさごはん を あまり ","食べられない"," そうです。"],
-        ["ぜひ こちら の デザート も ","食べられて"," みてください。"]
-      ]
-    ],
-    [
-      "見る",
-      { pastPos: "見られました", futurePos: "見られます", pastNeg: "見られませんでした", futureNeg: "見られません" },
-      "敬語①：第2グループは 〜る → 〜られる",
-      [
-        ["しゃちょう は その ほうこくしょ を ","見られました"," か？"],
-        ["まだ 写真 は ","見られていません","。"],
-        ["もし よろしければ こちら も ","見られて"," ください。"]
-      ]
-    ]
-  ],
-  keigo_onaru: [
-    [
-      "帰る",
-      { pastPos: "お帰りになりました", futurePos: "お帰りになります", pastNeg: "お帰りになりませんでした", futureNeg: "お帰りになりません" },
-      "敬語②：お ＋ ます形 ＋ になる",
-      [
-        ["ぶちょう は もう ","お帰りになりました"," か？"],
-        ["きょう は まだ ","お帰りになっていません","。"],
-        ["おつかれさまでした。どうぞ おきをつけて ","お帰りになって"," ください。"]
-      ]
-    ],
-    [
-      "待つ",
-      { pastPos: "お待ちになりました", futurePos: "お待ちになります", pastNeg: "お待ちになりませんでした", futureNeg: "お待ちになりません" },
-      "敬語②：お ＋ ます形 ＋ になる",
-      [
-        ["おきゃくさま は ロビー で ","お待ちになっています","。"],
-        ["ながい あいだ ","お待ちになりませんでした"," か？"],
-        ["もう しばらく こちら で ","お待ちになって"," ください。"]
-      ]
-    ],
-    [
-      "使う",
-      { pastPos: "お使いになりました", futurePos: "お使いになります", pastNeg: "お使いになりませんでした", futureNeg: "お使いになりません" },
-      "敬語②：お ＋ ます形 ＋ になる",
-      [
-        ["せんせい は いつも この じしょ を ","お使いになります","。"],
-        ["きのう は まだ ","お使いになっていませんでした","。"],
-        ["こちら の ペン を ","お使いになって"," ください。"]
-      ]
-    ],
-    [
-      "連絡する",
-      { pastPos: "ご連絡になりました", futurePos: "ご連絡になります", pastNeg: "ご連絡になりませんでした", futureNeg: "ご連絡になりません" },
-      "敬語②：ご ＋ 漢語2文字 ＋ になる",
-      [
-        ["せんせい から もう ","ご連絡になりました"," か？"],
-        ["まだ わたし に は ","ご連絡になっていません","。"],
-        ["つきましたら ひとこと ","ご連絡になって"," ください。"]
-      ]
-    ],
-    [
-      "説明する",
-      { pastPos: "ご説明になりました", futurePos: "ご説明になります", pastNeg: "ご説明になりませんでした", futureNeg: "ご説明になりません" },
-      "敬語②：ご ＋ 漢語2文字 ＋ になる",
-      [
-        ["かいぎ で ぶちょう が くわしく ","ご説明になりました","。"],
-        ["その てん は まだ ","ご説明になっていません","。"],
-        ["わかりにくい ところ が あれば また ","ご説明になります","。"]
-      ]
-    ]
-  ],
-  keigo_special: [
-    [
-      "行く・来る・いる",
-      { pastPos: "いらっしゃいました", futurePos: "いらっしゃいます", pastNeg: "いらっしゃいませんでした", futureNeg: "いらっしゃいません" },
-      "敬語③：いらっしゃる（行く・来る・いる の 尊敬語）",
-      [
-        ["しゃちょう は きょう かいしゃ に ","いらっしゃいます"," か？"],
-        ["せんせい は きのう こちら に ","いらっしゃいませんでした","。"],
-        ["あした は なんじごろ ","いらっしゃいます"," か？"]
-      ]
-    ],
-    [
-      "言う",
-      { pastPos: "おっしゃいました", futurePos: "おっしゃいます", pastNeg: "おっしゃいませんでした", futureNeg: "おっしゃいません" },
-      "敬語③：おっしゃる（言う の 尊敬語）",
-      [
-        ["せんせい が そう ","おっしゃいました","。"],
-        ["ぶちょう は まだ なにも ","おっしゃっていません","。"],
-        ["なん と ","おっしゃいました"," か？"]
-      ]
-    ],
-    [
-      "する",
-      { pastPos: "なさいました", futurePos: "なさいます", pastNeg: "なさいませんでした", futureNeg: "なさいません" },
-      "敬語③：なさる（する の 尊敬語）",
-      [
-        ["やすみのひ は なに を ","なさいます"," か？"],
-        ["きのう は どこ も おでかけ に ","なりませんでした","。"],
-        ["どうぞ ゆっくり やすみ に ","なって"," ください。"]
-      ]
-    ],
-    [
-      "くれる",
-      { pastPos: "くださいました", futurePos: "くださいます", pastNeg: "くださいませんでした", futureNeg: "くださいません" },
-      "敬語③：くださる（くれる の 尊敬語）",
-      [
-        ["せんせい が この ほん を ","くださいました","。"],
-        ["まだ へんじ を ","くださっていません","。"],
-        ["アドバイス を ","くださって"," ありがとう ございます。"]
-      ]
-    ],
-    [
-      "食べる・飲む",
-      { pastPos: "召し上がりました", futurePos: "召し上がります", pastNeg: "召し上がりませんでした", futureNeg: "召し上がりません" },
-      "敬語③：召し上がる（食べる・飲む の 尊敬語）",
-      [
-        ["おきゃくさま は もう コーヒー を ","召し上がりました"," か？"],
-        ["せんせい は おさけ を あまり ","召し上がりません","。"],
-        ["あたたかい うち に どうぞ ","召し上がって"," ください。"]
-      ]
-    ]
-  ]
-};
-
-data.keigo_random = [
-  ...data.keigo_reru,
-  ...data.keigo_onaru,
-  ...data.keigo_special
+/* ① 可能動詞にする方法：既習前提なので例は少数精鋭 */
+const SONKEI_KANO_DATA = [
+  ["書く → 書ける","kakeru (sonkei)","can write / respect form","能寫／尊敬用法", [
+    ["パターン","1類動詞の可能動詞化（う段→え段＋る）"],
+    ["尊敬の表現","せんせいは かんじが よめる／かかれる（文脈で尊敬）"],
+    ["例文","ぶちょうは もう おかえりに なれますか。"]
+  ]],
+  ["読む → 読める","yomeru (sonkei)","can read / respect form","能讀／尊敬用法", [
+    ["パターン","1類動詞（む→める）からの転用"],
+    ["尊敬の表現","しゃちょうは えいごの しょるいも よめます。"],
+    ["例文","せんせいは この ほんを もう よまれましたか。"]
+  ]],
+  ["話す → 話せる","hanaseru (sonkei)","can speak / respect form","會說／尊敬用法", [
+    ["パターン","1類動詞（す→せる）からの転用"],
+    ["尊敬の表現","かいちょうは にほんごが じょうずに はなせます。"],
+    ["例文","ゲストは ゆっくり はなされます。"]
+  ]],
+  ["待つ → 待てる","materu (sonkei)","can wait / respect form","能等／尊敬用法", [
+    ["パターン","1類動詞（つ→てる）からの転用"],
+    ["尊敬の表現","もう すこし まって いただけますか。"],
+    ["例文","しょうしょう おまち ください。"]
+  ]]
 ];
 
+/* ② 「お〜になる」形：対象になる動詞をなるべく網羅 */
+const SONKEI_O_DATA = [
+  ["待つ → お待ちになる","omachi ni naru","wait (respectful)","等候（尊敬語）", [
+    ["作り方","お ＋ ます形（待ち）＋ になる"],
+    ["注意","「お＋読みもの＋になる」など長すぎる語やサ変動詞は×"],
+    ["例文","きょうは かいぎしつで おまちに なります。"]
+  ]],
+  ["使う → お使いになる","otsukai ni naru","use (respectful)","使用（尊敬語）", [
+    ["作り方","お ＋ ます形（使い）＋ になる"],
+    ["ポイント","「つかう」→「つかい」＋「お〜になる」"],
+    ["例文","せんせいは いつも この パソコンを おつかいに なります。"]
+  ]],
+  ["書く → お書きになる","okaki ni naru","write (respectful)","書寫（尊敬語）", [
+    ["作り方","お ＋ ます形（書き）＋ になる"],
+    ["ポイント","「かく」→「かき」＋「お〜になる」"],
+    ["例文","ぶちょうが さいごに サインを おかきに なりました。"]
+  ]],
+  ["読む → お読みになる","oyomi ni naru","read (respectful)","閱讀（尊敬語）", [
+    ["作り方","お ＋ ます形（読み）＋ になる"],
+    ["ポイント","「よむ」→「よみ」＋「お〜になる」"],
+    ["例文","しゃちょうは まいあさ しんぶんを およみに なります。"]
+  ]],
+  ["話す → お話しになる","ohanashi ni naru","speak / talk (respectful)","說話；交談（尊敬語）", [
+    ["作り方","お ＋ ます形（話し）＋ になる"],
+    ["ポイント","「はなす」→「はなし」＋「お〜になる」"],
+    ["例文","せんせいが じっくりの おはなしに なりました。"]
+  ]],
+  ["帰る → お帰りになる","okaeri ni naru","go home / return (respectful)","回去；返回（尊敬語）", [
+    ["作り方","お ＋ ます形（帰り）＋ になる"],
+    ["ポイント","「かえる」→「かえり」＋「お〜になる」"],
+    ["例文","ぶちょうは もう おかえりに なりました。"]
+  ]],
+  ["休む → お休みになる","oyasumi ni naru","rest / take off (respectful)","休息；請假（尊敬語）", [
+    ["作り方","お ＋ ます形（休み）＋ になる"],
+    ["ポイント","「やすむ」→「やすみ」＋「お〜になる」"],
+    ["例文","きょうは せんせいが おやすみに なります。"]
+  ]],
+  ["急ぐ → お急ぎになる","oisogi ni naru","hurry (respectful)","趕快；著急（尊敬語）", [
+    ["作り方","お ＋ ます形（急ぎ）＋ になる"],
+    ["ポイント","「いそぐ」→「いそぎ」＋「お〜になる」"],
+    ["例文","どうぞ おいそぎに ならないで ください。"]
+  ]],
+  ["着る → お召しになる","omeshi ni naru","wear / put on (respectful)","穿；戴（尊敬語）", [
+    ["作り方","お ＋ 召し（着るの尊敬・お〜になる形）"],
+    ["ポイント","「きる」→「おめしになる」が定番"],
+    ["例文","きょうは とても すてきな スーツを おめしに なっています。"]
+  ]],
+  ["持つ → お持ちになる","omochi ni naru","hold / bring (respectful)","拿著；攜帶（尊敬語）", [
+    ["作り方","お ＋ ます形（持ち）＋ になる"],
+    ["ポイント","「もつ」→「もち」＋「お〜になる」"],
+    ["例文","あたらしい パンフレットを おもちに なりましたか。"]
+  ]],
+  ["乗る → お乗りになる","onori ni naru","ride / board (respectful)","搭乘（尊敬語）", [
+    ["作り方","お ＋ ます形（乗り）＋ になる"],
+    ["ポイント","「のる」→「のり」＋「お〜になる」"],
+    ["例文","しゃちょうは どの でんしゃに おのりに なりますか。"]
+  ]],
+  ["作る → お作りになる","otsukuri ni naru","make (respectful)","製作；烹調（尊敬語）", [
+    ["作り方","お ＋ ます形（作り）＋ になる"],
+    ["ポイント","「つくる」→「つくり」＋「お〜になる」"],
+    ["例文","せんせいが りょうりを おつくりに なりました。"]
+  ]],
+  ["調べる → お調べになる","oshirabe ni naru","check / investigate (respectful)","調查；查詢（尊敬語）", [
+    ["作り方","お ＋ ます形（調べ）＋ になる"],
+    ["ポイント","「しらべる」→「しらべ」＋「お〜になる」"],
+    ["例文","もう いちど しりょうを おしらべに なりますか。"]
+  ]],
+  ["教える → お教えになる","oshie ni naru","teach (respectful)","教導；告知（尊敬語）", [
+    ["作り方","お ＋ ます形（教え）＋ になる"],
+    ["ポイント","「おしえる」→「おしえ」＋「お〜になる」"],
+    ["例文","せんせいが むずかしい てんを おしえに なりました。"]
+  ]],
+  ["開ける → お開けになる","oake ni naru","open (respectful)","打開（尊敬語）", [
+    ["作り方","お ＋ ます形（開け）＋ になる"],
+    ["ポイント","「あける」→「あけ」＋「お〜になる」"],
+    ["例文","まどを おあけに なっても いいですか。"]
+  ]],
+  ["閉める → お閉めになる","oshime ni naru","close (respectful)","關上（尊敬語）", [
+    ["作り方","お ＋ ます形（閉め）＋ になる"],
+    ["ポイント","「しめる」→「しめ」＋「お〜になる」"],
+    ["例文","ドアを おしめに なりますか。"]
+  ]],
+  ["始める → お始めになる","ohajime ni naru","start / begin (respectful)","開始（尊敬語）", [
+    ["作り方","お ＋ ます形（始め）＋ になる"],
+    ["ポイント","「はじめる」→「はじめ」＋「お〜になる」"],
+    ["例文","かいぎは いつ おはじめになりますか。"]
+  ]],
+  ["終わる → お終わりになる","owari ni naru","finish / end (respectful)","結束（尊敬語）", [
+    ["作り方","お ＋ ます形（終わり）＋ になる"],
+    ["ポイント","「おわる」→「おわり」＋「お〜になる」"],
+    ["例文","いつごろ おおわりに なりますか。"]
+  ]]
+];
+
+/* ③ 特別尊敬語：全部網羅 */
+const SONKEI_SPECIAL_DATA = [
+  ["行く → いらっしゃる / おいでになる","irassharu / oide ni naru","go (respectful)","去（特別尊敬語）", [
+    ["基本形","行く → いらっしゃる／おいでになる"],
+    ["丁寧・過去","いらっしゃいます／いらっしゃいました"],
+    ["例文","ぶちょうは もう おさきに いらっしゃいました。"]
+  ]],
+  ["来る → いらっしゃる / おいでになる","irassharu / oide ni naru","come (respectful)","來（特別尊敬語）", [
+    ["基本形","来る → いらっしゃる／おいでになる"],
+    ["丁寧・過去","いらっしゃいます／いらっしゃいました"],
+    ["例文","せんせいは なんじに いらっしゃいますか。"]
+  ]],
+  ["いる → いらっしゃる / おいでになる","irassharu / oide ni naru","be / exist (respectful)","在（特別尊敬語）", [
+    ["基本形","いる → いらっしゃる／おいでになる"],
+    ["丁寧・過去","いらっしゃいます／いらっしゃいました"],
+    ["例文","しゃちょうは いま じむしょに いらっしゃいます。"]
+  ]],
+  ["食べる → 召し上がる","meshiagaru","eat (respectful)","吃（特別尊敬語）", [
+    ["基本形","食べる → 召し上がる"],
+    ["丁寧・過去","めしあがります／めしあがりました"],
+    ["例文","どうぞ たくさん めしあがってください。"]
+  ]],
+  ["飲む → 召し上がる","meshiagaru","drink (respectful)","喝（特別尊敬語）", [
+    ["基本形","飲む → 召し上がる"],
+    ["丁寧・過去","めしあがります／めしあがりました"],
+    ["例文","あつい おちゃを めしあがりましたか。"]
+  ]],
+  ["見る → ご覧になる","goran ni naru","look / watch / see (respectful)","看（特別尊敬語）", [
+    ["基本形","見る → ご覧になる"],
+    ["丁寧・過去","ごらんになります／ごらんになりました"],
+    ["例文","この しゃしんを ごらんに なりましたか。"]
+  ]],
+  ["聞く → お聞きになる / うかがう(文脈)","okiki ni naru","listen / ask (respectful)","聽；問（特別尊敬語）", [
+    ["基本形","聞く → お聞きになる（うかがうは謙譲語が基本）"],
+    ["丁寧・過去","おききになります／おききになりました"],
+    ["例文","せんせいは もう ニュースを おききに なりましたか。"]
+  ]],
+  ["言う → おっしゃる","ossharu","say / tell (respectful)","說（特別尊敬語）", [
+    ["基本形","言う → おっしゃる"],
+    ["超重要注意","ます形は「おっしゃいます」（×おっしゃります）"],
+    ["例文","せんせいが そう おっしゃいました。"]
+  ]],
+  ["する → なさる","nasaru","do (respectful)","做（特別尊敬語）", [
+    ["基本形","する → なさる"],
+    ["超重要注意","ます形は「なさいます」（×なさります）"],
+    ["例文","しゅうまつは なにを なさいますか。"]
+  ]],
+  ["寝る → お休みになる","oyasumi ni naru","sleep / go to bed (respectful)","睡覺；就寢（特別尊敬語）", [
+    ["基本形","寝る → お休みになる"],
+    ["丁寧・過去","おやすみになります／おやすみになりました"],
+    ["例文","きょうは はやく おやすみに なってください。"]
+  ]],
+  ["知る → ご存じだ / ご存じである","gozonji da","know (respectful)","知道（特別尊敬語）", [
+    ["基本形","知る → ご存じだ（否定：ご存じない）"],
+    ["丁寧・過去","ごぞんじです／ごぞんじでした"],
+    ["例文","せんせいは この ことを ごぞんじですか。"]
+  ]],
+  ["くれる → くださる","kudasaru","give (to me/us, respectful)","給（我／我方，特別尊敬語）", [
+    ["基本形","くれる → くださる"],
+    ["超重要注意","ます形は「くださいます」（×くださります）"],
+    ["例文","せんせいが ほんを くださいました。"]
+  ]]
+];
+
+/* 謙譲語：特別謙譲語を全部網羅 */
+const KENJO_SPECIAL_DATA = [
+  ["行く → 参る / うかがう","mairu / ukagau","go (humble)","去；前往（特別謙譲語）", [
+    ["基本形","行く → 参る（場所へ）／うかがう（訪問・先方へ）"],
+    ["丁寧・過去","まいります／まいりました／うかがいます"],
+    ["例文","あした 10じに かいしゃへ まいります。"]
+  ]],
+  ["来る → 参る / うかがう","mairu / ukagau","come (humble)","來；前來（特別謙譲語）", [
+    ["基本形","来る → 参る／うかがう"],
+    ["丁寧・過去","まいります／まいりました／うかがいます"],
+    ["例文","いま そちらへ まいります。"]
+  ]],
+  ["いる → おる","oru","be / exist (humble)","在（特別謙譲語）", [
+    ["基本形","いる → おる"],
+    ["丁寧・過去","おります／おりました"],
+    ["例文","わたしは いま かいぎしつに おります。"]
+  ]],
+  ["会う → お目にかかる","o-me ni kakaru","meet / see (humble)","見面；拜見（特別謙譲語）", [
+    ["基本形","会う → お目にかかる"],
+    ["丁寧・過去","おめにかかります／おめにかかりました"],
+    ["例文","らいしゅう せんせいに おめにかかります。"]
+  ]],
+  ["聞く → うかがう / 拝聴する","ukagau / haichō suru","listen / ask (humble)","聽；請教（特別謙譲語）", [
+    ["基本形","聞く → うかがう（質問・聞く）／拝聴する（講演などを聞く）"],
+    ["丁寧・過去","うかがいます／はいちょういたします"],
+    ["例文","ごいけんを うかがっても よろしいですか。"]
+  ]],
+  ["見る → 拝見する","haiken suru","look / watch / read (humble)","看；拜閱（特別謙譲語）", [
+    ["基本形","見る → 拝見する"],
+    ["丁寧・過去","はいけんいたします／はいけんしました"],
+    ["例文","しりょうを ぜひ はいけんさせて ください。"]
+  ]],
+  ["食べる → いただく","itadaku","eat (humble)","吃（特別謙譲語）", [
+    ["基本形","食べる → いただく"],
+    ["丁寧・過去","いただきます／いただきました"],
+    ["例文","おひるごはんを もう いただきました。"]
+  ]],
+  ["飲む → いただく","itadaku","drink (humble)","喝（特別謙譲語）", [
+    ["基本形","飲む → いただく"],
+    ["丁寧・過去","いただきます／いただきました"],
+    ["例文","おいしい コーヒーを いただきます。"]
+  ]],
+  ["もらう → いただく","itadaku","receive (humble)","收到；得到（特別謙譲語）", [
+    ["基本形","もらう → いただく"],
+    ["丁寧・過去","いただきます／いただきました"],
+    ["例文","せんせいに ほんを いただきました。"]
+  ]],
+  ["言う → 申す / 申し上げる","mōsu / mōshiageru","say / tell (humble)","說；稟報（特別謙譲語）", [
+    ["基本形","言う → 申す／申し上げる（より丁寧・改まった形）"],
+    ["丁寧・過去","もうします／もうしあげます"],
+    ["例文","なまえを もうしあげます。"]
+  ]],
+  ["する → いたす","itasu","do (humble)","做（特別謙譲語）", [
+    ["基本形","する → いたす"],
+    ["丁寧・過去","いたします／いたしました"],
+    ["例文","わたしが ごあんない いたします。"]
+  ]],
+  ["知っている → 存じる / 存じ上げている","zonjiru / zonjiagete iru","know (humble)","知道；認識（特別謙譲語）", [
+    ["基本形","知っている → 存じる／存じ上げている"],
+    ["丁寧・否定","ぞんじません／ぞんじあげておりません"],
+    ["例文","その ことは よく ぞんじております。"]
+  ]],
+  ["あげる → 差し上げる","sashiageru","give (humble)","給；送給（特別謙譲語）", [
+    ["基本形","あげる → 差し上げる"],
+    ["丁寧・過去","さしあげます／さしあげました"],
+    ["例文","せんせいに おみやげを さしあげました。"]
+  ]]
+];
+
+const data = {
+  sonkei_kano: SONKEI_KANO_DATA,
+  sonkei_o: SONKEI_O_DATA,
+  sonkei_special: SONKEI_SPECIAL_DATA,
+  kenjo_special: KENJO_SPECIAL_DATA
+};
+
 const $ = id => document.getElementById(id);
-let currentMode = "keigo_reru";
-let current = data.keigo_reru[0], running = false, paused = false, revealed = false, isModeIntro = true;
+const hintIds = ["showRomaji","showEnglish","showChinese"];
+const toggleIds = [...hintIds];
+let currentMode = "sonkei_kano";
+let current = data.sonkei_kano[0], running = false, paused = false, revealed = false, isModeIntro = true;
 let visibleCount = 1;
 let currentStepAnswered = false;
 let timerInterval = null, startAt = 0, durationMs = 5000, elapsedBeforePause = 0, currentProgress = 0;
@@ -611,7 +602,6 @@ let settingsDrawerLocked = false, closeSettingsTimer = null;
 function syncActionButtons(){
   const startBtn = $("startBtn");
   const pauseBtn = $("pauseBtn");
-
   if(running){
     startBtn.textContent = "■ 停止";
     pauseBtn.textContent = "❚❚ 一時停止";
@@ -632,7 +622,7 @@ function getModeLabel(modeVal){
     const found = sec.items.find(it => it.value === modeVal);
     if(found) return found.text;
   }
-  return "敬語①：（ら）れる形";
+  return "① 可能動詞にする方法";
 }
 
 function buildModeMenu(){
@@ -646,6 +636,15 @@ function buildModeMenu(){
 
     const list = document.createElement("div");
     list.className = "mode-list";
+
+    SUBPAGES.filter(sp => sp.beforeGroup === sec.label).forEach(sp => {
+      const link = document.createElement("a");
+      link.className = "subpage-link-btn";
+      link.href = sp.href;
+      link.innerHTML = `<span>${sp.label}</span><span>↗</span>`;
+      list.appendChild(link);
+    });
+
     sec.items.forEach(item => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -683,38 +682,24 @@ function renderSearchResults(query){
   }
 
   menu.classList.add("search-active");
-
   const modeMatches = [];
   const wordMatches = [];
 
+  for(const sp of SUBPAGES){
+    if(`${sp.label} ${sp.beforeGroup}`.toLowerCase().includes(q)){
+      modeMatches.push({ type: "subpage", label: sp.label, href: sp.href, sub: sp.beforeGroup });
+    }
+  }
+
   for(const sec of modeSections){
     for(const item of sec.items){
-      const modeHay = `${sec.label} ${item.text}`.toLowerCase();
-      if(modeHay.includes(q)){
-        modeMatches.push({
-          type: "mode",
-          modeValue: item.value,
-          label: item.text,
-          sub: sec.label
-        });
+      if(`${sec.label} ${item.text}`.toLowerCase().includes(q)){
+        modeMatches.push({ type: "mode", modeValue: item.value, label: item.text, sub: sec.label });
       }
-
-      const entries = data[item.value] || [];
-      for(const entry of entries){
-        const matrixText = (entry[1] && typeof entry[1] === "object")
-          ? Object.values(entry[1]).join(" ")
-          : "";
-        const exText = Array.isArray(entry[3])
-          ? entry[3].map(x => x.join(" ")).join(" ")
-          : "";
-        const hay = `${entry[0] || ""} ${matrixText} ${entry[2] || ""} ${exText}`.toLowerCase();
+      for(const entry of (data[item.value] || [])){
+        const hay = `${entry[0] || ""} ${entry[1] || ""} ${entry[2] || ""} ${entry[3] || ""}`.toLowerCase();
         if(hay.includes(q)){
-          wordMatches.push({
-            type: "word",
-            modeValue: item.value,
-            modeText: `${sec.label} / ${item.text}`,
-            entry
-          });
+          wordMatches.push({ type: "word", modeValue: item.value, modeText: `${sec.label} / ${item.text}`, entry });
         }
       }
     }
@@ -722,7 +707,6 @@ function renderSearchResults(query){
 
   box.innerHTML = "";
   const combined = [...modeMatches, ...wordMatches].slice(0, 30);
-
   if(!combined.length){
     const empty = document.createElement("div");
     empty.className = "search-empty";
@@ -733,10 +717,18 @@ function renderSearchResults(query){
   }
 
   combined.forEach(m => {
+    if(m.type === "subpage"){
+      const link = document.createElement("a");
+      link.className = "search-result-item";
+      link.href = m.href;
+      link.innerHTML = `<span class="search-result-main">${m.label}</span><span class="search-result-sub">ページ ↗</span>`;
+      box.appendChild(link);
+      return;
+    }
+
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "search-result-item";
-
     if(m.type === "mode"){
       btn.innerHTML = `<span class="search-result-main">${m.label}</span><span class="search-result-sub">モード · ${m.sub}</span>`;
       btn.addEventListener("click", () => {
@@ -749,28 +741,16 @@ function renderSearchResults(query){
         setModeDrawerState(false, false);
       });
     }else{
-      const subLabel = (m.entry[1] && typeof m.entry[1] === "object") ? m.entry[1].futurePos : "";
-      btn.innerHTML = `<span class="search-result-main">${m.entry[0]}</span><span class="search-result-sub">${subLabel} · ${m.modeText}</span>`;
+      btn.innerHTML = `<span class="search-result-main">${m.entry[0]}</span><span class="search-result-sub">${m.entry[1] || ""} · ${m.modeText}</span>`;
       btn.addEventListener("click", () => {
-        running = false;
-        paused = false;
-        elapsedBeforePause = 0;
-        clearInterval(timerInterval);
-        timerInterval = null;
-        syncActionButtons();
-        currentMode = m.modeValue;
-        updateActiveModeButton();
-        setStatus("");
-        progress(0);
-        syncFrameShape();
-        setCurrent(m.entry);
-        box.classList.remove("open");
-        menu.classList.remove("search-active");
-        $("modeSearchInput").value = "";
-        setModeDrawerState(false, false);
+        running = false; paused = false; elapsedBeforePause = 0;
+        clearInterval(timerInterval); timerInterval = null; syncActionButtons();
+        currentMode = m.modeValue; updateActiveModeButton();
+        setStatus(""); progress(0); syncFrameShape(); setCurrent(m.entry);
+        box.classList.remove("open"); menu.classList.remove("search-active");
+        $("modeSearchInput").value = ""; setModeDrawerState(false, false);
       });
     }
-
     box.appendChild(btn);
   });
   box.classList.add("open");
@@ -778,57 +758,37 @@ function renderSearchResults(query){
 
 function buildClockwisePath(w, h, r, strokeW){
   const inset = strokeW / 2;
-  const x0 = inset, y0 = inset;
-  const x1 = w - inset, y1 = h - inset;
+  const x0 = inset, y0 = inset, x1 = w - inset, y1 = h - inset;
   const maxR = Math.max(0, Math.min(r - inset, (x1 - x0) / 2, (y1 - y0) / 2));
   const cx = (x0 + x1) / 2;
-
   return [
-    `M ${cx} ${y0}`,
-    `L ${x1 - maxR} ${y0}`,
-    `A ${maxR} ${maxR} 0 0 1 ${x1} ${y0 + maxR}`,
-    `L ${x1} ${y1 - maxR}`,
-    `A ${maxR} ${maxR} 0 0 1 ${x1 - maxR} ${y1}`,
-    `L ${x0 + maxR} ${y1}`,
-    `A ${maxR} ${maxR} 0 0 1 ${x0} ${y1 - maxR}`,
-    `L ${x0} ${y0 + maxR}`,
-    `A ${maxR} ${maxR} 0 0 1 ${x0 + maxR} ${y0}`,
-    `L ${cx} ${y0}`
+    `M ${cx} ${y0}`, `L ${x1 - maxR} ${y0}`, `A ${maxR} ${maxR} 0 0 1 ${x1} ${y0 + maxR}`,
+    `L ${x1} ${y1 - maxR}`, `A ${maxR} ${maxR} 0 0 1 ${x1 - maxR} ${y1}`,
+    `L ${x0 + maxR} ${y1}`, `A ${maxR} ${maxR} 0 0 1 ${x0} ${y1 - maxR}`,
+    `L ${x0} ${y0 + maxR}`, `A ${maxR} ${maxR} 0 0 1 ${x0 + maxR} ${y0}`, `L ${cx} ${y0}`
   ].join(" ");
 }
 
 function updateRingGeometry(){
-  const ring = $("timerRing");
-  const svg = $("ringSvg");
-  const path = $("ringPath");
-  const w = Math.round(ring.clientWidth);
-  const h = Math.round(ring.clientHeight);
+  const ring = $("timerRing"), svg = $("ringSvg"), path = $("ringPath");
+  const w = Math.round(ring.clientWidth), h = Math.round(ring.clientHeight);
   if(w <= 0 || h <= 0) return;
-
   const strokeW = 8;
-  const cs = getComputedStyle(ring);
-  const radius = parseFloat(cs.borderTopLeftRadius) || 30;
-
-  svg.style.width = `${w}px`;
-  svg.style.height = `${h}px`;
-  svg.setAttribute("width", String(w));
-  svg.setAttribute("height", String(h));
+  const radius = parseFloat(getComputedStyle(ring).borderTopLeftRadius) || 30;
+  svg.style.width = `${w}px`; svg.style.height = `${h}px`;
+  svg.setAttribute("width", String(w)); svg.setAttribute("height", String(h));
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   path.style.strokeWidth = `${strokeW}px`;
   path.setAttribute("d", buildClockwisePath(w, h, radius, strokeW));
-
   pathLength = path.getTotalLength();
   path.style.strokeDasharray = `${pathLength} ${pathLength}`;
   applyProgressVisual(currentProgress);
 }
 
 function applyProgressVisual(p){
-  const clamped = Math.max(0, Math.min(100, p));
-  currentProgress = clamped;
+  currentProgress = Math.max(0, Math.min(100, p));
   const path = $("ringPath");
-  if(pathLength > 0){
-    path.style.strokeDashoffset = `${pathLength * (1 - clamped / 100)}`;
-  }
+  if(pathLength > 0) path.style.strokeDashoffset = `${pathLength * (1 - currentProgress / 100)}`;
 }
 
 function syncFrameShape(){
@@ -838,7 +798,7 @@ function syncFrameShape(){
   setTimeout(updateRingGeometry, 260);
 }
 
-function pool(){ return data[currentMode] || data.keigo_reru; }
+function pool(){ return data[currentMode] || data.sonkei_kano; }
 function pick(){
   const list = pool();
   let item = list[Math.floor(Math.random() * list.length)];
@@ -847,79 +807,26 @@ function pick(){
   }
   return item;
 }
-function applyCharScale(text, isBanner = false){
-  const el = $("mainChar");
-  el.classList.remove("mode-banner","len-2","len-3","len-4","len-5","len-6");
-  if(isBanner){
-    el.classList.add("mode-banner");
-    return;
-  }
-  const len = [...text].length;
-  if(len === 2) el.classList.add("len-2");
-  else if(len === 3) el.classList.add("len-3");
-  else if(len === 4) el.classList.add("len-4");
-  else if(len === 5) el.classList.add("len-5");
-  else if(len >= 6) el.classList.add("len-6");
-}
-function formatModeBanner(label){
-  return label.replace(/：/g, "：\n");
-}
-function resetExampleSteps(){
-  visibleCount = 1;
-  currentStepAnswered = false;
-}
+
+function formatModeBanner(label){ return label.replace(/（/g, "\n（"); }
+function resetExampleSteps(){ visibleCount = 1; currentStepAnswered = false; }
+
 function showModeIntro(){
-  isModeIntro = true;
-  revealed = false;
-  resetExampleSteps();
+  isModeIntro = true; revealed = false; resetExampleSteps();
   current = pool()[0];
   const label = formatModeBanner(getModeLabel(currentMode));
   $("mainChar").textContent = label;
-  applyCharScale(label, true);
-  renderCrossMatrix();
+  $("mainChar").classList.add("mode-banner");
+  renderAnswer();
   renderExamples();
 }
+
 function setCurrent(item){
-  isModeIntro = false;
-  resetExampleSteps();
-  current = item;
+  isModeIntro = false; resetExampleSteps(); current = item;
   $("mainChar").textContent = item[0];
-  applyCharScale(item[0], false);
-  renderCrossMatrix();
+  $("mainChar").classList.remove("mode-banner");
+  renderAnswer();
   renderExamples();
-}
-
-function renderCrossMatrix(){
-  const box = $("crossMatrixBox");
-  if(isModeIntro || !current[1] || typeof current[1] !== "object"){
-    box.classList.remove("visible");
-    return;
-  }
-
-  box.classList.add("visible");
-  $("crossTitle").textContent = "";
-  $("crossNote").textContent = "";
-
-  const m = current[1];
-  const cells = [
-    ["cellPastPos", m.pastPos],
-    ["cellFuturePos", m.futurePos],
-    ["cellPastNeg", m.pastNeg],
-    ["cellFutureNeg", m.futureNeg]
-  ];
-
-  cells.forEach(([id, val]) => {
-    const el = $(id);
-    if(revealed){
-      el.textContent = val || "—";
-      el.classList.remove("hidden-ans");
-      el.classList.add("revealed-ans");
-    }else{
-      el.textContent = "？";
-      el.classList.remove("revealed-ans");
-      el.classList.add("hidden-ans");
-    }
-  });
 }
 
 function updateStepButtonLabel(btn, totalCount){
@@ -927,55 +834,51 @@ function updateStepButtonLabel(btn, totalCount){
   if(!currentStepAnswered){
     btn.textContent = `答えを見る（${visibleCount}/${totalCount}）`;
   }else if(visibleCount < totalCount){
-    btn.textContent = `次の問題へ（${visibleCount + 1}/${totalCount}）`;
+    btn.textContent = `次のステップへ（${visibleCount + 1}/${totalCount}）`;
     btn.classList.add("next-step");
   }else{
-    btn.textContent = "空欄に戻す";
+    btn.textContent = "1段階目に戻す";
     btn.classList.add("shown");
   }
 }
 
 function renderExamples(){
-  const box = $("exampleBox");
-  const titleEl = $("exampleBoxTitle");
-  const listEl = $("exampleList");
-  const btn = $("exampleRevealBtn");
-
-  if(isModeIntro || !Array.isArray(current[3]) || !current[3].length){
-    box.classList.remove("visible");
-    listEl.innerHTML = "";
+  const box = $("exampleBox"), titleEl = $("exampleBoxTitle"), listEl = $("exampleList"), btn = $("exampleRevealBtn");
+  if(isModeIntro || !current[4] || !current[4].length){
+    box.classList.remove("visible"); listEl.innerHTML = "";
     return;
   }
-
-  const exList = current[3];
-  const total = exList.length;
+  const items = current[4];
+  const total = items.length;
   box.classList.add("visible");
-  titleEl.textContent = `例文を考えましょう（${visibleCount}/${total}）`;
+  titleEl.textContent = `敬語変換ステップ（${visibleCount}/${total}）`;
   updateStepButtonLabel(btn, total);
 
   listEl.innerHTML = "";
-  exList.slice(0, visibleCount).forEach((ex, idx) => {
-    const [prefix, answer, suffix] = ex;
+  items.slice(0, visibleCount).forEach(([label, detail], idx) => {
+    const isLastShown = idx === visibleCount - 1;
     const showAns = idx < visibleCount - 1 || currentStepAnswered;
-
     const row = document.createElement("div");
     row.className = "example-item";
-
-    const line = document.createElement("div");
-    const span = document.createElement("span");
-    span.className = "example-blank" + (showAns ? " answered" : "");
-    span.textContent = showAns ? answer : "＿＿＿＿＿＿";
-
-    line.append(`${idx + 1}. ${prefix}`);
-    line.appendChild(span);
-    line.append(suffix);
-    row.appendChild(line);
+    row.textContent = `${idx + 1}. ${label}`;
+    if(showAns && detail){
+      const ans = document.createElement("span");
+      ans.className = "kana-word-answer";
+      ans.textContent = ` → ${detail}`;
+      row.appendChild(ans);
+    }else if(isLastShown){
+      const hint = document.createElement("span");
+      hint.className = "kana-word-answer";
+      hint.style.color = "var(--accent)";
+      hint.textContent = "（答えは？）";
+      row.appendChild(hint);
+    }
     listEl.appendChild(row);
   });
 }
 
 function handleExampleStepAction(){
-  const total = Array.isArray(current[3]) ? current[3].length : 3;
+  const total = (current[4] && current[4].length) || 3;
   if(!currentStepAnswered){
     currentStepAnswered = true;
   }else if(visibleCount < total){
@@ -987,19 +890,49 @@ function handleExampleStepAction(){
   renderExamples();
 }
 
-function setStatus(text){$("status").textContent = text}
-function progress(p){applyProgressVisual(p)}
+function renderAnswer(){
+  if(isModeIntro){
+    $("inRomaji").textContent = ""; $("inRomaji").classList.add("hidden");
+    $("inExtra").textContent = ""; $("inExtra").style.display = "none";
+    $("inWheelAnswer").classList.remove("visible"); $("wheelBox").classList.remove("has-answer");
+    updateBulkBtn();
+    return;
+  }
+  const romajiVisible = $("showRomaji").checked || revealed;
+  const romajiText = current[1] || "";
+  const extras = [];
+  if(revealed){
+    if($("showEnglish").checked && current[2]) extras.push(current[2]);
+    if($("showChinese").checked && current[3]) extras.push(current[3]);
+  }
+  $("inRomaji").textContent = romajiText;
+  $("inRomaji").classList.toggle("hidden", !romajiVisible || !romajiText);
+  $("inExtra").textContent = extras.join(" / ");
+  $("inExtra").style.display = extras.length ? "" : "none";
+
+  const showInWheel = (romajiVisible && Boolean(romajiText)) || (revealed && extras.length > 0);
+  $("inWheelAnswer").classList.toggle("visible", showInWheel);
+  $("wheelBox").classList.toggle("has-answer", showInWheel);
+  updateBulkBtn();
+}
+
+function updateBulkBtn(){
+  const anyOn = toggleIds.some(id => $(id).checked);
+  const btn = $("bulkToggleBtn");
+  btn.textContent = anyOn ? "すべてOFF" : "すべてON";
+  btn.classList.toggle("all-off", anyOn);
+}
+
+function setStatus(text){ $("status").textContent = text; }
+function progress(p){ applyProgressVisual(p); }
 
 function runTimerInterval(){
-  clearInterval(timerInterval);
-  timerInterval = null;
+  clearInterval(timerInterval); timerInterval = null;
   if(durationMs <= 0) return;
-
   startAt = Date.now() - elapsedBeforePause;
   timerInterval = setInterval(() => {
     const elapsed = Date.now() - startAt;
-    const p = Math.min(100, elapsed / durationMs * 100);
-    progress(p);
+    progress(Math.min(100, elapsed / durationMs * 100));
     if(elapsed >= durationMs){
       elapsedBeforePause = durationMs;
       stop(true);
@@ -1008,131 +941,70 @@ function runTimerInterval(){
 }
 
 function start(){
-  if(running){
-    stop(false);
-    return;
-  }
-
+  if(running){ stop(false); return; }
   if(paused){
-    paused = false;
-    elapsedBeforePause = 0;
-    clearInterval(timerInterval);
-    timerInterval = null;
-    syncActionButtons();
-    revealed = true;
-    renderCrossMatrix();
-    setStatus("");
+    paused = false; elapsedBeforePause = 0;
+    clearInterval(timerInterval); timerInterval = null;
+    syncActionButtons(); revealed = true; renderAnswer(); setStatus("");
     return;
   }
-
-  isModeIntro = false;
-  revealed = false;
-  paused = false;
-  elapsedBeforePause = 0;
-  current = pick();
-  setCurrent(current);
-  running = true;
-  syncActionButtons();
-  setStatus("");
+  isModeIntro = false; revealed = false; paused = false; elapsedBeforePause = 0;
+  setCurrent(pick());
+  running = true; syncActionButtons(); setStatus("");
   durationMs = Number($("duration").value) * 1000;
-  updateRingGeometry();
-  progress(0);
-  runTimerInterval();
+  updateRingGeometry(); progress(0); runTimerInterval();
 }
 
 function pauseOrResume(){
   if(running){
-    running = false;
-    paused = true;
-    clearInterval(timerInterval);
-    timerInterval = null;
+    running = false; paused = true; clearInterval(timerInterval); timerInterval = null;
     if(durationMs > 0){
       elapsedBeforePause = Math.min(durationMs, Date.now() - startAt);
       progress(elapsedBeforePause / durationMs * 100);
     }
-    syncActionButtons();
-    setStatus("一時停止中");
+    syncActionButtons(); setStatus("一時停止中");
     return;
   }
-
   if(paused){
-    paused = false;
-    running = true;
-    syncActionButtons();
-    setStatus("");
-    runTimerInterval();
+    paused = false; running = true; syncActionButtons(); setStatus(""); runTimerInterval();
   }
 }
 
 function stop(auto = false){
   if(!running && !paused) return;
-  running = false;
-  paused = false;
-  elapsedBeforePause = 0;
-  clearInterval(timerInterval);
-  timerInterval = null;
-  syncActionButtons();
+  running = false; paused = false; elapsedBeforePause = 0;
+  clearInterval(timerInterval); timerInterval = null; syncActionButtons();
   if(auto){
-    progress(100);
-    setStatus("時間切れ");
-    reveal(false);
+    progress(100); setStatus("時間切れ"); reveal(false);
   }else{
-    progress(currentProgress);
-    revealed = true;
-    renderCrossMatrix();
-    setStatus("");
+    progress(currentProgress); revealed = true; renderAnswer(); setStatus("");
   }
 }
+
 function reveal(resetRing = false){
-  running = false;
-  paused = false;
-  elapsedBeforePause = 0;
-  clearInterval(timerInterval);
-  timerInterval = null;
-  syncActionButtons();
+  running = false; paused = false; elapsedBeforePause = 0;
+  clearInterval(timerInterval); timerInterval = null; syncActionButtons();
   if(resetRing) progress(0);
-  if(isModeIntro){
-    current = pool()[0];
-    setCurrent(current);
-  }
-  revealed = true;
-  renderCrossMatrix();
-  setStatus("");
+  if(isModeIntro) setCurrent(pool()[0]);
+  revealed = true; renderAnswer(); setStatus("");
 }
+
 function toggleHints(){
   if(isModeIntro){
-    current = pool()[0];
-    setCurrent(current);
-    revealed = true;
-    renderCrossMatrix();
-    setStatus("");
+    setCurrent(pool()[0]); revealed = true; renderAnswer(); setStatus("");
     return;
   }
-
   if(running || paused){
-    running = false;
-    paused = false;
-    elapsedBeforePause = 0;
-    clearInterval(timerInterval);
-    timerInterval = null;
-    syncActionButtons();
+    running = false; paused = false; elapsedBeforePause = 0;
+    clearInterval(timerInterval); timerInterval = null; syncActionButtons();
   }
-
-  revealed = !revealed;
-  renderCrossMatrix();
-  setStatus("");
+  revealed = !revealed; renderAnswer(); setStatus("");
 }
+
 function reset(){
-  running = false;
-  paused = false;
-  elapsedBeforePause = 0;
-  clearInterval(timerInterval);
-  timerInterval = null;
-  syncActionButtons();
-  showModeIntro();
-  setStatus("");
-  progress(0);
-  syncFrameShape();
+  running = false; paused = false; elapsedBeforePause = 0;
+  clearInterval(timerInterval); timerInterval = null; syncActionButtons();
+  showModeIntro(); setStatus(""); progress(0); syncFrameShape();
 }
 
 $("wheelBox").addEventListener("click", toggleHints);
@@ -1140,22 +1012,23 @@ $("startBtn").addEventListener("click", start);
 $("pauseBtn").addEventListener("click", pauseOrResume);
 $("resetBtn").addEventListener("click", reset);
 $("exampleRevealBtn").addEventListener("click", handleExampleStepAction);
-$("exampleResetBtn").addEventListener("click", () => {
-  resetExampleSteps();
-  renderExamples();
-});
+$("exampleResetBtn").addEventListener("click", () => { resetExampleSteps(); renderExamples(); });
 $("modeSearchInput").addEventListener("input", e => renderSearchResults(e.target.value));
+toggleIds.forEach(id => $(id).addEventListener("change", renderAnswer));
+$("bulkToggleBtn").addEventListener("click", () => {
+  const target = !toggleIds.some(id => $(id).checked);
+  toggleIds.forEach(id => { $(id).checked = target; });
+  renderAnswer();
+});
 
 document.addEventListener("keydown", e => {
-  if(e.target.tagName === "SELECT" || e.target.tagName === "INPUT")return;
-  if(e.code === "Space"){e.preventDefault();start()}
-  else if(e.key.toLowerCase() === "p"){toggleHints()}
-  else if(e.key.toLowerCase() === "r"){reset()}
+  if(e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+  if(e.code === "Space"){ e.preventDefault(); start(); }
+  else if(e.key.toLowerCase() === "p") toggleHints();
+  else if(e.key.toLowerCase() === "r") reset();
 });
 
-function syncBackdrop(){
-  $("drawerBackdrop").classList.toggle("open", modeDrawerLocked || settingsDrawerLocked);
-}
+function syncBackdrop(){ $("drawerBackdrop").classList.toggle("open", modeDrawerLocked || settingsDrawerLocked); }
 
 function setSettingsDrawerState(open, lock = false){
   clearTimeout(closeSettingsTimer);
@@ -1169,9 +1042,7 @@ function setSettingsDrawerState(open, lock = false){
 function scheduleSettingsDrawerClose(){
   if(settingsDrawerLocked) return;
   clearTimeout(closeSettingsTimer);
-  closeSettingsTimer = setTimeout(() => {
-    if(!settingsDrawerLocked) setSettingsDrawerState(false, false);
-  }, 160);
+  closeSettingsTimer = setTimeout(() => { if(!settingsDrawerLocked) setSettingsDrawerState(false, false); }, 160);
 }
 $("leftEdgeTrigger").addEventListener("mouseenter", () => setSettingsDrawerState(true, false));
 $("leftEdgeTrigger").addEventListener("click", () => setSettingsDrawerState(true, true));
@@ -1192,9 +1063,7 @@ function setModeDrawerState(open, lock = false){
 function scheduleModeDrawerClose(){
   if(modeDrawerLocked) return;
   clearTimeout(closeModeTimer);
-  closeModeTimer = setTimeout(() => {
-    if(!modeDrawerLocked) setModeDrawerState(false, false);
-  }, 180);
+  closeModeTimer = setTimeout(() => { if(!modeDrawerLocked) setModeDrawerState(false, false); }, 180);
 }
 $("edgeTrigger").addEventListener("mouseenter", () => setModeDrawerState(true, false));
 $("edgeTrigger").addEventListener("click", () => setModeDrawerState(true, true));
@@ -1203,15 +1072,9 @@ $("teacherDrawer").addEventListener("mouseleave", scheduleModeDrawerClose);
 $("drawerClose").addEventListener("click", () => setModeDrawerState(false, false));
 $("mobileModeBtn").addEventListener("click", () => setModeDrawerState(true, true));
 
-$("drawerBackdrop").addEventListener("click", () => {
-  setModeDrawerState(false, false);
-  setSettingsDrawerState(false, false);
-});
+$("drawerBackdrop").addEventListener("click", () => { setModeDrawerState(false, false); setSettingsDrawerState(false, false); });
 document.addEventListener("keydown", e => {
-  if(e.key === "Escape"){
-    setModeDrawerState(false, false);
-    setSettingsDrawerState(false, false);
-  }
+  if(e.key === "Escape"){ setModeDrawerState(false, false); setSettingsDrawerState(false, false); }
 });
 
 window.addEventListener("resize", updateRingGeometry);
