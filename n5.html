@@ -902,8 +902,13 @@ function syncActionButtons(){
   }
 }
 
-function isN5Mode(mode = currentMode){
-  return mode.startsWith("n5_");
+/* 下の練習・変化エリアを出すモード（活用・文法・助詞など「考えさせる」もの） */
+function isDrillPracticeMode(mode = currentMode){
+  return (
+    mode === "n5_particle" ||
+    isCrossMatrixMode(mode) ||
+    isGrammarExampleMode(mode)
+  );
 }
 
 function isCrossMatrixMode(mode = currentMode){
@@ -1253,18 +1258,18 @@ function renderExamples(){
   const listEl = $("exampleList");
   const btn = $("exampleRevealBtn");
 
-  if(isModeIntro || isNumberMode()){
+  if(isModeIntro || isNumberMode() || !isDrillPracticeMode()){
     box.classList.remove("visible");
     listEl.innerHTML = "";
     return;
   }
 
-  /* N5単語・助詞系：N5レベルの例文3つ（1→2→3段階表示） */
-  if(isN5Mode() && Array.isArray(current[4])){
+  /* 助詞モード：例文3つ（1→2→3段階表示） */
+  if(currentMode === "n5_particle" && Array.isArray(current[4])){
     const exList = current[4];
     const total = exList.length;
     box.classList.add("visible");
-    titleEl.textContent = `N5 例文（${visibleCount}/${total}）`;
+    titleEl.textContent = `助詞の練習（${visibleCount}/${total}）`;
     updateStepButtonLabel(btn, total);
 
     listEl.innerHTML = "";
@@ -1278,7 +1283,7 @@ function renderExamples(){
       const line = document.createElement("div");
       const span = document.createElement("span");
       span.className = "example-blank" + (showAns ? " answered" : "");
-      span.textContent = showAns ? answer : "＿＿＿＿＿＿";
+      span.textContent = showAns ? answer : "＿＿＿";
 
       line.append(`${idx + 1}. ${prefix}`);
       line.appendChild(span);
