@@ -350,6 +350,11 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
   background:rgba(250,204,21,.18);
   color:var(--accent)
 }
+.date-tab-btn.hide-reading-btn.active{
+  border-color:rgba(251,146,60,.7);
+  background:rgba(251,146,60,.2);
+  color:var(--accent2)
+}
 .date-ref-legend{
   font-size:12.5px;
   color:var(--muted);
@@ -384,8 +389,11 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
   vertical-align:middle;
   transition:background .15s
 }
+.date-grid-table td:not(.empty-cell){
+  cursor:pointer
+}
 .date-grid-table td:not(.empty-cell):hover{
-  background:rgba(250,204,21,.1)
+  background:rgba(250,204,21,.12)
 }
 .date-grid-table td.special-cell{
   background:rgba(251,146,60,.11)
@@ -415,6 +423,16 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
   color:var(--muted);
   font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
   margin-top:1px
+}
+.dt-hidden-mask{
+  margin-top:4px;
+  padding:3px 6px;
+  border-radius:7px;
+  background:rgba(255,255,255,.07);
+  color:var(--accent);
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.08em
 }
 .dt-zh{
   font-size:12.5px;
@@ -602,12 +620,13 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
         <div class="date-ref-tabs">
           <button class="date-tab-btn active" id="tabMonthsBtn" type="button">1月〜12月</button>
           <button class="date-tab-btn" id="tabDaysBtn" type="button">1日〜31日</button>
+          <button class="date-tab-btn hide-reading-btn" id="toggleReadingBtn" type="button">読み方を隠す</button>
           <button class="date-tab-btn" id="toggleDateTableBtn" type="button">表を隠す</button>
         </div>
       </div>
       <div id="dateTableBodyWrap">
         <div class="date-ref-legend">
-          <span>上段：漢字 ／ 中段：ひらがな・ローマ字 ／ 下段：繁体字</span>
+          <span>上段：漢字 ／ 中段：ひらがな・ローマ字 ／ 下段：繁体字（隠したマスはタップで確認）</span>
           <span class="legend-badge">■ オレンジ色のマス＝特別な読み方</span>
         </div>
         <div class="date-table-wrap" id="dateTableContainer"></div>
@@ -1162,9 +1181,11 @@ let pathLength = 0;
 let modeDrawerLocked = false, closeModeTimer = null;
 let settingsDrawerLocked = false, closeSettingsTimer = null;
 
-/* 日付一覧表のタブ状態 */
+/* 日付一覧表のタブ・読み方隠し状態 */
 let activeDateTab = "months";
 let dateTableVisible = true;
+let hideAllReadings = false;
+const revealedCellKeys = new Set();
 
 function syncActionButtons(){
   const startBtn = $("startBtn");
@@ -1573,6 +1594,8 @@ function renderDateReferenceTable(){
   box.classList.add("visible");
   $("tabMonthsBtn").classList.toggle("active", activeDateTab === "months");
   $("tabDaysBtn").classList.toggle("active", activeDateTab === "days");
+  $("toggleReadingBtn").classList.toggle("active", hideAllReadings);
+  $("toggleReadingBtn").textContent = hideAllReadings ? "読み方を表示" : "読み方を隠す";
   $("toggleDateTableBtn").textContent = dateTableVisible ? "表を隠す" : "表を表示";
   $("dateTableBodyWrap").style.display = dateTableVisible ? "" : "none";
 
@@ -1593,13 +1616,31 @@ function renderDateReferenceTable(){
       const td = document.createElement("td");
       if(idx < items.length){
         const it = items[idx];
+        const cellKey = `${activeDateTab}:${it.kanji}`;
+        const isReadingShown = !hideAllReadings || revealedCellKeys.has(cellKey);
+
         if(it.special) td.classList.add("special-cell");
+        td.title = hideAllReadings ? "クリックで読み方を表示／非表示" : "";
+
+        const readingHtml = isReadingShown
+          ? `<div class="dt-kana">${it.kana}</div><div class="dt-romaji">${it.romaji}</div>`
+          : `<div class="dt-hidden-mask">？？？</div>`;
+
         td.innerHTML = `
           <div class="dt-kanji">${it.kanji}</div>
-          <div class="dt-kana">${it.kana}</div>
-          <div class="dt-romaji">${it.romaji}</div>
+          ${readingHtml}
           <div class="dt-zh">${it.zh}</div>
         `;
+
+        td.addEventListener("click", () => {
+          if(!hideAllReadings) return;
+          if(revealedCellKeys.has(cellKey)){
+            revealedCellKeys.delete(cellKey);
+          }else{
+            revealedCellKeys.add(cellKey);
+          }
+          renderDateReferenceTable();
+        });
       }else{
         td.classList.add("empty-cell");
       }
@@ -1827,6 +1868,12 @@ $("tabMonthsBtn").addEventListener("click", () => {
 });
 $("tabDaysBtn").addEventListener("click", () => {
   activeDateTab = "days";
+  dateTableVisible = true;
+  renderDateReferenceTable();
+});
+$("toggleReadingBtn").addEventListener("click", () => {
+  hideAllReadings = !hideAllReadings;
+  if(!hideAllReadings) revealedCellKeys.clear();
   dateTableVisible = true;
   renderDateReferenceTable();
 });
