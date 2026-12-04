@@ -219,128 +219,7 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 .btn-pause.active{background:rgba(251,146,60,.18);border-color:rgba(251,146,60,.65);color:var(--accent2)}
 .btn-quiet{background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--line)}
 
-/* 十字（上：肯定／下：否定／左：過去／右：非過去） */
-.cross-matrix-box{
-  display:none;
-  margin-top:20px;
-  padding:18px 22px;
-  border-radius:18px;
-  background:rgba(17,24,39,.78);
-  border:1px solid var(--line)
-}
-.cross-matrix-box.visible{display:block}
-.cross-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:12px;
-  flex-wrap:wrap
-}
-.cross-title{
-  font-size:17px;
-  font-weight:800;
-  color:var(--accent)
-}
-.cross-note{
-  font-size:13.5px;
-  color:var(--muted);
-  font-weight:600
-}
-.cross-layout{
-  display:grid;
-  grid-template-columns:72px minmax(0,1fr) 72px;
-  grid-template-rows:34px minmax(0,1fr) 34px;
-  align-items:center;
-  justify-items:center;
-  gap:8px
-}
-.axis-label{
-  font-size:13.5px;
-  font-weight:800;
-  letter-spacing:.04em;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:4px 8px;
-  border-radius:999px;
-  background:rgba(255,255,255,.06);
-  white-space:nowrap
-}
-.axis-top{grid-column:2;grid-row:1;color:var(--green);border:1px solid rgba(52,211,153,.35)}
-.axis-bottom{grid-column:2;grid-row:3;color:#fca5a5;border:1px solid rgba(252,165,165,.35)}
-.axis-left{grid-column:1;grid-row:2;color:#93c5fd;border:1px solid rgba(147,197,253,.35)}
-.axis-right{grid-column:3;grid-row:2;color:var(--accent);border:1px solid rgba(250,204,21,.35)}
-
-.cross-grid{
-  grid-column:2;
-  grid-row:2;
-  width:100%;
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  position:relative;
-  border-radius:16px;
-  overflow:hidden;
-  border:2px solid rgba(255,255,255,.18);
-  background:rgba(30,41,59,.75)
-}
-/* 「十」の十字線 */
-.cross-grid::before{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:0;
-  bottom:0;
-  width:2px;
-  background:rgba(250,204,21,.45);
-  transform:translateX(-50%);
-  pointer-events:none;
-  z-index:2
-}
-.cross-grid::after{
-  content:"";
-  position:absolute;
-  top:50%;
-  left:0;
-  right:0;
-  height:2px;
-  background:rgba(250,204,21,.45);
-  transform:translateY(-50%);
-  pointer-events:none;
-  z-index:2
-}
-.cross-cell{
-  min-height:104px;
-  padding:14px 16px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  gap:6px;
-  position:relative;
-  z-index:1
-}
-.cross-tag{
-  font-size:12px;
-  font-weight:700;
-  color:var(--muted)
-}
-.cross-val{
-  font-size:clamp(20px,2.5vw,28px);
-  font-weight:800;
-  color:var(--text);
-  line-height:1.35
-}
-.cross-val.hidden-ans{
-  color:var(--accent);
-  font-size:clamp(24px,3vw,32px)
-}
-.cross-val.revealed-ans{
-  color:var(--green)
-}
-
-/* 下部カードエリア（かな単語3つ / 敬語・受身・使役・使役受身例文3つ） */
+/* 下部カードエリア（かな単語3つ） */
 .example-box{
   display:none;
   margin-top:20px;
@@ -415,15 +294,6 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
   line-height:1.65;
   letter-spacing:.02em;
   animation:inPop .18s ease-out
-}
-.example-blank{
-  display:inline;
-  padding:0 2px;
-  font-weight:800;
-  color:var(--accent)
-}
-.example-blank.answered{
-  color:var(--green)
 }
 .kana-word-answer{
   margin-left:10px;
@@ -508,17 +378,6 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
   }
   .btn{height:46px;font-size:13px;padding:0 6px;border-radius:12px}
 
-  .cross-matrix-box{padding:14px 10px}
-  .cross-layout{
-    grid-template-columns:56px minmax(0,1fr) 64px;
-    grid-template-rows:30px minmax(0,1fr) 30px;
-    gap:5px
-  }
-  .axis-label{font-size:11.5px;padding:3px 6px}
-  .cross-cell{min-height:84px;padding:10px 8px}
-  .cross-val{font-size:17px}
-  .cross-val.hidden-ans{font-size:22px}
-
   .example-box{padding:14px}
   .example-title{font-size:16px}
   .example-reveal-btn{font-size:13.5px;padding:6px 12px}
@@ -596,41 +455,9 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
       <button class="btn btn-quiet" id="resetBtn">リセット</button>
     </div>
 
-    <!-- 十字（上：肯定／下：否定／左：過去／右：非過去） -->
-    <section class="cross-matrix-box" id="crossMatrixBox" aria-label="時制・肯定否定の十字表">
-      <div class="cross-header">
-        <div class="cross-title" id="crossTitle">十字表（普通形）</div>
-        <div class="cross-note" id="crossNote"></div>
-      </div>
-      <div class="cross-layout">
-        <div class="axis-label axis-top">▲ 肯定</div>
-        <div class="axis-label axis-left">◀ 過去</div>
-        <div class="cross-grid">
-          <div class="cross-cell">
-            <div class="cross-tag">過去 × 肯定</div>
-            <div class="cross-val hidden-ans" id="cellPastPos">？</div>
-          </div>
-          <div class="cross-cell">
-            <div class="cross-tag">非過去 × 肯定</div>
-            <div class="cross-val hidden-ans" id="cellFuturePos">？</div>
-          </div>
-          <div class="cross-cell">
-            <div class="cross-tag">過去 × 否定</div>
-            <div class="cross-val hidden-ans" id="cellPastNeg">？</div>
-          </div>
-          <div class="cross-cell">
-            <div class="cross-tag">非過去 × 否定</div>
-            <div class="cross-val hidden-ans" id="cellFutureNeg">？</div>
-          </div>
-        </div>
-        <div class="axis-label axis-right">非過去 ▶</div>
-        <div class="axis-label axis-bottom">▼ 否定</div>
-      </div>
-    </section>
-
     <section class="example-box" id="exampleBox" aria-label="練習カード">
       <div class="example-head">
-        <div class="example-title" id="exampleBoxTitle">例文を考えましょう（1/3）</div>
+        <div class="example-title" id="exampleBoxTitle">ことばの例（1/3）</div>
         <div class="example-controls">
           <button class="example-reveal-btn" id="exampleRevealBtn" type="button">答えを見る</button>
           <button class="example-reset-btn" id="exampleResetBtn" type="button">1問目から</button>
@@ -693,40 +520,6 @@ const modeSections = [
   {
     label: "JLPT N5",
     items: []
-  },
-  {
-    label: "形容詞",
-    items: [
-      { value: "adj_i_tense", text: "い形容詞" },
-      { value: "adj_i_plain", text: "い形容詞の普通形" },
-      { value: "adj_na_tense", text: "な形容詞" },
-      { value: "adj_na_plain", text: "な形容詞の普通形" }
-    ]
-  },
-  {
-    label: "動詞",
-    items: [
-      { value: "verb_g1", text: "動詞・第1グループ" },
-      { value: "verb_g2", text: "動詞・第2グループ" },
-      { value: "verb_g3", text: "動詞・第3グループ" },
-      { value: "verb_plain_form", text: "動詞の普通形" }
-    ]
-  },
-  {
-    label: "敬語（3パターン）",
-    items: [
-      { value: "keigo_rareru", text: "敬語①：（ら）れる形" },
-      { value: "keigo_ogo", text: "敬語②：お／ご〜になる" },
-      { value: "keigo_special", text: "敬語③：特別敬語" }
-    ]
-  },
-  {
-    label: "受身・使役・使役受身",
-    items: [
-      { value: "verb_passive", text: "受身" },
-      { value: "verb_causative", text: "使役" },
-      { value: "verb_causative_passive", text: "使役受身" }
-    ]
   }
 ];
 
@@ -953,8 +746,6 @@ function getKanaWords(ch){
   ];
 }
 
-/* 十字マトリクス用データ要素順:
-   [基本形, { pastPos, futurePos, pastNeg, futureNeg }, ルール補足, 例文3つ配列 [前文, 空欄の答え, 後文]] */
 const data = {
   hiragana: [
     ["あ","a","ant","螞蟻"],["い","i","dog","狗"],["う","u","rabbit","兔子"],
@@ -1042,375 +833,6 @@ const data = {
     ["アイスクリーム","aisukurīmu","ice cream","冰淇淋"],["ゲーム","gēmu","game","遊戲"],["セーター","sētā","sweater","毛衣"],
     ["エレベーター","erebētā","elevator","電梯"],["プール","pūru","pool","游泳池"],["テーブル","tēburu","table","桌子"],
     ["スカート","sukāto","skirt","裙子"],["ボール","bōru","ball","球"],["カード","kādo","card","卡片"]
-  ],
-
-  /* 形容詞の変化（十字表：左＝過去／右＝非過去、上＝肯定／下＝否定） */
-  adj_i_tense: [
-    [
-      "高い",
-      { pastPos: "高かった", futurePos: "高い", pastNeg: "高くなかった", futureNeg: "高くない" },
-      "い形容詞：〜い → 〜くない／〜かった／〜くなかった",
-      [
-        ["この かばん は ちょっと ","高い"," ですね。"],
-        ["きのう かった くつ は あまり ","高くなかった"," です。"],
-        ["この スーパー の やさい は あんまり ","高くない"," です。"]
-      ]
-    ],
-    [
-      "おいしい",
-      { pastPos: "おいしかった", futurePos: "おいしい", pastNeg: "おいしくなかった", futureNeg: "おいしくない" },
-      "い形容詞：〜い → 〜くない／〜かった／〜くなかった",
-      [
-        ["きのう たべた ラーメン は とても ","おいしかった"," です。"],
-        ["この コーヒー は あんまり ","おいしくない"," ですね。"],
-        ["そこの ケーキ は ほんとうに ","おいしい"," よ。"]
-      ]
-    ],
-    [
-      "忙しい",
-      { pastPos: "忙しかった", futurePos: "忙しい", pastNeg: "忙しくなかった", futureNeg: "忙しくない" },
-      "い形容詞：〜い → 〜くない／〜かった／〜くなかった",
-      [
-        ["せんしゅう は とても ","忙しかった"," です。"],
-        ["きょう は そこまで ","忙しくない"," です。"],
-        ["らいしゅう も ちょっと ","忙しい"," かもしれません。"]
-      ]
-    ],
-    [
-      "寒い",
-      { pastPos: "寒かった", futurePos: "寒い", pastNeg: "寒くなかった", futureNeg: "寒くない" },
-      "い形容詞：〜い → 〜くない／〜かった／〜くなかった",
-      [
-        ["きのう の よる は すごく ","寒かった"," です。"],
-        ["きょう は あまり ","寒くない"," ですね。"],
-        ["あさ は ちょっと ","寒い"," から、うわぎ を きてね。"]
-      ]
-    ]
-  ],
-  adj_i_plain: [
-    [
-      "高いです",
-      { pastPos: "高かった", futurePos: "高い", pastNeg: "高くなかった", futureNeg: "高くない" },
-      "",
-      [
-        ["「たかいですか？」「ううん、あまり ","高くない"," よ。」"],
-        ["「たかかったですか？」「うん、すごく ","高かった","。」"],
-        ["「たかくなかったですか？」「うん、ぜんぜん ","高くなかった","。」"]
-      ]
-    ],
-    [
-      "おいしいです",
-      { pastPos: "おいしかった", futurePos: "おいしい", pastNeg: "おいしくなかった", futureNeg: "おいしくない" },
-      "",
-      [
-        ["「おいしいですか？」「うん、ほんとに ","おいしい"," よ。」"],
-        ["「おいしかったですか？」「ううん、あまり ","おいしくなかった","。」"],
-        ["「おいしくないですか？」「うん、ぜんぜん ","おいしくない","。」"]
-      ]
-    ],
-    [
-      "忙しいです",
-      { pastPos: "忙しかった", futurePos: "忙しい", pastNeg: "忙しくなかった", futureNeg: "忙しくない" },
-      "",
-      [
-        ["「いそがしいですか？」「うん、けっこう ","忙しい","。」"],
-        ["「いそがしかったですか？」「うん、すごく ","忙しかった","。」"],
-        ["「いそがしくないですか？」「ううん、いまは ","忙しくない"," よ。」"]
-      ]
-    ]
-  ],
-  adj_na_tense: [
-    [
-      "静か",
-      { pastPos: "静かだった", futurePos: "静かだ", pastNeg: "静かじゃなかった", futureNeg: "静かじゃない" },
-      "な形容詞（普通形）：だ／じゃない／だった／じゃなかった",
-      [
-        ["この へや は いつも ","静かだ"," ね。"],
-        ["きのう の こうえん は あまり ","静かじゃなかった","。"],
-        ["よる は もっと ","静かだった"," と思うよ。"]
-      ]
-    ],
-    [
-      "きれい",
-      { pastPos: "きれいだった", futurePos: "きれいだ", pastNeg: "きれいじゃなかった", futureNeg: "きれいじゃない" },
-      "※「きれい」も な形容詞！普通形は だ／じゃない／だった",
-      [
-        ["きのう みた はなび は すごく ","きれいだった"," ね。"],
-        ["この まち は とても ","きれいだ"," と思う。"],
-        ["あめ の あと は まだ あまり ","きれいじゃない"," かも。"]
-      ]
-    ],
-    [
-      "便利",
-      { pastPos: "便利だった", futurePos: "便利だ", pastNeg: "便利じゃなかった", futureNeg: "便利じゃない" },
-      "な形容詞（普通形）：だ／じゃない／だった／じゃなかった",
-      [
-        ["この えき の ちかく は 本当に ","便利だ","。"],
-        ["まえ の うち は ちょっと ","便利じゃなかった"," な。"],
-        ["バス より でんしゃ の ほう が ","便利だった"," よ。"]
-      ]
-    ],
-    [
-      "暇",
-      { pastPos: "暇だった", futurePos: "暇だ", pastNeg: "暇じゃなかった", futureNeg: "暇じゃない" },
-      "な形容詞（普通形）：だ／じゃない／だった／じゃなかった",
-      [
-        ["きょう の ごご は ちょっと ","暇だ"," んだ。"],
-        ["きのう は いそがしくて ぜんぜん ","暇じゃなかった","。"],
-        ["にちようび は あまり ","暇じゃない"," かもしれない。"]
-      ]
-    ]
-  ],
-  adj_na_plain: [
-    [
-      "静かです",
-      { pastPos: "静かだった", futurePos: "静かだ", pastNeg: "静かじゃなかった", futureNeg: "静かじゃない" },
-      "",
-      [
-        ["「しずかですか？」「うん、すごく ","静かだ"," よ。」"],
-        ["「しずかじゃなかったですか？」「うん、けっこう ","静かじゃなかった","。」"],
-        ["「しずかですか？」「ううん、あんまり ","静かじゃない","。」"]
-      ]
-    ],
-    [
-      "きれいです",
-      { pastPos: "きれいだった", futurePos: "きれいだ", pastNeg: "きれいじゃなかった", futureNeg: "きれいじゃない" },
-      "",
-      [
-        ["「きれいでしたか？」「うん、ほんとに ","きれいだった","。」"],
-        ["「きれいですか？」「うん、とても ","きれいだ"," と思う。」"],
-        ["「きれいじゃないですか？」「ううん、ちょっと ","きれいじゃない"," な。」"]
-      ]
-    ],
-    [
-      "便利です",
-      { pastPos: "便利だった", futurePos: "便利だ", pastNeg: "便利じゃなかった", futureNeg: "便利じゃない" },
-      "",
-      [
-        ["「べんりですか？」「うん、とても ","便利だ"," よ。」"],
-        ["「べんりでしたか？」「うん、すごく ","便利だった","。」"],
-        ["「べんりじゃないですか？」「ううん、あまり ","便利じゃない","。」"]
-      ]
-    ]
-  ],
-
-  /* 動詞の変化（十字表：左＝過去／右＝非過去、上＝肯定／下＝否定） */
-  verb_g1: [
-    [
-      "行く",
-      { pastPos: "行った", futurePos: "行く", pastNeg: "行かなかった", futureNeg: "行かない" },
-      "",
-      [
-        ["きのう は あめだったから、どこへも ","行かなかった","。"],
-        ["あした は じかんがないから、たぶん ","行かない","。"],
-        ["せんしゅう の にちようび、うみへ ","行った"," よ。"]
-      ]
-    ],
-    [
-      "飲む",
-      { pastPos: "飲んだ", futurePos: "飲む", pastNeg: "飲まなかった", futureNeg: "飲まない" },
-      "",
-      [
-        ["よる は ねむれなくなるから、コーヒー を ","飲まない","。"],
-        ["きのう は あつかったから、みず を たくさん ","飲んだ","。"],
-        ["さっき は まだ なんにも ","飲まなかった","。"]
-      ]
-    ],
-    [
-      "書く",
-      { pastPos: "書いた", futurePos: "書く", pastNeg: "書かなかった", futureNeg: "書かない" },
-      "",
-      [
-        ["まいにち にっき を ","書かない"," けど、しゅうまつ は 書く。"],
-        ["きのう せんせい に てがみ を ","書いた","。"],
-        ["けさ は まだ メモ を ","書かなかった","。"]
-      ]
-    ],
-    [
-      "待つ",
-      { pastPos: "待った", futurePos: "待つ", pastNeg: "待たなかった", futureNeg: "待たない" },
-      "",
-      [
-        ["でんしゃ が おくれても、あまり ","待たない","。"],
-        ["えき の まえ で 30ぷん ","待った"," よ。"],
-        ["きょう は じかんが なかったから、","待たなかった","。"]
-      ]
-    ]
-  ],
-  verb_g2: [
-    [
-      "食べる",
-      { pastPos: "食べた", futurePos: "食べる", pastNeg: "食べなかった", futureNeg: "食べない" },
-      "",
-      [
-        ["けさ は いそがしくて、あさごはん を ","食べなかった","。"],
-        ["おなか が いっぱいだから、もう ","食べない","。"],
-        ["きのう の ばん、おいしい すし を ","食べた"," よ。"]
-      ]
-    ],
-    [
-      "見る",
-      { pastPos: "見た", futurePos: "見る", pastNeg: "見なかった", futureNeg: "見ない" },
-      "",
-      [
-        ["よる は おそいから、テレビ を ","見ない","。"],
-        ["きのう ともだち と えいが を ","見た"," よ。"],
-        ["けさ は ニュース を ","見なかった","。"]
-      ]
-    ],
-    [
-      "起きる",
-      { pastPos: "起きた", futurePos: "起きる", pastNeg: "起きなかった", futureNeg: "起きない" },
-      "",
-      [
-        ["やすみ の ひ は はやく ","起きない","。"],
-        ["けさ は 6じ に ","起きた"," よ。"],
-        ["きのう の あさ は なかなか ","起きなかった","。"]
-      ]
-    ],
-    [
-      "寝る",
-      { pastPos: "寝た", futurePos: "寝る", pastNeg: "寝なかった", futureNeg: "寝ない" },
-      "",
-      [
-        ["いつも 12じ まえ に ","寝る","。"],
-        ["きのう は 1じ まで ","寝なかった","。"],
-        ["おととい は つかれて すぐ ","寝た","。"]
-      ]
-    ]
-  ],
-  verb_g3: [
-    [
-      "来る",
-      { pastPos: "来た", futurePos: "来る", pastNeg: "来なかった", futureNeg: "来ない" },
-      "",
-      [
-        ["きょう は でんしゃ が おくれて、まだ ","来ない","。"],
-        ["きのう の かいぎ に は、かれ は ","来なかった","。"],
-        ["さっき ともだち が へや に ","来た"," よ。"]
-      ]
-    ],
-    [
-      "する",
-      { pastPos: "した", futurePos: "する", pastNeg: "しなかった", futureNeg: "しない" },
-      "",
-      [
-        ["しゅうまつ は うんどう を ","しない"," ことが多い。"],
-        ["きのう の ばん、そうじ を ","した"," よ。"],
-        ["けさ は まだ べんきょう を ","しなかった","。"]
-      ]
-    ],
-    [
-      "勉強する",
-      { pastPos: "勉強した", futurePos: "勉強する", pastNeg: "勉強しなかった", futureNeg: "勉強しない" },
-      "",
-      [
-        ["まいにち 30ぷん にほんご を ","勉強する","。"],
-        ["きのう は つかれて ","勉強しなかった","。"],
-        ["せんしゅう は たくさん ","勉強した"," よ。"]
-      ]
-    ],
-    [
-      "散歩する",
-      { pastPos: "散歩した", futurePos: "散歩する", pastNeg: "散歩しなかった", futureNeg: "散歩しない" },
-      "",
-      [
-        ["あめ の ひ は そと を ","散歩しない","。"],
-        ["きのう の ゆうがた、こうえん を ","散歩した","。"],
-        ["けさ は いそがしくて ","散歩しなかった","。"]
-      ]
-    ]
-  ],
-  verb_plain_form: [
-    [
-      "行きます",
-      { pastPos: "行った", futurePos: "行く", pastNeg: "行かなかった", futureNeg: "行かない" },
-      "普通形：行く／行かない／行った／行かなかった",
-      [
-        ["「あした いきますか？」「ううん、","行かない"," と思う。」"],
-        ["「きのう いきましたか？」「うん、","行った"," よ。」"],
-        ["「きのう いきませんでしたか？」「うん、","行かなかった","。」"]
-      ]
-    ],
-    [
-      "食べます",
-      { pastPos: "食べた", futurePos: "食べる", pastNeg: "食べなかった", futureNeg: "食べない" },
-      "普通形：食べる／食べない／食べた／食べなかった",
-      [
-        ["「もう たべましたか？」「うん、さっき ","食べた","。」"],
-        ["「からいもの たべますか？」「ううん、ぜんぜん ","食べない","。」"],
-        ["「ひるごはん たべませんでしたか？」「うん、まだ ","食べなかった","。」"]
-      ]
-    ],
-    [
-      "見ます",
-      { pastPos: "見た", futurePos: "見る", pastNeg: "見なかった", futureNeg: "見ない" },
-      "普通形：見る／見ない／見た／見なかった",
-      [
-        ["「その えいが みましたか？」「うん、きのう ","見た"," よ。」"],
-        ["「テレビ みますか？」「ううん、あまり ","見ない"," な。」"],
-        ["「ニュース みませんでしたか？」「うん、きょう は ","見なかった","。」"]
-      ]
-    ],
-    [
-      "します",
-      { pastPos: "した", futurePos: "する", pastNeg: "しなかった", futureNeg: "しない" },
-      "普通形：する／しない／した／しなかった",
-      [
-        ["「しゅくだい しましたか？」「うん、もう ","した"," よ。」"],
-        ["「うんどう しますか？」「ううん、あんまり ","しない","。」"],
-        ["「きのう れんしゅう しませんでしたか？」「うん、","しなかった","。」"]
-      ]
-    ]
-  ],
-
-  /* 敬語①：（ら）れる形 */
-  keigo_rareru: [
-    ["行く","行かれる","社長・上司の移動（1グループ：a段＋れる）",[["社長は来週、大阪支社へ","行かれます","。"],["部長はもう会場に","行かれました","か。"],["先輩は毎日、歩いて駅まで","行かれる","そうです。"]]],
-    ["待つ","待たれる","上司・お客様の待機（1グループ：a段＋れる）",[["お客様はロビーで","待たれています","。"],["課長は会議室で","待たれていました","よ。"],["社長が","待たれる","ので、急ぎましょう。"]]],
-    ["食べる","食べられる","上司・先生の食事（2グループ：られる）",[["先生はいつもお昼に社員食堂で","食べられます","。"],["部長は辛い料理もよく","食べられる","んですか。"],["先輩は朝ごはんを","食べられない","ことが多いそうです。"]]],
-    ["来る","来られる","社長・ゲストの来社（3グループ：来られる）",[["社長は午後2時に会社へ","来られます","。"],["ゲストの先生はもう","来られました","か。"],["上司が","来られる","前に資料を並べましょう。"]]]
-  ],
-
-  /* 敬語②：お／ご〜になる */
-  keigo_ogo: [
-    ["読む","お読みになる","社長・上司の行動（お＋ます形＋になる）",[["社長はもう資料を","お読みになりました","でしょうか。"],["部長が会議のメモを","お読みになる","のを待っています。"],["先生は毎回、学生のレポートを丁寧に","お読みになります","。"]]],
-    ["書く","お書きになる","上司・目上の行動（お＋ます形＋になる）",[["課長はホワイトボードに予定を","お書きになりました","。"],["先輩はいつも分かりやすくメモを","お書きになります","。"],["社長がサインを","お書きになる","ペンはそちらにあります。"]]],
-    ["帰る","お帰りになる","社長・お客様の帰宅（お＋ます形＋になる）",[["社長は今日はもう","お帰りになりました","よ。"],["上司は何時ごろ","お帰りになります","か。"],["お客様が","お帰りになった","あと、部屋を片付けました。"]]],
-    ["連絡する","ご連絡になる","取引先・上司の連絡（ご＋サ変名詞＋になる）",[["部長からまた後ほど","ご連絡になります","。"],["取引先の社長は昨日、直接","ご連絡になりました","。"],["先輩が","ご連絡になる","のをここで待てばいいですか。"]]],
-    ["説明する","ご説明する","※これは謙譲語（自分・自社側）— 違いに注意！",[["私から新しいシステムについて","ご説明します","。"],["課長、この点は私から先方に","ご説明しましょうか","。"],["後輩にわかりやすく","説明する","（敬語を使わない形）"]]]
-  ],
-
-  /* 敬語③：特別敬語 */
-  keigo_special: [
-    ["食べる・飲む","召し上がる","社長・上司・お客様の飲食（特別敬語）",[["社長はコーヒーを","召し上がります","か。"],["お客様はもうお食事を","召し上がりました","か。"],["部長はいつも甘いものをよく","召し上がります","ね。"]]],
-    ["行く・来る・いる","いらっしゃる","社長・上司・先生の移動や在席（特別敬語）",[["社長は今、応接室に","いらっしゃいます","。"],["課長は今日はまだ会社に","いらっしゃいません","。"],["先生は明日、学校へ","いらっしゃいます","か。"]]],
-    ["見る","ご覧になる","社長・上司・先輩が確認・鑑賞する（特別敬語）",[["社長、この見積書を","ご覧ください","。"],["部長はもう新しい企画書を","ご覧になりました","か。"],["先輩はテレビのニュースを毎日","ご覧になる","そうです。"]]],
-    ["言う","おっしゃる","社長・上司・先生の発言（特別敬語）",[["社長は何と","おっしゃいました","か。"],["上司が「今日は早く帰れ」と","おっしゃいました","。"],["先生はいつも大事なことを","おっしゃいます","。"]]]
-  ],
-
-  /* 受身 */
-  verb_passive: [
-    ["褒める","褒められる","誰に・どんな状況でされるか（〜に褒められる）",[["私はプレゼンを上司に","褒められました","。"],["後輩は一生懸命やったので、みんなに","褒められた","。"],["子供は絵を先生に","褒められて","うれしそうだった。"]]],
-    ["踏む","踏まれる","迷惑・被害の受身（〜に足を踏まれる）",[["満員電車で、知らない人に足を","踏まれました","。"],["後ろを歩いていた人に、かかとを","踏まれた","。"],["雨の日は足元が滑って人に","踏まれやすい","です。"]]],
-    ["作る","作られる","モノ・仕組みが作られる受身（主語がモノ）",[["このお菓子は北海道の工場で","作られています","。"],["新しいルールは来月から","作られる","予定です。"],["その建物は100年前に","作られた","そうです。"]]],
-    ["叱る","叱られる","立場が上の人から注意される受身（〜に叱られる）",[["遅刻して、課長に","叱られました","。"],["宿題を忘れると、先生に","叱られる","よ。"],["ミスを隠すと、あとでもっと","叱られる","かもしれない。"]]]
-  ],
-
-  /* 使役 */
-  verb_causative: [
-    ["行く","行かせる","誰を・どこへ行かせるか（人＋を／場所＋へ）",[["部長は新人を一人で出張に","行かせました","。"],["親は子どもを夏休みキャンプに","行かせる","ことにした。"],["急ぎの書類だから、バイク便で","行かせよう","。"]]],
-    ["食べる","食べさせる","誰に・何を食べさせるか（人＋に／物＋を）",[["母は嫌いな野菜も子どもに少し","食べさせます","。"],["先輩は後輩においしいラーメンを","食べさせて","くれた。"],["薬を飲んだあと、病人におかゆを","食べさせた","。"]]],
-    ["待つ","待たせる","相手を待たせる状況・立場（人＋を待たせる）",[["電車が遅れて、お客様を15分も","待たせてしまった","。"],["先生は学生を教室の外で","待たせた","。"],["あまり長く","待たせる","と、帰ってしまうかもしれない。"]]],
-    ["手伝う","手伝わせる","誰に・何を手伝わせるか（人＋に／物＋を）",[["父は息子に庭の草むしりを","手伝わせました","。"],["先輩は後輩に資料のコピーを","手伝わせた","。"],["引っ越しの日は、友だちにも少し","手伝わせる","つもりだ。"]]]
-  ],
-
-  /* 使役受身 */
-  verb_causative_passive: [
-    ["待つ","待たされる","自分が待たされる立場（〜に待たされる）",[["予約していたのに、病院で1時間も","待たされました","。"],["バスが渋滞して、駅でずっと","待たされた","。"],["混雑する日は、受付で長く","待たされる","ことがあります。"]]],
-    ["手伝う","手伝わせられる","頼まれて・させられて手伝う立場（〜に手伝わせられる）",[["休みの日に、兄に引っ越しを","手伝わせられました","。"],["準備が終わるまで、みんなで片付けを","手伝わせられた","。"],["急な残業で、後輩に資料作りを","手伝わせられる","形になった。"]]],
-    ["食べる","食べさせられる","食べたくないのに・させられる立場（〜に食べさせられる）",[["子どものころ、ピーマンを無理やり","食べさせられました","。"],["旅行先で、すごく辛い料理を","食べさせられた","。"],["おなかいっぱいなのに、デザートまで","食べさせられた","。"]]],
-    ["走る","走らされる","走らされる状況・立場（〜に走らされる）",[["部活で、コーチにグラウンドを10周","走らされました","。"],["寝坊して、駅まで全力で","走らされた","。"],["雨が降ってきたのに、傘なしで駅まで","走らされた","。"]]]
   ]
 };
 
@@ -1517,30 +939,6 @@ function isKanaMode(mode = currentMode){
   );
 }
 
-function isCrossMatrixMode(mode = currentMode){
-  return (
-    mode === "adj_i_tense" ||
-    mode === "adj_i_plain" ||
-    mode === "adj_na_tense" ||
-    mode === "adj_na_plain" ||
-    mode === "verb_g1" ||
-    mode === "verb_g2" ||
-    mode === "verb_g3" ||
-    mode === "verb_plain_form"
-  );
-}
-
-function isGrammarExampleMode(mode = currentMode){
-  return (
-    mode === "keigo_rareru" ||
-    mode === "keigo_ogo" ||
-    mode === "keigo_special" ||
-    mode === "verb_passive" ||
-    mode === "verb_causative" ||
-    mode === "verb_causative_passive"
-  );
-}
-
 function getModeLabel(modeVal){
   for(const sec of modeSections){
     const found = sec.items.find(it => it.value === modeVal);
@@ -1624,13 +1022,7 @@ function renderSearchResults(query){
 
       const entries = data[item.value] || [];
       for(const entry of entries){
-        const matrixText = (entry[1] && typeof entry[1] === "object")
-          ? Object.values(entry[1]).join(" ")
-          : "";
-        const exText = Array.isArray(entry[3])
-          ? entry[3].map(x => x.join(" ")).join(" ")
-          : `${entry[2] || ""} ${entry[3] || ""}`;
-        const hay = `${entry[0] || ""} ${typeof entry[1] === "string" ? entry[1] : ""} ${matrixText} ${typeof entry[2] === "string" ? entry[2] : ""} ${exText}`.toLowerCase();
+        const hay = `${entry[0] || ""} ${entry[1] || ""} ${entry[2] || ""} ${entry[3] || ""}`.toLowerCase();
         if(hay.includes(q)){
           wordMatches.push({
             type: "word",
@@ -1672,9 +1064,7 @@ function renderSearchResults(query){
         setModeDrawerState(false, false);
       });
     }else{
-      const subLabel = typeof m.entry[1] === "string"
-        ? m.entry[1]
-        : (m.entry[1] && typeof m.entry[1] === "object" ? m.entry[1].futurePos : "");
+      const subLabel = m.entry[1] || "";
       btn.innerHTML = `<span class="search-result-main">${m.entry[0]}</span><span class="search-result-sub">${subLabel} · ${m.modeText}</span>`;
       btn.addEventListener("click", () => {
         running = false;
@@ -1802,7 +1192,6 @@ function showModeIntro(){
   $("mainChar").textContent = label;
   applyCharScale(label, true);
   renderAnswer();
-  renderCrossMatrix();
   renderExamples();
 }
 function setCurrent(item){
@@ -1812,44 +1201,10 @@ function setCurrent(item){
   $("mainChar").textContent = item[0];
   applyCharScale(item[0], false);
   renderAnswer();
-  renderCrossMatrix();
   renderExamples();
 }
 function isNumberMode(){
   return currentMode.startsWith("num_");
-}
-
-function renderCrossMatrix(){
-  const box = $("crossMatrixBox");
-  if(isModeIntro || !isCrossMatrixMode() || !current[1] || typeof current[1] !== "object"){
-    box.classList.remove("visible");
-    return;
-  }
-
-  box.classList.add("visible");
-  $("crossTitle").textContent = "";
-  $("crossNote").textContent = "";
-
-  const m = current[1];
-  const cells = [
-    ["cellPastPos", m.pastPos],
-    ["cellFuturePos", m.futurePos],
-    ["cellPastNeg", m.pastNeg],
-    ["cellFutureNeg", m.futureNeg]
-  ];
-
-  cells.forEach(([id, val]) => {
-    const el = $(id);
-    if(revealed){
-      el.textContent = val || "—";
-      el.classList.remove("hidden-ans");
-      el.classList.add("revealed-ans");
-    }else{
-      el.textContent = "？";
-      el.classList.remove("revealed-ans");
-      el.classList.add("hidden-ans");
-    }
-  });
 }
 
 function updateStepButtonLabel(btn, totalCount){
@@ -1910,36 +1265,6 @@ function renderExamples(){
     return;
   }
 
-  /* 十字表モード・敬語・受身・使役・使役受身：例文3つ（1→2→3段階表示） */
-  if((isCrossMatrixMode() || isGrammarExampleMode()) && Array.isArray(current[3])){
-    const exList = current[3];
-    const total = exList.length;
-    box.classList.add("visible");
-    titleEl.textContent = `例文を考えましょう（${visibleCount}/${total}）`;
-    updateStepButtonLabel(btn, total);
-
-    listEl.innerHTML = "";
-    exList.slice(0, visibleCount).forEach((ex, idx) => {
-      const [prefix, answer, suffix] = ex;
-      const showAns = idx < visibleCount - 1 || currentStepAnswered;
-
-      const row = document.createElement("div");
-      row.className = "example-item";
-
-      const line = document.createElement("div");
-      const span = document.createElement("span");
-      span.className = "example-blank" + (showAns ? " answered" : "");
-      span.textContent = showAns ? answer : "＿＿＿＿＿＿";
-
-      line.append(`${idx + 1}. ${prefix}`);
-      line.appendChild(span);
-      line.append(suffix);
-      row.appendChild(line);
-      listEl.appendChild(row);
-    });
-    return;
-  }
-
   box.classList.remove("visible");
   listEl.innerHTML = "";
 }
@@ -1965,33 +1290,6 @@ function renderAnswer(){
     $("inExtra").style.display = "none";
     $("inWheelAnswer").classList.remove("visible");
     $("wheelBox").classList.remove("has-answer");
-    updateBulkBtn();
-    return;
-  }
-
-  /* 十字表モードは答えを十字表側に出すため、枠内は空にする */
-  if(isCrossMatrixMode()){
-    $("inRomaji").textContent = "";
-    $("inRomaji").classList.add("hidden");
-    $("inExtra").textContent = "";
-    $("inExtra").style.display = "none";
-    $("inWheelAnswer").classList.remove("visible");
-    $("wheelBox").classList.remove("has-answer");
-    updateBulkBtn();
-    return;
-  }
-
-  if(isGrammarExampleMode()){
-    const answerText = revealed ? (current[1] || "") : "";
-    const noteText = revealed ? (current[2] || "") : "";
-    $("inRomaji").textContent = answerText;
-    $("inRomaji").classList.toggle("hidden", !answerText);
-    $("inExtra").textContent = noteText;
-    $("inExtra").style.display = noteText ? "" : "none";
-
-    const showInWheel = Boolean(answerText || noteText);
-    $("inWheelAnswer").classList.toggle("visible", showInWheel);
-    $("wheelBox").classList.toggle("has-answer", showInWheel);
     updateBulkBtn();
     return;
   }
@@ -2055,7 +1353,6 @@ function start(){
     syncActionButtons();
     revealed = true;
     renderAnswer();
-    renderCrossMatrix();
     setStatus("");
     return;
   }
@@ -2115,7 +1412,6 @@ function stop(auto = false){
     progress(currentProgress);
     revealed = true;
     renderAnswer();
-    renderCrossMatrix();
     setStatus("");
   }
 }
@@ -2133,7 +1429,6 @@ function reveal(resetRing = false){
   }
   revealed = true;
   renderAnswer();
-  renderCrossMatrix();
   setStatus("");
 }
 function toggleHints(){
@@ -2142,7 +1437,6 @@ function toggleHints(){
     setCurrent(current);
     revealed = true;
     renderAnswer();
-    renderCrossMatrix();
     setStatus("");
     return;
   }
@@ -2158,7 +1452,6 @@ function toggleHints(){
 
   revealed = !revealed;
   renderAnswer();
-  renderCrossMatrix();
   setStatus("");
 }
 function reset(){
