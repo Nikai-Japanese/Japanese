@@ -696,6 +696,1972 @@ const modeSections = [
       { value: "num_100", text: "100刻み（0〜900）" },
       { value: "num_1000", text: "1000刻み（0〜9000）" },
       { value: "num_10000", text: "1万刻み（0〜90000）" }
+      { value: "num_random_10000", text: "ランダム（1〜10000）" }
+    ]
+  },
+  {
+    label: "日付・月（1月〜12月・1日〜31日）",
+    items: [
+      { value: "date_months", text: "月（1月〜12月）" },
+      { value: "date_days", text: "日（1日〜31日）" },
+      { value: "date_combo", text: "月＋日（ランダム）" }
+    ]
+  },
+  {
+    label: "文法・単語ページ",
+    items: []
+  }
+];
+
+/* 1月〜12月・1日〜31日マスターデータ */
+const MONTH_ITEMS = [
+  { kanji: "1月", kana: "いちがつ", romaji: "ichigatsu", en: "January", special: false },
+  { kanji: "2月", kana: "にがつ", romaji: "nigatsu", en: "February", special: false },
+  { kanji: "3月", kana: "さんがつ", romaji: "sangatsu", en: "March", special: false },
+  { kanji: "4月", kana: "しがつ", romaji: "shigatsu", en: "April", special: true },
+  { kanji: "5月", kana: "ごがつ", romaji: "gogatsu", en: "May", special: false },
+  { kanji: "6月", kana: "ろくがつ", romaji: "rokugatsu", en: "June", special: false },
+  { kanji: "7月", kana: "しちがつ", romaji: "shichigatsu", en: "July", special: true },
+  { kanji: "8月", kana: "はちがつ", romaji: "hachigatsu", en: "August", special: false },
+  { kanji: "9月", kana: "くがつ", romaji: "kugatsu", en: "September", special: true },
+  { kanji: "10月", kana: "じゅうがつ", romaji: "jūgatsu", en: "October", special: false },
+  { kanji: "11月", kana: "じゅういちがつ", romaji: "jūichigatsu", en: "November", special: false },
+  { kanji: "12月", kana: "じゅうにがつ", romaji: "jūnigatsu", en: "December", special: false }
+];
+
+const DAY_ITEMS = [
+  { kanji: "1日", kana: "ついたち", romaji: "tsuitachi", en: "1st", special: true },
+  { kanji: "2日", kana: "ふつか", romaji: "futsuka", en: "2nd", special: true },
+  { kanji: "3日", kana: "みっか", romaji: "mikka", en: "3rd", special: true },
+  { kanji: "4日", kana: "よっか", romaji: "yokka", en: "4th", special: true },
+  { kanji: "5日", kana: "いつか", romaji: "itsuka", en: "5th", special: true },
+  { kanji: "6日", kana: "むいか", romaji: "muika", en: "6th", special: true },
+  { kanji: "7日", kana: "なのか", romaji: "nanoka", en: "7th", special: true },
+  { kanji: "8日", kana: "ようか", romaji: "yōka", en: "8th", special: true },
+  { kanji: "9日", kana: "ここのか", romaji: "kokonoka", en: "9th", special: true },
+  { kanji: "10日", kana: "とおか", romaji: "tōka", en: "10th", special: true },
+  { kanji: "11日", kana: "じゅういちにち", romaji: "jūichinichi", en: "11th", special: false },
+  { kanji: "12日", kana: "じゅうににち", romaji: "jūninichi", en: "12th", special: false },
+  { kanji: "13日", kana: "じゅうさんにち", romaji: "jūsannichi", en: "13th", special: false },
+  { kanji: "14日", kana: "じゅうよっか", romaji: "jūyokka", en: "14th", special: true },
+  { kanji: "15日", kana: "じゅうごにち", romaji: "jūgonichi", en: "15th", special: false },
+  { kanji: "16日", kana: "じゅうろくにち", romaji: "jūrokunichi", en: "16th", special: false },
+  { kanji: "17日", kana: "じゅうしちにち", romaji: "jūshichinichi", en: "17th", special: false },
+  { kanji: "18日", kana: "じゅうはちにち", romaji: "jūhachinichi", en: "18th", special: false },
+  { kanji: "19日", kana: "じゅうくにち", romaji: "jūkunichi", en: "19th", special: false },
+  { kanji: "20日", kana: "はつか", romaji: "hatsuka", en: "20th", special: true },
+  { kanji: "21日", kana: "にじゅういちにち", romaji: "nijūichinichi", en: "21st", special: false },
+  { kanji: "22日", kana: "にじゅうににち", romaji: "nijūninichi", en: "22nd", special: false },
+  { kanji: "23日", kana: "にじゅうさんにち", romaji: "nijūsannichi", en: "23rd", special: false },
+  { kanji: "24日", kana: "にじゅうよっか", romaji: "nijūyokka", en: "24th", special: true },
+  { kanji: "25日", kana: "にじゅうごにち", romaji: "nijūgonichi", en: "25th", special: false },
+  { kanji: "26日", kana: "にじゅうろくにち", romaji: "nijūrokunichi", en: "26th", special: false },
+  { kanji: "27日", kana: "にじゅうしちにち", romaji: "nijūshichinichi", en: "27th", special: false },
+  { kanji: "28日", kana: "にじゅうはちにち", romaji: "nijūhachinichi", en: "28th", special: false },
+  { kanji: "29日", kana: "にじゅうくにち", romaji: "nijūkunichi", en: "29th", special: false },
+  { kanji: "30日", kana: "さんじゅうにち", romaji: "sanjūnichi", en: "30th", special: false },
+  { kanji: "31日", kana: "さんじゅういちにち", romaji: "sanjūichinichi", en: "31st", special: false }
+];
+
+/* ひらがな・カタカナ単語ヘルパー: [単語, 読み／意味] */
+const KANA_WORDS = {
+  "あ": [["あさ","asa / morning"],["あめ","ame / rain"],["あおい","aoi / blue"]],
+  "い": [["いぬ","inu / dog"],["いす","isu / chair"],["いえ","ie / house"]],
+  "う": [["うみ","umi / sea"],["うた","uta / song"],["うさぎ","usagi / rabbit"]],
+  "え": [["えき","eki / station"],["えほん","ehon / picture book"],["えんぴつ","enpitsu / pencil"]],
+  "お": [["おちゃ","ocha / tea"],["おと","oto / sound"],["おおきい","ōkii / big"]],
+  "か": [["かお","kao / face"],["かさ","kasa / umbrella"],["かばん","kaban / bag"]],
+  "き": [["きって","kitte / stamp"],["きっぷ","kippu / ticket"],["きのう","kinō / yesterday"]],
+  "く": [["くつ","kutsu / shoes"],["くも","kumo / cloud"],["くるま","kuruma / car"]],
+  "け": [["けさ","kesa / this morning"],["けしき","keshiki / scenery"],["けむり","kemuri / smoke"]],
+  "こ": [["こども","kodomo / child"],["こえ","koe / voice"],["こたえ","kotae / answer"]],
+  "さ": [["さかな","sakana / fish"],["さくら","sakura / cherry blossom"],["さむい","samui / cold"]],
+  "し": [["しろ","shiro / white"],["しま","shima / island"],["しごと","shigoto / work"]],
+  "す": [["すし","sushi / sushi"],["すいか","suika / watermelon"],["すき","suki / like"]],
+  "せ": [["せんせい","sensei / teacher"],["せかい","sekai / world"],["せなか","senaka / back"]],
+  "そ": [["そら","sora / sky"],["そこ","soko / there"],["そと","soto / outside"]],
+  "た": [["たまご","tamago / egg"],["たべる","taberu / to eat"],["たのしい","tanoshii / fun"]],
+  "ち": [["ちず","chizu / map"],["ちかい","chikai / near"],["ちから","chikara / power"]],
+  "つ": [["つき","tsuki / moon"],["つくえ","tsukue / desk"],["つよい","tsuyoi / strong"]],
+  "て": [["てがみ","tegami / letter"],["てぶくろ","tebukuro / gloves"],["てんき","tenki / weather"]],
+  "と": [["とり","tori / bird"],["とけい","tokei / clock"],["ともだち","tomodachi / friend"]],
+  "な": [["なつ","natsu / summer"],["なまえ","namae / name"],["ながい","nagai / long"]],
+  "に": [["にく","niku / meat"],["にわ","niwa / garden"],["にほん","Nihon / Japan"]],
+  "ぬ": [["ぬの","nuno / cloth"],["ぬぐ","nugu / to take off"],["ぬれる","nureru / to get wet"]],
+  "ね": [["ねこ","neko / cat"],["ねる","neru / to sleep"],["ねだん","nedan / price"]],
+  "の": [["のみもの","nomimono / drink"],["のり","nori / glue / seaweed"],["のぼる","noboru / to climb"]],
+  "は": [["はな","hana / flower"],["はし","hashi / chopsticks / bridge"],["はやい","hayai / fast / early"]],
+  "ひ": [["ひる","hiru / daytime / noon"],["ひと","hito / person"],["ひこうき","hikōki / airplane"]],
+  "ふ": [["ふゆ","fuyu / winter"],["ふね","fune / ship"],["ふるい","furui / old"]],
+  "へ": [["へや","heya / room"],["へた","heta / unskillful"],["へいわ","heiwa / peace"]],
+  "ほ": [["ほん","hon / book"],["ほし","hoshi / star"],["ほそい","hosoi / thin"]],
+  "ま": [["まど","mado / window"],["まち","machi / town"],["まいにち","mainichi / every day"]],
+  "み": [["みず","mizu / water"],["みせ","mise / shop"],["みじかい","mijikai / short"]],
+  "む": [["むし","mushi / insect"],["むすこ","musuko / son"],["むずかしい","muzukashii / difficult"]],
+  "め": [["めがね","megane / glasses"],["める","-- / --"],["めずらしい","mezurashii / rare"]],
+  "も": [["もも","momo / peach"],["もり","mori / forest"],["もの","mono / thing"]],
+  "や": [["やま","yama / mountain"],["やさい","yasai / vegetable"],["やすい","yasui / cheap"]],
+  "ゆ": [["ゆき","yuki / snow"],["ゆび","yubi / finger"],["ゆうめい","yūmei / famous"]],
+  "よ": [["よる","yoru / night"],["よむ","yomu / to read"],["よわい","yowai / weak"]],
+  "ら": [["らいしゅう","raishū / next week"],["らく","raku / easy / comfortable"],["らん","ran / orchid"]],
+  "り": [["りんご","ringo / apple"],["りょうり","ryōri / cooking"],["りょこう","ryokō / travel"]],
+  "る": [["るす","rusu / away from home"],["るーる","rūru / rule"],["るびー","rubī / ruby"]],
+  "れ": [["れいぞうこ","reizōko / refrigerator"],["れんしゅう","renshū / practice"],["れきし","rekishi / history"]],
+  "ろ": [["ろうそく","rōsoku / candle"],["ろく","roku / six"],["ろっぴゃく","roppyaku / 600"]],
+  "わ": [["わたし","watashi / I / me"],["わかい","wakai / young"],["わかる","wakaru / to understand"]],
+  "を": [["ほんを よむ","hon o yomu / read a book"],["みずを のむ","mizu o nomu / drink water"],["てがみを かく","tegami o kaku / write a letter"]],
+  "ん": [["ぱん","pan / bread"],["ほん","hon / book"],["しんぶん","shinbun / newspaper"]],
+
+  "きゃ": [["きゃく","kyaku / guest / customer"],["きゃべつ","kyabetsu / cabbage"],["きゃんぷ","kyanpu / camp"]],
+  "きゅ": [["きゅうり","kyūri / cucumber"],["きゅうけい","kyūkei / break"],["きゅうりょう","kyūryō / salary"]],
+  "きょ": [["きょう","kyō / today"],["きょうしつ","kyōshitsu / classroom"],["きょねん","kyonen / last year"]],
+  "しゃ": [["しゃしん","shashin / photo"],["しゃつ","shatsu / shirt"],["しゃかい","shakai / society"]],
+  "しゅ": [["しゅくだい","shukudai / homework"],["しゅみ","shumi / hobby"],["しゅっぱつ","shuppatsu / departure"]],
+  "しょ": [["しょくじ","shokuji / meal"],["しょるい","shorui / document"],["しょうらい","shōrai / future"]],
+  "ちゃ": [["ちゃいろ","chairo / brown"],["ちゃわん","chawan / rice bowl"],["ちゃんねる","channeru / channel"]],
+  "ちゅ": [["ちゅうもん","chūmon / order"],["ちゅうしゃ","chūsha / parking"],["ちゅうい","chūi / attention"]],
+  "ちょ": [["ちょこれーと","chokorēto / chocolate"],["ちょうしょく","chōshoku / breakfast"],["ちょっと","chotto / a little"]],
+  "にゃ": [["にゃんこ","nyanko / kitty"],["にゃー","nyā / meow"],["にゃんにゃん","nyannyan / meow-meow"]],
+  "にゅ": [["にゅうがく","nyūgaku / school entrance"],["にゅういん","nyūin / hospitalization"],["にゅーす","nyūsu / news"]],
+  "にょ": [["にょろにょろ","nyoronyoro / wiggly"],["にょきにょき","nyokinyoki / popping up"],["にょっきり","nyokkiri / sticking out"]],
+  "ひゃ": [["ひゃく","hyaku / 100"],["ひゃっかりょうらん","hyakkaryōran / blooming flowers"],["ひゃくえん","hyaku-en / 100 yen"]],
+  "ひゅ": [["ひゅーまん","hyūman / human"],["ひゅっと","hyutto / with a whoosh"],["ひゅるる","hyururu / whistling wind"]],
+  "ひょ": [["ひょうか","hyōka / evaluation"],["ひょうばん","hyōban / reputation"],["ひょうめん","hyōmen / surface"]],
+  "みゃ": [["みゃく","myaku / pulse"],["みゃー","myā / meow"],["みゃお","myao / meow"]],
+  "みゅ": [["みゅーじっく","myūjikku / music"],["みゅーじあむ","myūjiamu / museum"],["みゅーと","myūto / mute"]],
+  "みょ": [["みょうじ","myōji / surname"],["みょうにち","myōnichi / tomorrow (formal)"],["みょうに","myōni / strangely"]],
+  "りゃ": [["りゃく","ryaku / abbreviation"],["りゃくご","ryakugo / acronym"],["りゃくず","ryakuzu / sketch map"]],
+  "りゅ": [["りゅうがく","ryūgaku / study abroad"],["りゅうこう","ryūkō / trend"],["りゅうりょう","ryūryō / flow rate"]],
+  "りょ": [["りょこう","ryokō / travel"],["りょうり","ryōri / cooking"],["りょうしん","ryōshin / parents"]],
+  "ぎゃ": [["ぎゃく","gyaku / opposite / reverse"],["ぎゃらりー","gyararī / gallery"],["ぎゃっぷ","gyappu / gap"]],
+  "ぎゅ": [["ぎゅうにく","gyūniku / beef"],["ぎゅうにゅう","gyūnyū / milk"],["ぎゅっと","gyutto / tightly"]],
+  "ぎょ": [["ぎょうざ","gyōza / gyoza"],["ぎょうじ","gyōji / event"],["ぎょぎょう","gyogyō / fishing industry"]],
+  "じゃ": [["じゃがいも","jagaimo / potato"],["じゃま","jama / in the way"],["じゃむ","jamu / jam"]],
+  "じゅ": [["じゅう","jū / 10"],["じゅうしょ","jūsho / address"],["じゅぎょう","jugyō / class"]],
+  "じょ": [["じょせい","josei / woman"],["じょうず","jōzu / good at"],["じょうほう","jōhō / information"]],
+  "びゃ": [["びゃくや","byakuya / midnight sun"],["びゃくだん","byakudan / sandalwood"],["びゃー","byā / whoosh"]],
+  "びゅ": [["びゅー","byū / view"],["びゅーてぃー","byūtī / beauty"],["びゅんびゅん","byunbyun / zooming"]],
+  "びょ": [["びょういん","byōin / hospital"],["びょうき","byōki / illness"],["びょうどう","byōdō / equality"]],
+  "ぴゃ": [["ぴゃっと","pyatto / in a flash"],["ぴゃー","pyā / chirp"],["ぴゃん","pyan / yip"]],
+  "ぴゅ": [["ぴゅあ","pyua / pure"],["ぴゅー","pyū / whistle"],["ぴゅん","pyun / zip"]],
+  "ぴょ": [["ぴょんぴょん","pyonpyon / hopping"],["ぴょこっと","pyokotto / popping up"],["ぴょん","pyon / hop"]],
+
+  "きって": [["きってを はる","kitte o haru / put on a stamp"],["あたらしい きって","atarashii kitte / new stamp"],["きってばこ","kittebako / stamp box"]],
+  "がっこう": [["がっこうへ いく","gakkō e iku / go to school"],["ちかい がっこう","chikai gakkō / nearby school"],["がっこうの せんせい","gakkō no sensei / school teacher"]],
+  "きっぷ": [["きっぷを かう","kippu o kau / buy a ticket"],["でんしゃの きっぷ","densha no kippu / train ticket"],["きっぷうりば","kippu-uriba / ticket counter"]],
+  "ざっし": [["ざっしを よむ","zasshi o yomu / read a magazine"],["あたらしい ざっし","atarashii zasshi / new magazine"],["ざっしコーナー","zasshi kōnā / magazine corner"]],
+  "けっこん": [["けっこんする","kekkon suru / get married"],["けっこんしき","kekkonshiki / wedding ceremony"],["けっこんいわい","kekkon-iwai / wedding gift"]],
+  "はっぱ": [["あかい はっぱ","akai happa / red leaf"],["きのはっぱ","ki no happa / tree leaf"],["はっぱが おちる","happa ga ochiru / leaves fall"]],
+  "きっさてん": [["きっさてんに はいる","kissaten ni hairu / enter a cafe"],["しずかな きっさてん","shizuka na kissaten / quiet cafe"],["きっさてんの コーヒー","kissaten no kōhī / cafe coffee"]],
+  "まっちゃ": [["まっちゃを のむ","matcha o nomu / drink matcha"],["まっちゃケーキ","matcha kēki / matcha cake"],["あまい まっちゃ","amai matcha / sweet matcha"]],
+  "にっき": [["にっきを かく","nikki o kaku / write a diary"],["まいにちの にっき","mainichi no nikki / daily diary"],["にっきちょう","nikkichō / diary notebook"]],
+  "ちょっと": [["ちょっと まって","chotto matte / wait a moment"],["ちょっと やすむ","chotto yasumu / rest a bit"],["ちょっと だけ","chotto dake / just a little"]],
+  "いっぱい": [["おなか いっぱい","onaka ippai / full stomach"],["みずを いっぱい","mizu o ippai / a glass of water"],["ひとが いっぱい","hito ga ippai / lots of people"]],
+  "やった": [["テストに うかった！ やった","tesuto ni ukatta! yatta / passed! yay"],["かんせいした！ やった","kansei shita! yatta / finished! yay"],["かった！ やった","katta! yatta / won! yay"]],
+
+  "おかあさん": [["やさしい おかあさん","yasashii okāsan / kind mother"],["おかあさんと いく","okāsan to iku / go with mom"],["おかあさんの りょうり","okāsan no ryōri / mom's cooking"]],
+  "おねえさん": [["おねえさんと はなす","onēsan to hanasu / talk with older sister"],["おねえさんの へや","onēsan no heya / older sister's room"],["げんきな おねえさん","genki na onēsan / lively older sister"]],
+  "おとうさん": [["おとうさんの くるま","otōsan no kuruma / dad's car"],["おとうさんと さんぽ","otōsan to sanpo / walk with dad"],["おとうさんの しごと","otōsan no shigoto / dad's job"]],
+  "ひこうき": [["ひこうきに のる","hikōki ni noru / ride an airplane"],["おおきい ひこうき","ōkii hikōki / big airplane"],["ひこうきの チケット","hikōki no chiketto / plane ticket"]],
+  "くうこう": [["くうこうへ いく","kūkō e iku / go to the airport"],["くうこうの ちかく","kūkō no chikaku / near the airport"],["くうこうバス","kūkō basu / airport bus"]],
+  "じてんしゃ": [["じてんしゃに のる","jitensha ni noru / ride a bicycle"],["あたらしい じてんしゃ","atarashii jitensha / new bicycle"],["じてんしゃで いく","jitensha de iku / go by bike"]],
+  "としょかん": [["としょかんで べんきょう","toshokan de benkyō / study at library"],["としょかんの ほん","toshokan no hon / library book"],["しずかな としょかん","shizuka na toshokan / quiet library"]],
+  "ぼうし": [["しろい ぼうし","shiroi bōshi / white hat"],["ぼうしを かぶる","bōshi o kaburu / wear a hat"],["あたらしい ぼうし","atarashii bōshi / new hat"]],
+  "こおり": [["つめたい こおり","tsumetai kōri / cold ice"],["こおりが とける","kōri ga tokeru / ice melts"],["こおりみず","kōrimizu / ice water"]],
+  "とうきょう": [["とうきょうに すむ","Tōkyō ni sumu / live in Tokyo"],["とうきょうえき","Tōkyō-eki / Tokyo Station"],["とうきょうの まち","Tōkyō no machi / city of Tokyo"]],
+  "せんせい": [["せんせいに きく","sensei ni kiku / ask the teacher"],["しんせつな せんせい","shinsetsu na sensei / kind teacher"],["せんせいの ことば","sensei no kotoba / teacher's words"]],
+  "げつようび": [["げつようびの あさ","getsuyōbi no asa / Monday morning"],["らいしゅうの げつようび","raishū no getsuyōbi / next Monday"],["げつようびから はじまる","getsuyōbi kara hajimaru / starts Monday"]],
+
+  "ア": [["アイス","aisu / ice cream"],["アメリカ","Amerika / America"],["アルバム","arubamu / album"]],
+  "イ": [["インド","Indo / India"],["インターネット","intānetto / internet"],["イヌ","inu / dog (katakana)"]],
+  "ウ": [["ウール","ūru / wool"],["ウイスキー","uisukī / whisky"],["ウインドウ","uindō / window"]],
+  "エ": [["エアコン","eakon / air conditioner"],["エネルギー","enerugī / energy"],["エリア","eria / area"]],
+  "オ": [["オレンジ","orenji / orange"],["オフィス","ofisu / office"],["オイル","oiru / oil"]],
+  "カ": [["カメラ","kamera / camera"],["カレー","karē / curry"],["カード","kādo / card"]],
+  "キ": [["キッチン","kitchin / kitchen"],["キウイ","kiui / kiwi"],["キャベツ","kyabetsu / cabbage"]],
+  "ク": [["クラス","kurasu / class"],["クッキー","kukkī / cookie"],["グループ","gurūpu / group"]],
+  "ケ": [["ケーキ","kēki / cake"],["ケース","kēsu / case"],["ゲーム","gēmu / game"]],
+  "コ": [["コーヒー","kōhī / coffee"],["コート","kōto / coat"],["コンサート","konsāto / concert"]],
+  "サ": [["サラダ","sarada / salad"],["サッカー","sakkā / soccer"],["サービス","sābisu / service"]],
+  "シ": [["シャツ","shatsu / shirt"],["シャワー","shawā / shower"],["システム","shisutemu / system"]],
+  "ス": [["スーパー","sūpā / supermarket"],["スープ","sūpu / soup"],["スカート","sukāto / skirt"]],
+  "セ": [["セーター","sētā / sweater"],["センター","sentā / center"],["セット","setto / set"]],
+  "ソ": [["ソファ","sofa / sofa"],["ソフト","sofuto / soft"],["ソース","sōsu / sauce"]],
+  "タ": [["タクシー","takushī / taxi"],["タオル","taoru / towel"],["タイム","taimu / time"]],
+  "チ": [["チーズ","chīzu / cheese"],["チケット","chiketto / ticket"],["チーム","chīmu / team"]],
+  "ツ": [["ツアー","tsuā / tour"],["ツール","tsūru / tool"],["ツナ","tsuna / tuna"]],
+  "テ": [["テレビ","terebi / television"],["テスト","tesuto / test"],["テーブル","tēburu / table"]],
+  "ト": [["トマト","tomato / tomato"],["トイレ","toire / toilet"],["ドライブ","doraibu / drive"]],
+  "ナ": [["ナイフ","naifu / knife"],["ナンバー","nanbā / number"],["ナプキン","napukin / napkin"]],
+  "ニ": [["ニュース","nyūsu / news"],["ニット","nitto / knit"],["ニッケル","nikkeru / nickel"]],
+  "ヌ": [["ヌードル","nūdoru / noodle"],["ヌード","nūdo / nude"],["ヌメリア","numerĩa / numeria"]],
+  "ネ": [["ネクタイ","nekutai / necktie"],["ネット","netto / net"],["エネルギー","enerugī / energy"]],
+  "ノ": [["ノート","nōto / notebook"],["ノック","nokku / knock"],["ノンアルコール","non-arukōru / non-alcoholic"]],
+  "ハ": [["ハンバーガー","hanbāgā / hamburger"],["バス","basu / bus"],["パソコン","pasokon / PC"]],
+  "ヒ": [["ヒーロー","hīrō / hero"],["ヒント","hinto / hint"],["ヒーター","hītā / heater"]],
+  "フ": [["フルーツ","furūtsu / fruit"],["フライパン","furaipan / frying pan"],["プログラム","puroguramu / program"]],
+  "ヘ": [["ヘア","hea / hair"],["ヘルシー","herushī / healthy"],["ヘリコプター","herikoputā / helicopter"]],
+  "ホ": [["ホテル","hoteru / hotel"],["ホーム","hōmu / platform / home"],["ポイント","pointo / point"]],
+  "マ": [["マスク","masuku / mask"],["マンション","manshon / apartment building"],["マップ","mappu / map"]],
+  "ミ": [["ミルク","miruku / milk"],["ミックス","mikkusu / mix"],["ミニ","mini / mini"]],
+  "ム": [["ムード","mūdo / mood"],["ムービー","mūbī / movie"],["ムース","mūsu / mousse"]],
+  "メ": [["メニュー","menyū / menu"],["メール","mēru / email"],["メモ","memo / memo"]],
+  "モ": [["モニター","monitā / monitor"],["モデル","moderu / model"],["モバイル","mobairu / mobile"]],
+  "ヤ": [["ヤング","yangu / young"],["ヤード","yādo / yard"],["ヤム","yamu / yam"]],
+  "ユ": [["ユニフォーム","yunifōmu / uniform"],["ユーザー","yūzā / user"],["ユニット","yunitto / unit"]],
+  "ヨ": [["ヨーグルト","yōguruto / yogurt"],["ヨーロッパ","Yōroppa / Europe"],["ヨット","yotto / yacht"]],
+  "ラ": [["ラーメン","rāmen / ramen"],["ラジオ","rajio / radio"],["ランチ","ranchi / lunch"]],
+  "リ": [["リスト","risuto / list"],["リーダー","rīdā / leader"],["リビング","ribingu / living room"]],
+  "ル": [["ルール","rūru / rule"],["ルーツ","rūtsu / roots"],["ルビー","rubī / ruby"]],
+  "レ": [["レモン","remon / lemon"],["レッスン","ressun / lesson"],["レポート","repōto / report"]],
+  "ロ": [["ロボット","robotto / robot"],["ロケット","roketto / rocket"],["ローション","rōshon / lotion"]],
+  "ワ": [["ワイン","wain / wine"],["ワット","watto / watt"],["ワルツ","warutsu / waltz"]],
+  "ヲ": [["カフェを でる","kafe o deru / leave a cafe"],["パンを たべる","pan o taberu / eat bread"],["コーヒーを のむ","kōhī o nomu / drink coffee"]],
+  "ン": [["パン","pan / bread"],["ペン","pen / pen"],["マンゴー","mangō / mango"]],
+
+  "シャツ": [["あたらしい シャツ","atarashii shatsu / new shirt"],["しろい シャツ","shiroi shatsu / white shirt"],["シャツを きてる","shatsu o kiteru / wearing a shirt"]],
+  "ジュース": [["オレンジ ジュース","orenji jūsu / orange juice"],["つめたい ジュース","tsumetai jūsu / cold juice"],["ジュースを のむ","jūsu o nomu / drink juice"]],
+  "チョコ": [["あまい チョコ","amai choko / sweet chocolate"],["チョコケーキ","choko kēki / chocolate cake"],["チョコが すき","choko ga suki / like chocolate"]],
+  "キャンプ": [["やまへ キャンプ","yama e kyanpu / camp in mountains"],["なつの キャンプ","natsu no kyanpu / summer camp"],["キャンプに いく","kyanpu ni iku / go camping"]],
+  "ニュース": [["あさの ニュース","asa no nyūsu / morning news"],["テレビの ニュース","terebi no nyūsu / TV news"],["ニュースを みる","nyūsu o miru / watch news"]],
+  "メニュー": [["ランチの メニュー","ranchi no menyū / lunch menu"],["メニューを みる","menyū o miru / look at menu"],["あたらしい メニュー","atarashii menyū / new menu"]],
+  "シャワー": [["シャワーを あびる","shawā o abiru / take a shower"],["あつい シャワー","atsui shawā / hot shower"],["よるに シャワー","yoru ni shawā / night shower"]],
+  "ジャム": [["いちご ジャム","ichigo jamu / strawberry jam"],["パンに ジャム","pan ni jamu / jam on bread"],["ジャムを ぬる","jamu o nuru / spread jam"]],
+  "チューリップ": [["あかい チューリップ","akai chūrippu / red tulip"],["はるの チューリップ","haru no chūrippu / spring tulip"],["チューリップが さく","chūrippu ga saku / tulips bloom"]],
+  "キャベツ": [["せんぎり キャベツ","sengiri kyabetsu / shredded cabbage"],["あまい キャベツ","amai kyabetsu / sweet cabbage"],["キャベツを きる","kyabetsu o kiru / cut cabbage"]],
+  "シェフ": [["ゆうめいな シェフ","yūmei na shefu / famous chef"],["シェフの りょうり","shefu no ryōri / chef's dish"],["シェフと はなす","shefu to hanasu / talk with chef"]],
+  "ジョギング": [["あさの ジョギング","asa no jogingu / morning jog"],["こうえんで ジョギング","kōen de jogingu / jog in park"],["ジョギングする","jogingu suru / go jogging"]],
+  "ビューティー": [["ビューティーサロン","byūtī saron / beauty salon"],["ビューティーケア","byūtī kea / beauty care"],["ビューティーグッズ","byūtī guzzu / beauty items"]],
+  "ピュア": [["ピュアな みず","pyua na mizu / pure water"],["ピュアな きもち","pyua na kimochi / pure feeling"],["ピュアホワイト","pyua howaito / pure white"]],
+  "ミュージック": [["たのしい ミュージック","tanoshii myūjikku / fun music"],["ミュージックビデオ","myūjikku bideo / music video"],["ミュージックを きく","myūjikku o kiku / listen to music"]],
+  "リュック": [["おおきい リュック","ōkii ryukku / big backpack"],["リュックを せおう","ryukku o seou / carry backpack"],["りょこうの リュック","ryokō no ryukku / travel backpack"]],
+  "ギョーザ": [["やき ギョーザ","yaki gyōza / pan-fried gyoza"],["あつい ギョーザ","atsui gyōza / hot gyoza"],["ギョーザを たべる","gyōza o taberu / eat gyoza"]],
+  "スケジュール": [["きょうの スケジュール","kyō no sukejūru / today's schedule"],["スケジュールを かくにん","sukejūru o kakunin / check schedule"],["いそがしい スケジュール","isogashii sukejūru / busy schedule"]],
+
+  "ベッド": [["おおきい ベッド","ōkii beddo / big bed"],["ベッドで ねる","beddo de neru / sleep in bed"],["あたらしい ベッド","atarashii beddo / new bed"]],
+  "コップ": [["みずの コップ","mizu no koppu / glass of water"],["ガラスの コップ","garasu no koppu / glass cup"],["コップを あらう","koppu o arau / wash the cup"]],
+  "チケット": [["でんしゃの チケット","densha no chiketto / train ticket"],["チケットを もつ","chiketto o motsu / hold a ticket"],["えいがの チケット","eiga no chiketto / movie ticket"]],
+  "バッグ": [["あたらしい バッグ","atarashii baggu / new bag"],["くろい バッグ","kuroi baggu / black bag"],["バッグに いれる","baggu ni ireru / put in bag"]],
+  "サッカー": [["サッカーを する","sakkā o suru / play soccer"],["サッカーの しあい","sakkā no shiai / soccer match"],["サッカーボール","sakkā bōru / soccer ball"]],
+  "キッチン": [["ひろい キッチン","hiroi kitchin / spacious kitchen"],["キッチンで りょうり","kitchin de ryōri / cook in kitchen"],["あたらしい キッチン","atarashii kitchin / new kitchen"]],
+  "スイッチ": [["でんきの スイッチ","denki no suitchi / light switch"],["スイッチを おす","suitchi o osu / press switch"],["スイッチを けす","suitchi o kesu / turn off switch"]],
+  "クッキー": [["バター クッキー","batā kukkī / butter cookie"],["クッキーを やく","kukkī o yaku / bake cookies"],["あまい クッキー","amai kukkī / sweet cookie"]],
+  "ネット": [["ネットで しらべる","netto de shiraberu / search online"],["ネットの ニュース","netto no nyūsu / online news"],["ネットショッピング","netto shoppingu / online shopping"]],
+  "ペット": [["かわいい ペット","kawaii petto / cute pet"],["ペットを かう","petto o kau / keep a pet"],["ペットショップ","petto shoppu / pet shop"]],
+  "ロケット": [["おおきい ロケット","ōkii roketto / big rocket"],["ロケットが とぶ","roketto ga tobu / rocket flies"],["うちゅう ロケット","uchū roketto / space rocket"]],
+  "カップ": [["コーヒー カップ","kōhī kappu / coffee cup"],["かみ カップ","kami kappu / paper cup"],["カップラーメン","kappu rāmen / cup ramen"]],
+  "トラック": [["おおきい トラック","ōkii torakku / big truck"],["トラックが はしる","torakku ga hashiru / truck runs"],["にもつの トラック","nimotsu no torakku / cargo truck"]],
+  "ソックス": [["しろい ソックス","shiroi sokkusu / white socks"],["あたらしい ソックス","atarashii sokkusu / new socks"],["ソックスを はく","sokkusu o haku / put on socks"]],
+  "レッスン": [["にほんごの レッスン","Nihongo no ressun / Japanese lesson"],["まいにちの レッスン","mainichi no ressun / daily lesson"],["レッスンが はじまる","ressun ga hajimaru / lesson starts"]],
+  "チェック": [["パスポートを チェック","pasupōto o chekku / check passport"],["さいごに チェック","saigo ni chekku / check at the end"],["チェックイン","chekku-in / check-in"]],
+  "トップ": [["ランキングの トップ","rankingu no toppu / top of ranking"],["トップニュース","toppu nyūsu / top news"],["トップに たつ","toppu ni tatsu / stand at top"]],
+  "ホット": [["ホットコーヒー","hotto kōhī / hot coffee"],["ホットミルク","hotto miruku / hot milk"],["ホットサンド","hotto sando / hot sandwich"]],
+
+  "コーヒー": [["あつい コーヒー","atsui kōhī / hot coffee"],["コーヒーを のむ","kōhī o nomu / drink coffee"],["コーヒータイム","kōhī taimu / coffee time"]],
+  "ケーキ": [["いちご ケーキ","ichigo kēki / strawberry cake"],["ケーキを たべる","kēki o taberu / eat cake"],["たんじょうび ケーキ","tanjōbi kēki / birthday cake"]],
+  "ビール": [["つめたい ビール","tsumetai bīru / cold beer"],["ビールで かんぱい","bīru de kanpai / toast with beer"],["なつの ビール","natsu no bīru / summer beer"]],
+  "スーパー": [["ちかくの スーパー","chikaku no sūpā / nearby supermarket"],["スーパーへ いく","sūpā e iku / go to supermarket"],["スーパーで かいもの","sūpā de kaimono / shop at supermarket"]],
+  "タクシー": [["タクシーに のる","takushī ni noru / ride a taxi"],["えきまで タクシー","eki made takushī / taxi to station"],["タクシーを よぶ","takushī o yobu / call a taxi"]],
+  "ノート": [["あたらしい ノート","atarashii nōto / new notebook"],["ノートに かく","nōto ni kaku / write in notebook"],["だいがく ノート","daigaku nōto / spiral notebook"]],
+  "チーズ": [["ピザと チーズ","piza to chīzu / pizza and cheese"],["とろける チーズ","torokeru chīzu / melting cheese"],["チーズケーキ","chīzu kēki / cheesecake"]],
+  "カレー": [["からい カレー","karai karē / spicy curry"],["カレーライス","karē raisu / curry and rice"],["カレーを つくる","karē o tsukuru / make curry"]],
+  "ラーメン": [["あつい ラーメン","atsui rāmen / hot ramen"],["ラーメンを たべる","rāmen o taberu / eat ramen"],["おいしい ラーメン","oishii rāmen / delicious ramen"]],
+  "アイスクリーム": [["つめたい アイスクリーム","tsumetai aisukurīmu / cold ice cream"],["バニラ アイスクリーム","banira aisukurīmu / vanilla ice cream"],["アイスクリームが すき","aisukurīmu ga suki / like ice cream"]],
+  "ゲーム": [["たのしい ゲーム","tanoshii gēmu / fun game"],["ゲームを する","gēmu o suru / play a game"],["ボードゲーム","bōdo gēmu / board game"]],
+  "セーター": [["あたたかい セーター","atatakai sētā / warm sweater"],["あかい セーター","akai sētā / red sweater"],["セーターを きる","sētā o kiru / wear a sweater"]],
+  "エレベーター": [["エレベーターに のる","erebētā ni noru / ride elevator"],["エレベーターを おりる","erebētā o oriru / get off elevator"],["うえへ エレベーター","ue e erebētā / elevator going up"]],
+  "プール": [["おおきい プール","ōkii pūru / big pool"],["プールで およぐ","pūru de oyogu / swim in pool"],["がっこうの プール","gakkō no pūru / school pool"]],
+  "テーブル": [["おおきい テーブル","ōkii tēburu / big table"],["テーブルの うえ","tēburu no ue / on the table"],["きりの テーブル","kiri no tēburu / wooden table"]],
+  "スカート": [["みじかい スカート","mijikai sukāto / short skirt"],["あたらしい スカート","atarashii sukāto / new skirt"],["スカートを はく","sukāto o haku / wear a skirt"]],
+  "ボール": [["あかい ボール","akai bōru / red ball"],["ボールを なげる","bōru o nageru / throw a ball"],["おおきい ボール","ōkii bōru / big ball"]],
+  "カード": [["ポイント カード","pointo kādo / point card"],["カードを だす","kādo o dasu / show a card"],["めいし カード","meishi kādo / business card"]]
+};
+
+function getKanaWords(ch){
+  if(KANA_WORDS[ch]) return KANA_WORDS[ch];
+  return [
+    [`${ch}の ことば①`,`${ch} word 1`],
+    [`${ch}の ことば②`,`${ch} word 2`],
+    [`${ch}の ことば③`,`${ch} word 3`]
+  ];
+}
+
+const data = {
+  hiragana: [
+    ["あ","a","ant","螞蟻"],["い","i","dog","狗"],["う","u","rabbit","兔子"],
+    ["え","e","picture","圖畫"],["お","o","ogre","鬼"],["か","ka","umbrella","雨傘"],
+    ["き","ki","tree","樹"],["く","ku","bear","熊"],["け","ke","chicken","雞"],
+    ["こ","ko","cat","貓"],["さ","sa","fish","魚"],["し","shi","deer","鹿"],
+    ["す","su","watermelon","西瓜"],["せ","se","world","世界"],["そ","so","sky","天空"],
+    ["た","ta","octopus","章魚"],["ち","chi","cheese","起司"],["つ","tsu","moon","月亮"],
+    ["て","te","hand","手"],["と","to","tiger","老虎"],["な","na","eggplant","茄子"],
+    ["に","ni","carrot","胡蘿蔔"],["ぬ","nu","thread","線"],["ね","ne","mouse","老鼠"],
+    ["の","no","note","筆記"],["は","ha","flower","花"],["ひ","hi","sun","太陽"],
+    ["ふ","fu","mountain","山"],["へ","he","door","門"],["ほ","ho","star","星星"],
+    ["ま","ma","beans","豆子"],["み","mi","orange","橘子"],["む","mu","ladybug","瓢蟲"],
+    ["め","me","eye","眼睛"],["も","mo","peach","桃子"],["や","ya","arrow","箭"],
+    ["ゆ","yu","hot spring","溫泉"],["よ","yo","night","夜晚"],["ら","ra","camel","駱駝"],
+    ["り","ri","apple","蘋果"],["る","ru","ring","戒指"],["れ","re","train","火車"],
+    ["ろ","ro","candle","蠟燭"],["わ","wa","crocodile","鱷魚"],["を","o","particle","助詞"],
+    ["ん","n","bread","麵包"]
+  ],
+  yoon: [
+    ["きゃ","kya","cat","貓"],["きゅ","kyu","cucumber","小黃瓜"],["きょ","kyo","city","城市"],
+    ["しゃ","sha","photo","照片"],["しゅ","shu","shampoo","洗髮精"],["しょ","sho","book","書"],
+    ["ちゃ","cha","tea","茶"],["ちゅ","chu","kiss","親吻"],["ちょ","cho","butterfly","蝴蝶"],
+    ["にゃ","nya","meow","喵"],["にゅ","nyu","milk","牛奶"],["にょ","nyo","fairy","仙子"],
+    ["ひゃ","hya","one hundred","一百"],["ひゅ","hyu","gust","一陣風"],["ひょ","hyo","ice","冰"],
+    ["みゃ","mya","cat","貓"],["みゅ","myu","music","音樂"],["みょ","myo","compass","指南針"],
+    ["りゃ","rya","station","車站"],["りゅ","ryu","dragon","龍"],["りょ","ryo","travel","旅行"],
+    ["ぎゃ","gya","scream","尖叫"],["ぎゅ","gyu","hug","擁抱"],["ぎょ","gyo","fish","魚"],
+    ["じゃ","ja","tea","茶"],["じゅ","ju","ten","十"],["じょ","jo","woman","女性"],
+    ["びゃ","bya","hospital","醫院"],["びゅ","byu","wind","風"],["びょ","byo","illness","生病"],
+    ["ぴゃ","pya","chick","小雞"],["ぴゅ","pyu","splash","水花"],["ぴょ","pyo","hop","跳躍"]
+  ],
+  sokuon: [
+    ["きって","kitte","stamp","郵票"],["がっこう","gakkō","school","學校"],["きっぷ","kippu","ticket","票"],
+    ["ざっし","zasshi","magazine","雜誌"],["けっこん","kekkon","marriage","結婚"],["はっぱ","happa","leaf","葉子"],
+    ["きっさてん","kissaten","coffee shop","咖啡店"],["まっちゃ","matcha","matcha","抹茶"],["にっき","nikki","diary","日記"],
+    ["ちょっと","chotto","a little","一點點"],["いっぱい","ippai","full / a lot","滿滿／很多"],["やった","yatta","I did it!","太好了！"]
+  ],
+  hiragana_choon: [
+    ["おかあさん","okāsan","mother","媽媽"],["おねえさん","onēsan","older sister","姊姊"],
+    ["おとうさん","otōsan","father","爸爸"],["ひこうき","hikōki","airplane","飛機"],
+    ["くうこう","kūkō","airport","機場"],["じてんしゃ","jitensha","bicycle","腳踏車"],
+    ["としょかん","toshokan","library","圖書館"],["ぼうし","bōshi","hat","帽子"],
+    ["こおり","kōri","ice","冰"],["とうきょう","Tōkyō","Tokyo","東京"],
+    ["せんせい","sensei","teacher","老師"],["げつようび","getsuyōbi","Monday","星期一"]
+  ],
+  katakana: [
+    ["ア","a","ice cream","冰淇淋"],["イ","i","Italy","義大利"],["ウ","u","rabbit","兔子"],
+    ["エ","e","elevator","電梯"],["オ","o","orange","柳橙"],["カ","ka","camera","相機"],
+    ["キ","ki","kiwi","奇異果"],["ク","ku","cookie","餅乾"],["ケ","ke","cake","蛋糕"],
+    ["コ","ko","coffee","咖啡"],["サ","sa","salad","沙拉"],["シ","shi","seat","座位"],
+    ["ス","su","smartphone","智慧型手機"],["セ","se","sweater","毛衣"],["ソ","so","sofa","沙發"],
+    ["タ","ta","taxi","計程車"],["チ","chi","cheese","起司"],["ツ","tsu","tour","旅遊"],
+    ["テ","te","television","電視"],["ト","to","tomato","番茄"],["ナ","na","knife","刀子"],
+    ["ニ","ni","news","新聞"],["ヌ","nu","noodle","麵條"],["ネ","ne","necktie","領帶"],
+    ["ノ","no","notebook","筆記本"],["ハ","ha","hamburger","漢堡"],["ヒ","hi","hero","英雄"],
+    ["フ","fu","French fries","薯條"],["ヘ","he","helicopter","直升機"],["ホ","ho","hotel","飯店"],
+    ["マ","ma","mask","口罩"],["ミ","mi","milk","牛奶"],["ム","mu","moon","月亮"],
+    ["メ","me","melon","哈密瓜"],["モ","mo","mobile","手機"],["ヤ","ya","baseball","棒球"],
+    ["ユ","yu","unicorn","獨角獸"],["ヨ","yo","yoga","瑜伽"],["ラ","ra","radio","收音機"],
+    ["リ","ri","ribbon","緞帶"],["ル","ru","rule","規則"],["レ","re","lemon","檸檬"],
+    ["ロ","ro","robot","機器人"],["ワ","wa","wine","葡萄酒"],["ヲ","o","particle","助詞"],
+    ["ン","n","bread","麵包"]
+  ],
+  katakana_yoon: [
+    ["シャツ","shatsu","shirt","襯衫"],["ジュース","jūsu","juice","果汁"],["チョコ","choko","chocolate","巧克力"],
+    ["キャンプ","kyanpu","camping","露營"],["ニュース","nyūsu","news","新聞"],["メニュー","menyū","menu","菜單"],
+    ["シャワー","shawā","shower","淋浴"],["ジャム","jamu","jam","果醬"],["チューリップ","chūrippu","tulip","鬱金香"],
+    ["キャベツ","kyabetsu","cabbage","高麗菜"],["シェフ","shefu","chef","主廚"],["ジョギング","jogingu","jogging","慢跑"],
+    ["ビューティー","byūtī","beauty","美容"],["ピュア","pyua","pure","純粹"],["ミュージック","myūjikku","music","音樂"],
+    ["リュック","ryukku","backpack","後背包"],["ギョーザ","gyōza","gyoza","餃子"],["スケジュール","sukejūru","schedule","行程表"]
+  ],
+  katakana_sokuon: [
+    ["ベッド","beddo","bed","床"],["コップ","koppu","cup / glass","杯子"],["チケット","chiketto","ticket","票"],
+    ["バッグ","baggu","bag","包包"],["サッカー","sakkā","soccer","足球"],["キッチン","kitchin","kitchen","廚房"],
+    ["スイッチ","suitchi","switch","開關"],["クッキー","kukkī","cookie","餅乾"],["ネット","netto","internet","網路"],
+    ["ペット","petto","pet","寵物"],["ロケット","roketto","rocket","火箭"],["カップ","kappu","cup","杯子"],
+    ["トラック","torakku","truck","卡車"],["ソックス","sokkusu","socks","襪子"],["レッスン","ressun","lesson","課程"],
+    ["チェック","chekku","check","確認"],["トップ","toppu","top","頂端"],["ホット","hotto","hot","熱的"]
+  ],
+  katakana_choon: [
+    ["コーヒー","kōhī","coffee","咖啡"],["ケーキ","kēki","cake","蛋糕"],["ビール","bīru","beer","啤酒"],
+    ["スーパー","sūpā","supermarket","超市"],["タクシー","takushī","taxi","計程車"],["ノート","nōto","notebook","筆記本"],
+    ["チーズ","chīzu","cheese","起司"],["カレー","karē","curry","咖哩"],["ラーメン","rāmen","ramen","拉麵"],
+    ["アイスクリーム","aisukurīmu","ice cream","冰淇淋"],["ゲーム","gēmu","game","遊戲"],["セーター","sētā","sweater","毛衣"],
+    ["エレベーター","erebētā","elevator","電梯"],["プール","pūru","pool","游泳池"],["テーブル","tēburu","table","桌子"],
+    ["スカート","sukāto","skirt","裙子"],["ボール","bōru","ball","球"],["カード","kādo","card","卡片"]
+  ]
+};
+
+data.hiragana_random = [...data.yoon, ...data.sokuon, ...data.hiragana_choon];
+data.katakana_random = [...data.katakana_yoon, ...data.katakana_sokuon, ...data.katakana_choon];
+
+/* 日付・月モード用データの生成 */
+data.date_months = MONTH_ITEMS.map(m => [
+  m.kanji,
+  `${m.kana} (${m.romaji})`,
+  m.en,
+  ""
+]);
+
+data.date_days = DAY_ITEMS.map(d => [
+  d.kanji,
+  `${d.kana} (${d.romaji})`,
+  d.en,
+  ""
+]);
+
+function makeDateCombos(){
+  const list = [];
+  for(const m of MONTH_ITEMS){
+    for(const d of DAY_ITEMS){
+      list.push([
+        `${m.kanji}${d.kanji}`,
+        `${m.kana} ${d.kana} (${m.romaji} ${d.romaji})`,
+        `${m.en} ${d.en}`,
+        ""
+      ]);
+    }
+  }
+  return list;
+}
+data.date_combo = makeDateCombos();
+
+/* 数字（0〜9万）の読み方生成 */
+const DIGIT_ROMAJI = ["zero","ichi","ni","san","yon","go","roku","nana","hachi","kyū"];
+
+function numberToRomaji(n){
+  if(n === 0) return "zero";
+  const parts = [];
+  const man = Math.floor(n / 10000);
+  const remMan = n % 10000;
+
+  if(man > 0){
+    parts.push(man === 1 ? "ichiman" : `${DIGIT_ROMAJI[man]}man`);
+  }
+  const sen = Math.floor(remMan / 1000);
+  const remSen = remMan % 1000;
+  if(sen > 0){
+    if(sen === 1) parts.push("sen");
+    else if(sen === 3) parts.push("sanzen");
+    else if(sen === 8) parts.push("hassen");
+    else parts.push(`${DIGIT_ROMAJI[sen]}sen`);
+  }
+  const hyaku = Math.floor(remSen / 100);
+  const remHyaku = remSen % 100;
+  if(hyaku > 0){
+    if(hyaku === 1) parts.push("hyaku");
+    else if(hyaku === 3) parts.push("sanbyaku");
+    else if(hyaku === 6) parts.push("roppyaku");
+    else if(hyaku === 8) parts.push("happyaku");
+    else parts.push(`${DIGIT_ROMAJI[hyaku]}hyaku`);
+  }
+  const jyuu = Math.floor(remHyaku / 10);
+  const ichi = remHyaku % 10;
+  if(jyuu > 0){
+    parts.push(jyuu === 1 ? "jū" : `${DIGIT_ROMAJI[jyuu]}jū`);
+  }
+  if(ichi > 0){
+    parts.push(DIGIT_ROMAJI[ichi]);
+  }
+  return parts.join(" ");
+}
+
+function makeStepNumbers(step){
+  const list = [];
+  for(let v = 0; v <= step * 9; v += step){
+    list.push([String(v), numberToRomaji(v), "", ""]);
+  }
+  return list;
+}
+
+data.num_1 = makeStepNumbers(1);
+data.num_10 = makeStepNumbers(10);
+data.num_100 = makeStepNumbers(100);
+data.num_1000 = makeStepNumbers(1000);
+data.num_10000 = makeStepNumbers(10000);
+data.num_random_10000 = makeRangeNumbers(1, 10000);
+
+const $ = id => document.getElementById(id);
+const hintIds = ["showRomaji","showEnglish","showChinese"];
+const toggleIds = [...hintIds];
+let currentMode = "hiragana";
+let current = data.hiragana[0], running = false, paused = false, revealed = false, isModeIntro = true;
+let visibleCount = 1;
+let currentStepAnswered = false;
+let timerInterval = null, startAt = 0, durationMs = 5000, elapsedBeforePause = 0, currentProgress = 0;
+let pathLength = 0;
+let modeDrawerLocked = false, closeModeTimer = null;
+let settingsDrawerLocked = false, closeSettingsTimer = null;
+
+/* 日付一覧表のタブ・読み方隠し状態 */
+let activeDateTab = "months";
+let dateTableVisible = true;
+let hideAllReadings = false;
+const revealedCellKeys = new Set();
+
+function syncActionButtons(){
+  const startBtn = $("startBtn");
+  const pauseBtn = $("pauseBtn");
+
+  if(running){
+    startBtn.textContent = "▶︎ 次へ";
+    pauseBtn.textContent = "❚❚ 一時停止";
+    pauseBtn.classList.remove("active");
+  }else if(paused){
+    startBtn.textContent = "■ 次へ";
+    pauseBtn.textContent = "▶ 再開";
+    pauseBtn.classList.add("active");
+  }else{
+    startBtn.textContent = "▶ スタート";
+    pauseBtn.textContent = "❚❚ 一時停止";
+    pauseBtn.classList.remove("active");
+  }
+}
+
+function isKanaMode(mode = currentMode){
+  return (
+    mode === "hiragana" ||
+    mode === "yoon" ||
+    mode === "sokuon" ||
+    mode === "hiragana_choon" ||
+    mode === "hiragana_random" ||
+    mode === "katakana" ||
+    mode === "katakana_yoon" ||
+    mode === "katakana_sokuon" ||
+    mode === "katakana_choon" ||
+    mode === "katakana_random"
+  );
+}
+
+function isDateMode(mode = currentMode){
+  return mode.startsWith("date_");
+}
+
+function getModeLabel(modeVal){
+  for(const sec of modeSections){
+    const found = sec.items.find(it => it.value === modeVal);
+    if(found) return found.text;
+  }
+  return "ひらがな";
+}
+
+function buildModeMenu(){
+  const container = $("modeMenuContainer");
+  container.innerHTML = "";
+  modeSections.forEach(sec => {
+    const title = document.createElement("div");
+    title.className = "mode-group-label";
+    title.textContent = sec.label;
+    container.appendChild(title);
+
+    const list = document.createElement("div");
+    list.className = "mode-list";
+
+    SUBPAGES.filter(sp => sp.beforeGroup === sec.label).forEach(sp => {
+      const link = document.createElement("a");
+      link.className = "subpage-link-btn";
+      link.href = sp.href;
+      link.innerHTML = `<span>${sp.label}</span><span>↗</span>`;
+      list.appendChild(link);
+    });
+
+    sec.items.forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mode-item" + (item.value === currentMode ? " active" : "");
+      btn.dataset.mode = item.value;
+      btn.textContent = item.text;
+      btn.addEventListener("click", () => {
+        currentMode = item.value;
+        if(currentMode === "date_days") activeDateTab = "days";
+        else if(currentMode === "date_months") activeDateTab = "months";
+        updateActiveModeButton();
+        reset();
+        setModeDrawerState(false, false);
+      });
+      list.appendChild(btn);
+    });
+    container.appendChild(list);
+  });
+}
+
+function updateActiveModeButton(){
+  document.querySelectorAll(".mode-item").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === currentMode);
+  });
+  if($("mobileModeLabel")) $("mobileModeLabel").textContent = getModeLabel(currentMode);
+}
+
+function renderSearchResults(query){
+  const box = $("searchResults");
+  const menu = $("modeMenuContainer");
+  const q = query.trim().toLowerCase();
+  if(!q){
+    box.classList.remove("open");
+    box.innerHTML = "";
+    menu.classList.remove("search-active");
+    return;
+  }
+
+  menu.classList.add("search-active");
+
+  const modeMatches = [];
+  const wordMatches = [];
+
+  for(const sp of SUBPAGES){
+    if(`${sp.label} ${sp.beforeGroup}`.toLowerCase().includes(q)){
+      modeMatches.push({
+        type: "subpage",
+        label: sp.label,
+        href: sp.href,
+        sub: sp.beforeGroup
+      });
+    }
+  }
+
+  for(const sec of modeSections){
+    for(const item of sec.items){
+      const modeHay = `${sec.label} ${item.text}`.toLowerCase();
+      if(modeHay.includes(q)){
+        modeMatches.push({
+          type: "mode",
+          modeValue: item.value,
+          label: item.text,
+          sub: sec.label
+        });
+      }
+
+      if(item.value === "date_combo" || item.value === "num_random_10000") continue;
+      const entries = data[item.value] || [];
+      for(const entry of entries){
+        const hay = `${entry[0] || ""} ${entry[1] || ""} ${entry[2] || ""} ${entry[3] || ""}`.toLowerCase();
+        if(hay.includes(q)){
+          wordMatches.push({
+            type: "word",
+            modeValue: item.value,
+            modeText: `${sec.label} / ${item.text}`,
+            entry
+          });
+        }
+      }
+    }
+  }
+
+  box.innerHTML = "";
+  const combined = [...modeMatches, ...wordMatches].slice(0, 30);
+
+  if(!combined.length){
+    const empty = document.createElement("div");
+    empty.className = "search-empty";
+    empty.textContent = "見つかりませんでした";
+    box.appendChild(empty);
+    box.classList.add("open");
+    return;
+  }
+
+  combined.forEach(m => {
+    if(m.type === "subpage"){
+      const link = document.createElement("a");
+      link.className = "search-result-item";
+      link.href = m.href;
+      link.innerHTML = `<span class="search-result-main">${m.label}</span><span class="search-result-sub">ページ ↗</span>`;
+      box.appendChild(link);
+      return;
+    }
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "search-result-item";
+
+    if(m.type === "mode"){
+      btn.innerHTML = `<span class="search-result-main">${m.label}</span><span class="search-result-sub">モード · ${m.sub}</span>`;
+      btn.addEventListener("click", () => {
+        currentMode = m.modeValue;
+        if(currentMode === "date_days") activeDateTab = "days";
+        else if(currentMode === "date_months") activeDateTab = "months";
+        updateActiveModeButton();
+        reset();
+        box.classList.remove("open");
+        menu.classList.remove("search-active");
+        $("modeSearchInput").value = "";
+        setModeDrawerState(false, false);
+      });
+    }else{
+      const subLabel = m.entry[1] || "";
+      btn.innerHTML = `<span class="search-result-main">${m.entry[0]}</span><span class="search-result-sub">${subLabel} · ${m.modeText}</span>`;
+      btn.addEventListener("click", () => {
+        running = false;
+        paused = false;
+        elapsedBeforePause = 0;
+        clearInterval(timerInterval);
+        timerInterval = null;
+        syncActionButtons();
+        currentMode = m.modeValue;
+        if(currentMode === "date_days") activeDateTab = "days";
+        else if(currentMode === "date_months") activeDateTab = "months";
+        updateActiveModeButton();
+        setStatus("");
+        progress(0);
+        syncFrameShape();
+        setCurrent(m.entry);
+        box.classList.remove("open");
+        menu.classList.remove("search-active");
+        $("modeSearchInput").value = "";
+        setModeDrawerState(false, false);
+      });
+    }
+
+    box.appendChild(btn);
+  });
+  box.classList.add("open");
+}
+
+function buildClockwisePath(w, h, r, strokeW){
+  const inset = strokeW / 2;
+  const x0 = inset, y0 = inset;
+  const x1 = w - inset, y1 = h - inset;
+  const maxR = Math.max(0, Math.min(r - inset, (x1 - x0) / 2, (y1 - y0) / 2));
+  const cx = (x0 + x1) / 2;
+
+  return [
+    `M ${cx} ${y0}`,
+    `L ${x1 - maxR} ${y0}`,
+    `A ${maxR} ${maxR} 0 0 1 ${x1} ${y0 + maxR}`,
+    `L ${x1} ${y1 - maxR}`,
+    `A ${maxR} ${maxR} 0 0 1 ${x1 - maxR} ${y1}`,
+    `L ${x0 + maxR} ${y1}`,
+    `A ${maxR} ${maxR} 0 0 1 ${x0} ${y1 - maxR}`,
+    `L ${x0} ${y0 + maxR}`,
+    `A ${maxR} ${maxR} 0 0 1 ${x0 + maxR} ${y0}`,
+    `L ${cx} ${y0}`
+  ].join(" ");
+}
+
+function updateRingGeometry(){
+  const ring = $("timerRing");
+  const svg = $("ringSvg");
+  const path = $("ringPath");
+  const w = Math.round(ring.clientWidth);
+  const h = Math.round(ring.clientHeight);
+  if(w <= 0 || h <= 0) return;
+
+  const strokeW = 8;
+  const cs = getComputedStyle(ring);
+  const radius = parseFloat(cs.borderTopLeftRadius) || 30;
+
+  svg.style.width = `${w}px`;
+  svg.style.height = `${h}px`;
+  svg.setAttribute("width", String(w));
+  svg.setAttribute("height", String(h));
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  path.style.strokeWidth = `${strokeW}px`;
+  path.setAttribute("d", buildClockwisePath(w, h, radius, strokeW));
+
+  pathLength = path.getTotalLength();
+  path.style.strokeDasharray = `${pathLength} ${pathLength}`;
+  applyProgressVisual(currentProgress);
+}
+
+function applyProgressVisual(p){
+  const clamped = Math.max(0, Math.min(100, p));
+  currentProgress = clamped;
+  const path = $("ringPath");
+  if(pathLength > 0){
+    path.style.strokeDashoffset = `${pathLength * (1 - clamped / 100)}`;
+  }
+}
+
+function syncFrameShape(){
+  $("wheelArea").classList.add("word-mode");
+  updateRingGeometry();
+  requestAnimationFrame(updateRingGeometry);
+  setTimeout(updateRingGeometry, 260);
+}
+
+function pool(){ return data[currentMode] || data.hiragana; }
+function pick(){
+  const list = pool();
+  let item = list[Math.floor(Math.random() * list.length)];
+  if(!isModeIntro && list.length > 1 && item === current){
+    item = list[(list.indexOf(item) + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length];
+  }
+  return item;
+}
+function applyCharScale(text, isBanner = false){
+  const el = $("mainChar");
+  el.classList.remove("mode-banner","len-2","len-3","len-4","len-5","len-6");
+  if(isBanner){
+    el.classList.add("mode-banner");
+    return;
+  }
+  const len = [...text].length;
+  if(len === 2) el.classList.add("len-2");
+  else if(len === 3) el.classList.add("len-3");
+  else if(len === 4) el.classList.add("len-4");
+  else if(len === 5) el.classList.add("len-5");
+  else if(len >= 6) el.classList.add("len-6");
+}
+function formatModeBanner(label){
+  return label.replace(/（/g, "\n（");
+}
+function resetExampleSteps(){
+  visibleCount = 1;
+  currentStepAnswered = false;
+}
+function showModeIntro(){
+  isModeIntro = true;
+  revealed = false;
+  resetExampleSteps();
+  current = pool()[0];
+  const label = formatModeBanner(getModeLabel(currentMode));
+  $("mainChar").textContent = label;
+  applyCharScale(label, true);
+  renderAnswer();
+  renderExamples();
+  renderDateReferenceTable();
+}
+function setCurrent(item){
+  isModeIntro = false;
+  resetExampleSteps();
+  current = item;
+  $("mainChar").textContent = item[0];
+  applyCharScale(item[0], false);
+  renderAnswer();
+  renderExamples();
+  renderDateReferenceTable();
+}
+function isNumberMode(){
+  return currentMode.startsWith("num_");
+}
+
+function updateStepButtonLabel(btn, totalCount){
+  btn.classList.remove("next-step", "shown");
+  if(!currentStepAnswered){
+    btn.textContent = `答えを見る（${visibleCount}/${totalCount}）`;
+  }else if(visibleCount < totalCount){
+    btn.textContent = `次の問題へ（${visibleCount + 1}/${totalCount}）`;
+    btn.classList.add("next-step");
+  }else{
+    btn.textContent = "空欄に戻す";
+    btn.classList.add("shown");
+  }
+}
+
+function renderExamples(){
+  const box = $("exampleBox");
+  const titleEl = $("exampleBoxTitle");
+  const listEl = $("exampleList");
+  const btn = $("exampleRevealBtn");
+
+  if(isModeIntro || isNumberMode() || isDateMode()){
+    box.classList.remove("visible");
+    listEl.innerHTML = "";
+    return;
+  }
+
+  /* ひらがな・カタカナ系：下に簡単な単語3つ（1→2→3段階表示） */
+  if(isKanaMode()){
+    const words = getKanaWords(current[0]);
+    const total = words.length;
+    box.classList.add("visible");
+    titleEl.textContent = `ことばの例（${visibleCount}/${total}）`;
+    updateStepButtonLabel(btn, total);
+
+    listEl.innerHTML = "";
+    words.slice(0, visibleCount).forEach(([word, meaning], idx) => {
+      const isLastShown = idx === visibleCount - 1;
+      const showAns = idx < visibleCount - 1 || currentStepAnswered;
+
+      const row = document.createElement("div");
+      row.className = "example-item";
+      row.textContent = `${idx + 1}. ${word}`;
+      if(showAns && meaning){
+        const ans = document.createElement("span");
+        ans.className = "kana-word-answer";
+        ans.textContent = `（${meaning}）`;
+        row.appendChild(ans);
+      }else if(isLastShown){
+        const hint = document.createElement("span");
+        hint.className = "kana-word-answer";
+        hint.style.color = "var(--accent)";
+        hint.textContent = "（読み・意味は？）";
+        row.appendChild(hint);
+      }
+      listEl.appendChild(row);
+    });
+    return;
+  }
+
+  box.classList.remove("visible");
+  listEl.innerHTML = "";
+}
+
+function renderDateReferenceTable(){
+  const box = $("dateRefBox");
+  if(!isDateMode()){
+    box.classList.remove("visible");
+    return;
+  }
+
+  box.classList.add("visible");
+  $("tabMonthsBtn").classList.toggle("active", activeDateTab === "months");
+  $("tabDaysBtn").classList.toggle("active", activeDateTab === "days");
+  $("toggleReadingBtn").classList.toggle("active", hideAllReadings);
+  $("toggleReadingBtn").textContent = hideAllReadings ? "読み方を表示" : "読み方を隠す";
+  $("toggleDateTableBtn").textContent = dateTableVisible ? "表を隠す" : "表を表示";
+  $("dateTableBodyWrap").style.display = dateTableVisible ? "" : "none";
+
+  if(!dateTableVisible) return;
+
+  const container = $("dateTableContainer");
+  const items = activeDateTab === "months" ? MONTH_ITEMS : DAY_ITEMS;
+  const cols = activeDateTab === "months" ? 4 : 5;
+  const rows = Math.ceil(items.length / cols);
+
+  const table = document.createElement("table");
+  table.className = "date-grid-table";
+
+  for(let r = 0; r < rows; r++){
+    const tr = document.createElement("tr");
+    for(let c = 0; c < cols; c++){
+      const idx = r * cols + c;
+      const td = document.createElement("td");
+      if(idx < items.length){
+        const it = items[idx];
+        const cellKey = `${activeDateTab}:${it.kanji}`;
+        const isReadingShown = !hideAllReadings || revealedCellKeys.has(cellKey);
+
+        if(it.special) td.classList.add("special-cell");
+        td.title = hideAllReadings ? "クリックで読み方を表示／非表示" : "";
+
+        const readingHtml = isReadingShown
+          ? `<div class="dt-kana">${it.kana}</div><div class="dt-romaji">${it.romaji}</div>`
+          : `<div class="dt-hidden-mask">？？？</div>`;
+
+        td.innerHTML = `
+          <div class="dt-kanji">${it.kanji}</div>
+          ${readingHtml}
+        `;
+
+        td.addEventListener("click", () => {
+          if(!hideAllReadings) return;
+          if(revealedCellKeys.has(cellKey)){
+            revealedCellKeys.delete(cellKey);
+          }else{
+            revealedCellKeys.add(cellKey);
+          }
+          renderDateReferenceTable();
+        });
+      }else{
+        td.classList.add("empty-cell");
+      }
+      tr.appendChild(td);
+    }
+    table.appendChild(tr);
+  }
+
+  container.innerHTML = "";
+  container.appendChild(table);
+}
+
+function handleExampleStepAction(){
+  const total = 3;
+  if(!currentStepAnswered){
+    currentStepAnswered = true;
+  }else if(visibleCount < total){
+    visibleCount += 1;
+    currentStepAnswered = false;
+  }else{
+    resetExampleSteps();
+  }
+  renderExamples();
+}
+
+function renderAnswer(){
+  if(isModeIntro){
+    $("inRomaji").textContent = "";
+    $("inRomaji").classList.add("hidden");
+    $("inExtra").textContent = "";
+    $("inExtra").style.display = "none";
+    $("inWheelAnswer").classList.remove("visible");
+    $("wheelBox").classList.remove("has-answer");
+    updateBulkBtn();
+    return;
+  }
+
+  const numMode = isNumberMode();
+  const romajiVisible = $("showRomaji").checked || revealed;
+  const romajiText = current[1] || "";
+  const extras = [];
+  if(!numMode && revealed){
+    if($("showEnglish").checked && current[2]) extras.push(current[2]);
+    if($("showChinese").checked && current[3]) extras.push(current[3]);
+  }
+
+  $("inRomaji").textContent = romajiText;
+  $("inRomaji").classList.toggle("hidden", !romajiVisible || !romajiText);
+  $("inExtra").textContent = extras.join(" / ");
+  $("inExtra").style.display = extras.length ? "" : "none";
+
+  const showInWheel = (romajiVisible && Boolean(romajiText)) || (revealed && extras.length > 0);
+  $("inWheelAnswer").classList.toggle("visible", showInWheel);
+  $("wheelBox").classList.toggle("has-answer", showInWheel);
+  updateBulkBtn();
+}
+function updateBulkBtn(){
+  const anyOn = toggleIds.some(id => $(id).checked);
+  const btn = $("bulkToggleBtn");
+  btn.textContent = anyOn ? "すべてOFF" : "すべてON";
+  btn.classList.toggle("all-off", anyOn);
+}
+function setStatus(text){$("status").textContent = text}
+function progress(p){applyProgressVisual(p)}
+
+function runTimerInterval(){
+  clearInterval(timerInterval);
+  timerInterval = null;
+  if(durationMs <= 0) return;
+
+  startAt = Date.now() - elapsedBeforePause;
+  timerInterval = setInterval(() => {
+    const elapsed = Date.now() - startAt;
+    const p = Math.min(100, elapsed / durationMs * 100);
+    progress(p);
+    if(elapsed >= durationMs){
+      elapsedBeforePause = durationMs;
+      stop(true);
+    }
+  }, 50);
+}
+
+function start(){
+  if(running){
+    stop(false);
+    return;
+  }
+
+  if(paused){
+    paused = false;
+    elapsedBeforePause = 0;
+    clearInterval(timerInterval);
+    timerInterval = null;
+    syncActionButtons();
+    revealed = true;
+    renderAnswer();
+    setStatus("");
+    return;
+  }
+
+  isModeIntro = false;
+  revealed = false;
+  paused = false;
+  elapsedBeforePause = 0;
+  current = pick();
+  setCurrent(current);
+  running = true;
+  syncActionButtons();
+  setStatus("");
+  durationMs = Number($("duration").value) * 1000;
+  updateRingGeometry();
+  progress(0);
+  runTimerInterval();
+}
+
+function pauseOrResume(){
+  if(running){
+    running = false;
+    paused = true;
+    clearInterval(timerInterval);
+    timerInterval = null;
+    if(durationMs > 0){
+      elapsedBeforePause = Math.min(durationMs, Date.now() - startAt);
+      progress(elapsedBeforePause / durationMs * 100);
+    }
+    syncActionButtons();
+    setStatus("一時停止中");
+    return;
+  }
+
+  if(paused){
+    paused = false;
+    running = true;
+    syncActionButtons();
+    setStatus("");
+    runTimerInterval();
+  }
+}
+
+function stop(auto = false){
+  if(!running && !paused) return;
+  running = false;
+  paused = false;
+  elapsedBeforePause = 0;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  syncActionButtons();
+  if(auto){
+    progress(100);
+    setStatus("時間切れ");
+    reveal(false);
+  }else{
+    progress(currentProgress);
+    revealed = true;
+    renderAnswer();
+    setStatus("");
+  }
+}
+function reveal(resetRing = false){
+  running = false;
+  paused = false;
+  elapsedBeforePause = 0;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  syncActionButtons();
+  if(resetRing) progress(0);
+  if(isModeIntro){
+    current = pool()[0];
+    setCurrent(current);
+  }
+  revealed = true;
+  renderAnswer();
+  setStatus("");
+}
+function toggleHints(){
+  if(isModeIntro){
+    current = pool()[0];
+    setCurrent(current);
+    revealed = true;
+    renderAnswer();
+    setStatus("");
+    return;
+  }
+
+  if(running || paused){
+    running = false;
+    paused = false;
+    elapsedBeforePause = 0;
+    clearInterval(timerInterval);
+    timerInterval = null;
+    syncActionButtons();
+  }
+
+  revealed = !revealed;
+  renderAnswer();
+  setStatus("");
+}
+function reset(){
+  running = false;
+  paused = false;
+  elapsedBeforePause = 0;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  syncActionButtons();
+  showModeIntro();
+  setStatus("");
+  progress(0);
+  syncFrameShape();
+}
+
+$("wheelBox").addEventListener("click", toggleHints);
+$("startBtn").addEventListener("click", start);
+$("pauseBtn").addEventListener("click", pauseOrResume);
+$("resetBtn").addEventListener("click", reset);
+$("exampleRevealBtn").addEventListener("click", handleExampleStepAction);
+$("exampleResetBtn").addEventListener("click", () => {
+  resetExampleSteps();
+  renderExamples();
+});
+
+$("tabMonthsBtn").addEventListener("click", () => {
+  activeDateTab = "months";
+  dateTableVisible = true;
+  renderDateReferenceTable();
+});
+$("tabDaysBtn").addEventListener("click", () => {
+  activeDateTab = "days";
+  dateTableVisible = true;
+  renderDateReferenceTable();
+});
+$("toggleReadingBtn").addEventListener("click", () => {
+  hideAllReadings = !hideAllReadings;
+  if(!hideAllReadings) revealedCellKeys.clear();
+  dateTableVisible = true;
+  renderDateReferenceTable();
+});
+$("toggleDateTableBtn").addEventListener("click", () => {
+  dateTableVisible = !dateTableVisible;
+  renderDateReferenceTable();
+});
+
+$("modeSearchInput").addEventListener("input", e => renderSearchResults(e.target.value));
+toggleIds.forEach(id => $(id).addEventListener("change", renderAnswer));
+$("bulkToggleBtn").addEventListener("click", () => {
+  const anyOn = toggleIds.some(id => $(id).checked);
+  const target = !anyOn;
+  toggleIds.forEach(id => { $(id).checked = target; });
+  renderAnswer();
+});
+
+document.addEventListener("keydown", e => {
+  if(e.target.tagName === "SELECT" || e.target.tagName === "INPUT")return;
+  if(e.code === "Space"){e.preventDefault();start()}
+  else if(e.key.toLowerCase() === "p"){toggleHints()}
+  else if(e.key.toLowerCase() === "r"){reset()}
+});
+
+function syncBackdrop(){
+  $("drawerBackdrop").classList.toggle("open", modeDrawerLocked || settingsDrawerLocked);
+}
+
+/* 左側設定ドロワー */
+function setSettingsDrawerState(open, lock = false){
+  clearTimeout(closeSettingsTimer);
+  if(open) setModeDrawerState(false, false);
+  const drawer = $("leftDrawer");
+  settingsDrawerLocked = open && lock;
+  drawer.classList.toggle("open", open);
+  drawer.setAttribute("aria-hidden", String(!open));
+  syncBackdrop();
+}
+function scheduleSettingsDrawerClose(){
+  if(settingsDrawerLocked) return;
+  clearTimeout(closeSettingsTimer);
+  closeSettingsTimer = setTimeout(() => {
+    if(!settingsDrawerLocked) setSettingsDrawerState(false, false);
+  }, 160);
+}
+$("leftEdgeTrigger").addEventListener("mouseenter", () => setSettingsDrawerState(true, false));
+$("leftEdgeTrigger").addEventListener("click", () => setSettingsDrawerState(true, true));
+$("leftDrawer").addEventListener("mouseenter", () => clearTimeout(closeSettingsTimer));
+$("leftDrawer").addEventListener("mouseleave", scheduleSettingsDrawerClose);
+$("leftDrawerClose").addEventListener("click", () => setSettingsDrawerState(false, false));
+$("mobileSettingsBtn").addEventListener("click", () => setSettingsDrawerState(true, true));
+
+/* 右側出題モードドロワー */
+function setModeDrawerState(open, lock = false){
+  clearTimeout(closeModeTimer);
+  if(open) setSettingsDrawerState(false, false);
+  const drawer = $("teacherDrawer");
+  modeDrawerLocked = open && lock;
+  drawer.classList.toggle("open", open);
+  drawer.setAttribute("aria-hidden", String(!open));
+  syncBackdrop();
+}
+function scheduleModeDrawerClose(){
+  if(modeDrawerLocked) return;
+  clearTimeout(closeModeTimer);
+  closeModeTimer = setTimeout(() => {
+    if(!modeDrawerLocked) setModeDrawerState(false, false);
+  }, 180);
+}
+$("edgeTrigger").addEventListener("mouseenter", () => setModeDrawerState(true, false));
+$("edgeTrigger").addEventListener("click", () => setModeDrawerState(true, true));
+$("teacherDrawer").addEventListener("mouseenter", () => clearTimeout(closeModeTimer));
+$("teacherDrawer").addEventListener("mouseleave", scheduleModeDrawerClose);
+$("drawerClose").addEventListener("click", () => setModeDrawerState(false, false));
+$("mobileModeBtn").addEventListener("click", () => setModeDrawerState(true, true));
+
+$("drawerBackdrop").addEventListener("click", () => {
+  setModeDrawerState(false, false);
+  setSettingsDrawerState(false, false);
+});
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape"){
+    setModeDrawerState(false, false);
+    setSettingsDrawerState(false, false);
+  }
+});
+
+window.addEventListener("resize", updateRingGeometry);
+
+buildModeMenu();
+updateActiveModeButton();
+showModeIntro();
+syncFrameShape();
+</script>
+</body>
+</html>!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本語文字ルーレット</title>
+<style>
+  html {
+  scrollbar-gutter: stable;
+}
+:root{
+  --bg:#111827;--panel:#1f2937;--panel2:#273449;--text:#f9fafb;
+  --muted:#aab6c8;--accent:#facc15;--accent2:#fb923c;--green:#34d399;
+  --line:rgba(255,255,255,.12);--shadow:0 18px 45px rgba(0,0,0,.28);
+  --drawer-w:340px
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button:focus,button:focus-visible,select:focus,select:focus-visible,input:focus,input:focus-visible{outline:none;box-shadow:none}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 16px 36px;background:radial-gradient(circle at 50% 45%,#334155 0,#111827 62%);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+button,select,input{font:inherit}
+button{cursor:pointer}
+header{display:none}
+.app{width:min(960px,100%);margin:0 auto;display:block}
+.app>.panel{width:100%;padding:22px 28px}
+
+/* スマホ用クイックバー（PCでは非表示） */
+.mobile-top-bar{display:none}
+.mobile-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);background:rgba(17,24,39,.85);color:var(--text);
+  border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700
+}
+.mobile-chip .current-mode-badge{color:var(--accent);font-weight:700}
+
+/* 左端ホバー／クリックで出る設定ドロワー */
+.left-edge-trigger{position:fixed;left:0;top:0;width:18px;height:100vh;height:100dvh;z-index:35;background:transparent}
+.left-drawer{position:fixed;z-index:40;left:0;top:0;height:100vh;height:100dvh;width:min(var(--drawer-w),calc(100vw - 36px));padding:14px;overflow-y:auto;background:#111827;border-right:1px solid var(--line);box-shadow:18px 0 45px rgba(0,0,0,.38);transform:translateX(-105%);transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.left-drawer.open{transform:translateX(0)}
+
+.search-box{position:relative;margin-bottom:8px}
+.search-input{
+  width:100%;padding:9px 12px;border-radius:10px;
+  border:1px solid var(--line);background:#1f2937;color:var(--text);
+  font-size:13.5px;transition:border-color .15s,background .15s
+}
+.search-input:focus{border-color:rgba(250,204,21,.6);background:#273449}
+.search-input::placeholder{color:var(--muted)}
+.search-results{
+  display:none;margin-top:6px;border:1px solid var(--line);
+  border-radius:12px;background:#1f2937;padding:4px
+}
+.search-results.open{display:grid;gap:3px}
+.search-result-item{
+  width:100%;text-align:left;border:1px solid transparent;background:transparent;
+  color:var(--text);border-radius:8px;padding:7px 10px;display:flex;
+  align-items:center;justify-content:space-between;gap:8px;font-size:13px
+}
+.search-result-item:hover{background:rgba(255,255,255,.08);border-color:var(--line)}
+.search-result-main{font-weight:700;color:var(--text)}
+.search-result-sub{font-size:11.5px;color:var(--accent);white-space:nowrap}
+.search-empty{padding:10px;font-size:12.5px;color:var(--muted);text-align:center}
+
+#modeMenuContainer.search-active{display:none}
+
+.mode-group-label{
+  display:flex;align-items:center;
+  font-size:14.5px;font-weight:800;letter-spacing:.03em;
+  color:#111827;
+  background:#facc15;
+  border-top:2px solid #fef08a;
+  border-left:5px solid #ea580c;
+  padding:9px 12px;
+  margin-top:16px;
+  margin-bottom:6px;
+  line-height:1.3;
+  border-radius:8px;
+  box-shadow:0 4px 12px rgba(0,0,0,.25)
+}
+.mode-group-label:first-child{
+  margin-top:6px
+}
+.mode-list{display:grid;gap:5px}
+.mode-item{width:100%;text-align:left;border:1px solid transparent;background:rgba(255,255,255,.03);color:var(--text);border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:600;transition:background .14s,border-color .14s,color .14s}
+.mode-item:hover{background:rgba(255,255,255,.08);border-color:var(--line)}
+.mode-item.active{background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.55);color:var(--accent)}
+.subpage-link-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;text-decoration:none;
+  border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.12);
+  color:var(--green);border-radius:10px;padding:9px 12px;
+  font-size:13.5px;font-weight:700;transition:background .14s,border-color .14s
+}
+.subpage-link-btn:hover{background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.75)}
+
+/* 右端ホバー／クリックで出るモードドロワー */
+.edge-trigger{position:fixed;right:0;top:0;width:18px;height:100vh;height:100dvh;z-index:35;background:transparent}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:39;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+.teacher-drawer{position:fixed;z-index:40;right:0;top:0;height:100vh;height:100dvh;width:min(var(--drawer-w),calc(100vw - 36px));padding:14px;overflow-y:auto;background:#111827;border-left:1px solid var(--line);box-shadow:-18px 0 45px rgba(0,0,0,.38);transform:translateX(105%);transition:transform .26s cubic-bezier(.22,1,.36,1)}
+.teacher-drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:3px 2px 8px}
+.drawer-head strong{font-size:16px}
+.drawer-close{border:1px solid var(--line);background:#273449;color:white;border-radius:9px;padding:7px 11px;font-size:13px}
+.left-drawer .panel{margin-bottom:0;padding:14px}
+.left-drawer .settings h2{font-size:17px;margin-bottom:12px}
+
+.panel{background:rgba(31,41,55,.94);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid var(--line);background:#111827;color:var(--text);outline:none}
+.wheel-area{display:flex;justify-content:center;align-items:center;padding:10px 0 12px;min-height:min(38vh,280px)}
+
+/* 全モード角丸の長方形に統一 */
+.timer-ring{
+  width:100%;
+  height:min(34vh,260px);
+  min-height:200px;
+  max-width:100%;
+  max-height:260px;
+  border-radius:30px;
+  padding:10px;
+  background:rgba(255,255,255,.08);
+  transition:border-radius .24s ease,padding .24s ease;
+  position:relative;
+  box-shadow:0 20px 50px rgba(0,0,0,.35)
+}
+.ring-svg{
+  position:absolute;
+  left:0;
+  top:0;
+  pointer-events:none;
+  z-index:2;
+  overflow:hidden;
+  display:block
+}
+.ring-path{
+  fill:none;
+  stroke:var(--accent);
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+.wheel{
+  width:100%;
+  height:100%;
+  border-radius:22px;
+  background:radial-gradient(circle at 50% 35%,#475569,#1e293b 70%);
+  border:3px solid rgba(255,255,255,.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px 32px;
+  position:relative;
+  overflow:hidden;
+  z-index:1;
+  cursor:pointer;
+  transition:border-radius .24s ease,padding .24s ease,border-color .15s ease
+}
+.wheel:hover{
+  border-color:rgba(250,204,21,.35)
+}
+.wheel::before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px dashed rgba(255,255,255,.14);
+  border-radius:16px;
+  pointer-events:none;
+  transition:border-radius .24s ease,inset .24s ease
+}
+
+.main-char{font-size:clamp(88px,15vw,156px);font-weight:800;line-height:1.06;z-index:1;letter-spacing:.03em;white-space:nowrap;transition:transform .18s ease,font-size .18s ease}
+.main-char.mode-banner{font-size:clamp(34px,5.2vw,56px);letter-spacing:.04em;white-space:pre-line;line-height:1.25}
+.main-char.len-2{font-size:clamp(76px,12.5vw,126px)}
+.main-char.len-3{font-size:clamp(64px,10.5vw,104px)}
+.main-char.len-4{font-size:clamp(52px,8.5vw,84px)}
+.main-char.len-5{font-size:clamp(44px,7vw,68px)}
+.main-char.len-6{font-size:clamp(36px,5.8vw,56px)}
+
+/* 枠内の答え（アルファベット・読み方） */
+.in-wheel-answer{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  margin-top:8px;
+  z-index:1;
+  animation:inPop .18s ease-out
+}
+.in-wheel-answer.visible{display:flex}
+@keyframes inPop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.in-romaji{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:clamp(26px,4vw,44px);
+  font-weight:800;
+  color:var(--accent);
+  letter-spacing:.05em;
+  line-height:1.15
+}
+.in-romaji.hidden{display:none}
+.in-extra{
+  font-size:clamp(14px,1.9vw,19px);
+  font-weight:600;
+  color:#e2e8f0;
+  line-height:1.3
+}
+.wheel.has-answer .main-char:not(.mode-banner){transform:translateY(-4px)}
+.wheel.has-answer .main-char:not(.mode-banner):not(.len-2):not(.len-3):not(.len-4):not(.len-5):not(.len-6){font-size:clamp(72px,12vw,120px)}
+.wheel.has-answer .main-char.len-2{font-size:clamp(62px,10.5vw,100px)}
+.wheel.has-answer .main-char.len-3{font-size:clamp(52px,8.5vw,84px)}
+.wheel.has-answer .main-char.len-4{font-size:clamp(44px,7vw,68px)}
+.wheel.has-answer .main-char.len-5{font-size:clamp(36px,5.8vw,56px)}
+.wheel.has-answer .main-char.len-6{font-size:clamp(30px,4.8vw,46px)}
+
+.status{color:var(--muted);font-size:14px;min-height:16px;text-align:center}
+
+/* ボタンサイズを揃える（スタート / 一時停止 / リセット） */
+.actions{display:grid;grid-template-columns:repeat(3,minmax(120px,180px));gap:14px;justify-content:center;margin:10px auto 6px;max-width:560px}
+.btn{width:100%;height:50px;padding:0 14px;border-radius:12px;font-weight:750;font-size:15px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,filter .12s,background .15s,border-color .15s,color .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{border:0;background:var(--accent);color:#1f2937}
+.btn-pause{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
+.btn-pause.active{background:rgba(251,146,60,.18);border-color:rgba(251,146,60,.65);color:var(--accent2)}
+.btn-quiet{background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--line)}
+
+/* 下部カードエリア（かな単語3つ） */
+.example-box{
+  display:none;
+  margin-top:20px;
+  padding:18px 22px;
+  border-radius:18px;
+  background:rgba(17,24,39,.78);
+  border:1px solid var(--line)
+}
+.example-box.visible{display:block}
+.example-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+  flex-wrap:wrap
+}
+.example-title{
+  font-size:18px;
+  font-weight:800;
+  color:var(--accent)
+}
+.example-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap
+}
+.example-reveal-btn{
+  border:1px solid rgba(250,204,21,.55);
+  background:rgba(250,204,21,.16);
+  color:var(--accent);
+  border-radius:10px;
+  padding:8px 16px;
+  font-size:15px;
+  font-weight:800
+}
+.example-reveal-btn.next-step{
+  border-color:rgba(96,165,250,.65);
+  background:rgba(59,130,246,.2);
+  color:#93c5fd
+}
+.example-reveal-btn.shown{
+  border-color:rgba(52,211,153,.55);
+  background:rgba(52,211,153,.16);
+  color:var(--green)
+}
+.example-reset-btn{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.05);
+  color:var(--muted);
+  border-radius:10px;
+  padding:8px 12px;
+  font-size:13.5px;
+  font-weight:700
+}
+.example-reset-btn:hover{
+  color:var(--text);
+  background:rgba(255,255,255,.1)
+}
+.example-list{
+  display:grid;
+  gap:12px
+}
+.example-item{
+  padding:16px 20px;
+  border-radius:14px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  font-size:clamp(20px,2.4vw,26px);
+  font-weight:700;
+  line-height:1.65;
+  letter-spacing:.02em;
+  animation:inPop .18s ease-out
+}
+.kana-word-answer{
+  margin-left:10px;
+  font-size:clamp(16px,1.9vw,21px);
+  font-weight:700;
+  color:var(--green)
+}
+
+/* 1月〜12月・1日〜31日 練習一覧表 */
+.date-ref-box{
+  display:none;
+  margin-top:20px;
+  padding:18px 20px;
+  border-radius:18px;
+  background:rgba(17,24,39,.82);
+  border:1px solid var(--line)
+}
+.date-ref-box.visible{display:block}
+.date-ref-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+  flex-wrap:wrap
+}
+.date-ref-title{
+  font-size:17px;
+  font-weight:800;
+  color:var(--accent)
+}
+.date-ref-tabs{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap
+}
+.date-tab-btn{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  border-radius:10px;
+  padding:7px 14px;
+  font-size:13.5px;
+  font-weight:700;
+  transition:.15s
+}
+.date-tab-btn:hover{background:rgba(255,255,255,.1)}
+.date-tab-btn.active{
+  border-color:rgba(250,204,21,.65);
+  background:rgba(250,204,21,.18);
+  color:var(--accent)
+}
+.date-tab-btn.hide-reading-btn.active{
+  border-color:rgba(251,146,60,.7);
+  background:rgba(251,146,60,.2);
+  color:var(--accent2)
+}
+.date-ref-legend{
+  font-size:12.5px;
+  color:var(--muted);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap
+}
+.legend-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:var(--accent2);
+  font-weight:700
+}
+.date-table-wrap{
+  overflow-x:auto;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.18)
+}
+.date-grid-table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+  background:rgba(31,41,55,.65)
+}
+.date-grid-table td{
+  border:1px solid rgba(255,255,255,.18);
+  padding:12px 6px;
+  text-align:center;
+  vertical-align:middle;
+  transition:background .15s
+}
+.date-grid-table td:not(.empty-cell){
+  cursor:pointer
+}
+.date-grid-table td:not(.empty-cell):hover{
+  background:rgba(250,204,21,.12)
+}
+.date-grid-table td.special-cell{
+  background:rgba(251,146,60,.11)
+}
+.date-grid-table td.empty-cell{
+  background:rgba(17,24,39,.4)
+}
+.dt-kanji{
+  font-size:18px;
+  font-weight:800;
+  color:var(--text);
+  line-height:1.25
+}
+.dt-kana{
+  font-size:15px;
+  font-weight:700;
+  color:var(--green);
+  margin-top:4px;
+  line-height:1.25
+}
+.special-cell .dt-kana{
+  color:var(--accent2);
+  font-weight:800
+}
+.dt-romaji{
+  font-size:11.5px;
+  color:var(--muted);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  margin-top:2px
+}
+.dt-hidden-mask{
+  margin-top:5px;
+  padding:4px 6px;
+  border-radius:7px;
+  background:rgba(255,255,255,.07);
+  color:var(--accent);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.08em
+}
+
+.settings-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.settings-head h2{margin:0!important}
+.bulk-btn{border:1px solid var(--line);background:#273449;color:var(--accent);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;transition:.15s}
+.bulk-btn:hover{filter:brightness(1.12)}
+.bulk-btn.all-off{color:#cbd5e1}
+.settings h2{font-size:18px;margin:0 0 14px}
+.setting-group{padding:10px 0;border-bottom:1px solid var(--line)}
+.setting-group:last-child{border-bottom:0}
+.setting-title{font-size:13px;color:var(--muted);margin-bottom:9px}
+.toggle-list{display:grid;gap:10px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.switch{appearance:none;width:44px;height:25px;border-radius:99px;background:#475569;position:relative;outline:none;cursor:pointer;transition:.2s;flex:none}
+.switch::after{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
+.switch:checked{background:#d4a900}
+.switch:checked::after{transform:translateX(19px)}
+
+/* スマホ（縦画面・幅768px以下）専用調整 */
+@media(max-width:768px){
+  body{padding:10px 8px 24px;align-items:flex-start}
+  .app{width:100%}
+  .app>.panel{padding:14px 14px 18px;border-radius:20px}
+  .mobile-top-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-bottom:8px
+  }
+  .mobile-chip{
+    padding:7px 12px;font-size:12.5px;min-height:36px;max-width:74%;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+  }
+  .mobile-chip .current-mode-badge{overflow:hidden;text-overflow:ellipsis}
+  .wheel-area{padding:6px 0 8px;min-height:auto}
+
+  /* スマホも全モード角丸長方形 */
+  .timer-ring{
+    width:100%;
+    height:min(28vh,220px);
+    min-height:176px;
+    max-height:220px;
+    border-radius:24px;
+    padding:8px
+  }
+  .wheel{
+    border-radius:18px;
+    padding:14px 16px
+  }
+  .wheel::before{
+    inset:8px;
+    border-radius:12px
+  }
+  .main-char{font-size:clamp(64px,18vw,104px)}
+  .main-char.mode-banner{font-size:clamp(26px,6.8vw,40px)}
+  .main-char.len-2{font-size:clamp(54px,14.5vw,86px)}
+  .main-char.len-3{font-size:clamp(46px,12vw,72px)}
+  .main-char.len-4{font-size:clamp(38px,10vw,58px)}
+  .main-char.len-5{font-size:clamp(32px,8.2vw,48px)}
+  .main-char.len-6{font-size:clamp(28px,7vw,40px)}
+
+  /* スマホ枠内答えサイズ */
+  .in-wheel-answer{margin-top:4px;gap:2px}
+  .in-romaji{font-size:clamp(18px,5.2vw,26px)}
+  .in-extra{font-size:12px}
+  .wheel.has-answer .main-char:not(.mode-banner):not(.len-2):not(.len-3):not(.len-4):not(.len-5):not(.len-6){font-size:clamp(52px,14.5vw,84px)}
+  .wheel.has-answer .main-char.len-2{font-size:clamp(46px,12.5vw,72px)}
+  .wheel.has-answer .main-char.len-3{font-size:clamp(40px,10.5vw,58px)}
+  .wheel.has-answer .main-char.len-4{font-size:clamp(33px,8.5vw,46px)}
+  .wheel.has-answer .main-char.len-5{font-size:clamp(28px,7vw,38px)}
+  .wheel.has-answer .main-char.len-6{font-size:clamp(24px,5.8vw,32px)}
+
+  /* スマホ3ボタンは押しやすさ優先 */
+  .status{min-height:14px;font-size:12.5px}
+  .actions{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;margin:6px auto 0;max-width:100%
+  }
+  .btn{height:46px;font-size:13px;padding:0 6px;border-radius:12px}
+
+  .example-box{padding:14px}
+  .example-title{font-size:16px}
+  .example-reveal-btn{font-size:13.5px;padding:6px 12px}
+  .example-reset-btn{font-size:12.5px;padding:6px 10px}
+  .example-item{padding:12px 14px;font-size:18px;line-height:1.6}
+  .kana-word-answer{display:block;margin-left:0;margin-top:4px;font-size:14.5px}
+
+  .date-ref-box{padding:14px 12px}
+  .date-grid-table{min-width:500px}
+  .date-grid-table td{padding:9px 4px}
+  .dt-kanji{font-size:15px}
+  .dt-kana{font-size:13.5px}
+  .dt-romaji{font-size:10.5px}
+
+  .left-drawer,.teacher-drawer{padding:12px;width:min(320px,calc(100vw - 24px))}
+}
+</style>
+</head>
+<body>
+<!-- 左端＝設定ドロワー、右端＝出題モードドロワー -->
+<div class="left-edge-trigger" id="leftEdgeTrigger" aria-hidden="true"></div>
+<div class="edge-trigger" id="edgeTrigger" aria-hidden="true"></div>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<aside class="left-drawer" id="leftDrawer" aria-label="設定メニュー" aria-hidden="true">
+  <div class="drawer-head"><strong>設定</strong><button class="drawer-close" id="leftDrawerClose" type="button">閉じる ✕</button></div>
+  <section class="panel settings">
+    <div class="settings-head">
+      <h2>表示・音・時間の設定</h2>
+      <button class="bulk-btn" id="bulkToggleBtn" type="button">すべてON</button>
+    </div>
+    <div class="setting-group">
+      <div class="setting-title">制限時間</div>
+      <div class="field">
+        <select id="duration" aria-label="制限時間">
+          <option value="5" selected>5秒</option>
+          <option value="10">10秒</option>
+          <option value="15">15秒</option>
+          <option value="20">20秒</option>
+          <option value="0">時間制限なし</option>
+        </select>
+      </div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-title">補助表示</div>
+      <div class="toggle-list">
+        <label class="toggle">ローマ字を表示する<input class="switch" type="checkbox" id="showRomaji"></label>
+        <label class="toggle">英語を表示する<input class="switch" type="checkbox" id="showEnglish"></label>
+        <label class="toggle">中国語（繁体字）を表示する<input class="switch" type="checkbox" id="showChinese"></label>
+      </div>
+    </div>
+  </section>
+</aside>
+
+<main class="app">
+  <section class="panel" id="mainPanel">
+    <div class="mobile-top-bar">
+      <button class="mobile-chip" id="mobileSettingsBtn" type="button">設定</button>
+      <button class="mobile-chip" id="mobileModeBtn" type="button">
+        <span>モード:</span>
+        <span class="current-mode-badge" id="mobileModeLabel">ひらがな</span>
+      </button>
+    </div>
+
+    <div class="wheel-area word-mode" id="wheelArea">
+      <div class="timer-ring" id="timerRing">
+        <svg class="ring-svg" id="ringSvg" aria-hidden="true">
+          <path class="ring-path" id="ringPath" d=""></path>
+        </svg>
+        <div class="wheel" id="wheelBox" title="クリック／タップで答えの表示・非表示を切り替え">
+          <div class="main-char mode-banner" id="mainChar">ひらがな</div>
+          <div class="in-wheel-answer" id="inWheelAnswer">
+            <div class="in-romaji" id="inRomaji"></div>
+            <div class="in-extra" id="inExtra"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="startBtn">▶ スタート</button>
+      <button class="btn btn-pause" id="pauseBtn" type="button">❚❚ 一時停止</button>
+      <button class="btn btn-quiet" id="resetBtn">リセット</button>
+    </div>
+
+    <section class="example-box" id="exampleBox" aria-label="練習カード">
+      <div class="example-head">
+        <div class="example-title" id="exampleBoxTitle">ことばの例（1/3）</div>
+        <div class="example-controls">
+          <button class="example-reveal-btn" id="exampleRevealBtn" type="button">答えを見る</button>
+          <button class="example-reset-btn" id="exampleResetBtn" type="button">1問目から</button>
+        </div>
+      </div>
+      <div class="example-list" id="exampleList"></div>
+    </section>
+
+    <!-- 1月〜12月・1日〜31日 練習用一覧表 -->
+    <section class="date-ref-box" id="dateRefBox" aria-label="月・日の読み方一覧表">
+      <div class="date-ref-head">
+        <div class="date-ref-title">読み方一覧表（練習用）</div>
+        <div class="date-ref-tabs">
+          <button class="date-tab-btn active" id="tabMonthsBtn" type="button">1月〜12月</button>
+          <button class="date-tab-btn" id="tabDaysBtn" type="button">1日〜31日</button>
+          <button class="date-tab-btn hide-reading-btn" id="toggleReadingBtn" type="button">読み方を隠す</button>
+          <button class="date-tab-btn" id="toggleDateTableBtn" type="button">表を隠す</button>
+        </div>
+      </div>
+      <div id="dateTableBodyWrap">
+        <div class="date-ref-legend">
+          <span>上段：漢字 ／ 下段：ひらがな・ローマ字（隠したマスはタップで確認）</span>
+          <span class="legend-badge">■ オレンジ色のマス＝特別な読み方</span>
+        </div>
+        <div class="date-table-wrap" id="dateTableContainer"></div>
+      </div>
+    </section>
+  </section>
+
+  <aside class="teacher-drawer" id="teacherDrawer" aria-label="出題モードメニュー" aria-hidden="true">
+    <div class="drawer-head"><strong>出題モード</strong><button class="drawer-close" id="drawerClose" type="button">閉じる ✕</button></div>
+    <div class="search-box">
+      <input class="search-input" id="modeSearchInput" type="search" placeholder="ことば・文字・数字を検索..." aria-label="ことば・文字・数字を検索" autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <div id="modeMenuContainer"></div>
+  </aside>
+</main>
+
+<script>
+const SUBPAGES = [
+  {
+    beforeGroup: "文法・単語ページ",
+    label: "JLPT N5 ページを開く",
+    href: "./n5.html"
+  },
+  {
+    beforeGroup: "文法・単語ページ",
+    label: "形容詞ページを開く",
+    href: "./adjective.html"
+  },
+  {
+    beforeGroup: "文法・単語ページ",
+    label: "動詞ページを開く",
+    href: "./verb.html"
+  },
+  {
+    beforeGroup: "文法・単語ページ",
+    label: "敬語（3パターン）ページを開く",
+    href: "./keigo.html"
+  },
+  {
+    beforeGroup: "文法・単語ページ",
+    label: "受身・使役・使役受身ページを開く",
+    href: "./voice.html"
+  }
+];
+
+const modeSections = [
+  {
+    label: "ひらがな",
+    items: [
+      { value: "hiragana", text: "ひらがな" },
+      { value: "yoon", text: "拗音" },
+      { value: "sokuon", text: "促音" },
+      { value: "hiragana_choon", text: "長音" },
+      { value: "hiragana_random", text: "ランダム" }
+    ]
+  },
+  {
+    label: "カタカナ",
+    items: [
+      { value: "katakana", text: "カタカナ" },
+      { value: "katakana_yoon", text: "拗音" },
+      { value: "katakana_sokuon", text: "促音" },
+      { value: "katakana_choon", text: "長音" },
+      { value: "katakana_random", text: "ランダム" }
+    ]
+  },
+  {
+    label: "数字（0〜9万）",
+    items: [
+      { value: "num_1", text: "1刻み（0〜9）" },
+      { value: "num_10", text: "10刻み（0〜90）" },
+      { value: "num_100", text: "100刻み（0〜900）" },
+      { value: "num_1000", text: "1000刻み（0〜9000）" },
+      { value: "num_10000", text: "1万刻み（0〜90000）" }
     ]
   },
   {
