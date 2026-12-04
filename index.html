@@ -305,6 +305,123 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
   color:var(--green)
 }
 
+/* 1月〜12月・1日〜31日 練習一覧表 */
+.date-ref-box{
+  display:none;
+  margin-top:20px;
+  padding:18px 20px;
+  border-radius:18px;
+  background:rgba(17,24,39,.82);
+  border:1px solid var(--line)
+}
+.date-ref-box.visible{display:block}
+.date-ref-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+  flex-wrap:wrap
+}
+.date-ref-title{
+  font-size:17px;
+  font-weight:800;
+  color:var(--accent)
+}
+.date-ref-tabs{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap
+}
+.date-tab-btn{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  border-radius:10px;
+  padding:7px 14px;
+  font-size:13.5px;
+  font-weight:700;
+  transition:.15s
+}
+.date-tab-btn:hover{background:rgba(255,255,255,.1)}
+.date-tab-btn.active{
+  border-color:rgba(250,204,21,.65);
+  background:rgba(250,204,21,.18);
+  color:var(--accent)
+}
+.date-ref-legend{
+  font-size:12.5px;
+  color:var(--muted);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap
+}
+.legend-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:var(--accent2);
+  font-weight:700
+}
+.date-table-wrap{
+  overflow-x:auto;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.18)
+}
+.date-grid-table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+  background:rgba(31,41,55,.65)
+}
+.date-grid-table td{
+  border:1px solid rgba(255,255,255,.18);
+  padding:10px 6px;
+  text-align:center;
+  vertical-align:middle;
+  transition:background .15s
+}
+.date-grid-table td:not(.empty-cell):hover{
+  background:rgba(250,204,21,.1)
+}
+.date-grid-table td.special-cell{
+  background:rgba(251,146,60,.11)
+}
+.date-grid-table td.empty-cell{
+  background:rgba(17,24,39,.4)
+}
+.dt-kanji{
+  font-size:17px;
+  font-weight:800;
+  color:var(--text);
+  line-height:1.25
+}
+.dt-kana{
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--green);
+  margin-top:3px;
+  line-height:1.25
+}
+.special-cell .dt-kana{
+  color:var(--accent2);
+  font-weight:800
+}
+.dt-romaji{
+  font-size:11.5px;
+  color:var(--muted);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  margin-top:1px
+}
+.dt-zh{
+  font-size:12.5px;
+  color:#cbd5e1;
+  margin-top:3px
+}
+
 .settings-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .settings-head h2{margin:0!important}
 .bulk-btn{border:1px solid var(--line);background:#273449;color:var(--accent);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;transition:.15s}
@@ -387,6 +504,15 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
   .example-reset-btn{font-size:12.5px;padding:6px 10px}
   .example-item{padding:12px 14px;font-size:18px;line-height:1.6}
   .kana-word-answer{display:block;margin-left:0;margin-top:4px;font-size:14.5px}
+
+  .date-ref-box{padding:14px 12px}
+  .date-grid-table{min-width:520px}
+  .date-grid-table td{padding:8px 4px}
+  .dt-kanji{font-size:15px}
+  .dt-kana{font-size:13px}
+  .dt-romaji{font-size:10.5px}
+  .dt-zh{font-size:11.5px}
+
   .left-drawer,.teacher-drawer{padding:12px;width:min(320px,calc(100vw - 24px))}
 }
 </style>
@@ -468,6 +594,25 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
       </div>
       <div class="example-list" id="exampleList"></div>
     </section>
+
+    <!-- 1月〜12月・1日〜31日 練習用一覧表 -->
+    <section class="date-ref-box" id="dateRefBox" aria-label="月・日の読み方一覧表">
+      <div class="date-ref-head">
+        <div class="date-ref-title">読み方一覧表（練習用）</div>
+        <div class="date-ref-tabs">
+          <button class="date-tab-btn active" id="tabMonthsBtn" type="button">1月〜12月</button>
+          <button class="date-tab-btn" id="tabDaysBtn" type="button">1日〜31日</button>
+          <button class="date-tab-btn" id="toggleDateTableBtn" type="button">表を隠す</button>
+        </div>
+      </div>
+      <div id="dateTableBodyWrap">
+        <div class="date-ref-legend">
+          <span>上段：漢字 ／ 中段：ひらがな・ローマ字 ／ 下段：繁体字</span>
+          <span class="legend-badge">■ オレンジ色のマス＝特別な読み方</span>
+        </div>
+        <div class="date-table-wrap" id="dateTableContainer"></div>
+      </div>
+    </section>
   </section>
 
   <aside class="teacher-drawer" id="teacherDrawer" aria-label="出題モードメニュー" aria-hidden="true">
@@ -541,9 +686,67 @@ const modeSections = [
     ]
   },
   {
+    label: "日付・月（1月〜12月・1日〜31日）",
+    items: [
+      { value: "date_months", text: "月（1月〜12月）" },
+      { value: "date_days", text: "日（1日〜31日）" },
+      { value: "date_combo", text: "月＋日（ランダム）" }
+    ]
+  },
+  {
     label: "文法・単語ページ",
     items: []
   }
+];
+
+/* 1月〜12月・1日〜31日マスターデータ */
+const MONTH_ITEMS = [
+  { kanji: "1月", kana: "いちがつ", romaji: "ichigatsu", en: "January", zh: "1月", special: false },
+  { kanji: "2月", kana: "にがつ", romaji: "nigatsu", en: "February", zh: "2月", special: false },
+  { kanji: "3月", kana: "さんがつ", romaji: "sangatsu", en: "March", zh: "3月", special: false },
+  { kanji: "4月", kana: "しがつ", romaji: "shigatsu", en: "April", zh: "4月", special: true },
+  { kanji: "5月", kana: "ごがつ", romaji: "gogatsu", en: "May", zh: "5月", special: false },
+  { kanji: "6月", kana: "ろくがつ", romaji: "rokugatsu", en: "June", zh: "6月", special: false },
+  { kanji: "7月", kana: "しちがつ", romaji: "shichigatsu", en: "July", zh: "7月", special: true },
+  { kanji: "8月", kana: "はちがつ", romaji: "hachigatsu", en: "August", zh: "8月", special: false },
+  { kanji: "9月", kana: "くがつ", romaji: "kugatsu", en: "September", zh: "9月", special: true },
+  { kanji: "10月", kana: "じゅうがつ", romaji: "jūgatsu", en: "October", zh: "10月", special: false },
+  { kanji: "11月", kana: "じゅういちがつ", romaji: "jūichigatsu", en: "November", zh: "11月", special: false },
+  { kanji: "12月", kana: "じゅうにがつ", romaji: "jūnigatsu", en: "December", zh: "12月", special: false }
+];
+
+const DAY_ITEMS = [
+  { kanji: "1日", kana: "ついたち", romaji: "tsuitachi", en: "1st", zh: "1號", special: true },
+  { kanji: "2日", kana: "ふつか", romaji: "futsuka", en: "2nd", zh: "2號", special: true },
+  { kanji: "3日", kana: "みっか", romaji: "mikka", en: "3rd", zh: "3號", special: true },
+  { kanji: "4日", kana: "よっか", romaji: "yokka", en: "4th", zh: "4號", special: true },
+  { kanji: "5日", kana: "いつか", romaji: "itsuka", en: "5th", zh: "5號", special: true },
+  { kanji: "6日", kana: "むいか", romaji: "muika", en: "6th", zh: "6號", special: true },
+  { kanji: "7日", kana: "なのか", romaji: "nanoka", en: "7th", zh: "7號", special: true },
+  { kanji: "8日", kana: "ようか", romaji: "yōka", en: "8th", zh: "8號", special: true },
+  { kanji: "9日", kana: "ここのか", romaji: "kokonoka", en: "9th", zh: "9號", special: true },
+  { kanji: "10日", kana: "とおか", romaji: "tōka", en: "10th", zh: "10號", special: true },
+  { kanji: "11日", kana: "じゅういちにち", romaji: "jūichinichi", en: "11th", zh: "11號", special: false },
+  { kanji: "12日", kana: "じゅうににち", romaji: "jūninichi", en: "12th", zh: "12號", special: false },
+  { kanji: "13日", kana: "じゅうさんにち", romaji: "jūsannichi", en: "13th", zh: "13號", special: false },
+  { kanji: "14日", kana: "じゅうよっか", romaji: "jūyokka", en: "14th", zh: "14號", special: true },
+  { kanji: "15日", kana: "じゅうごにち", romaji: "jūgonichi", en: "15th", zh: "15號", special: false },
+  { kanji: "16日", kana: "じゅうろくにち", romaji: "jūrokunichi", en: "16th", zh: "16號", special: false },
+  { kanji: "17日", kana: "じゅうしちにち", romaji: "jūshichinichi", en: "17th", zh: "17號", special: false },
+  { kanji: "18日", kana: "じゅうはちにち", romaji: "jūhachinichi", en: "18th", zh: "18號", special: false },
+  { kanji: "19日", kana: "じゅうくにち", romaji: "jūkunichi", en: "19th", zh: "19號", special: false },
+  { kanji: "20日", kana: "はつか", romaji: "hatsuka", en: "20th", zh: "20號", special: true },
+  { kanji: "21日", kana: "にじゅういちにち", romaji: "nijūichinichi", en: "21st", zh: "21號", special: false },
+  { kanji: "22日", kana: "にじゅうににち", romaji: "nijūninichi", en: "22nd", zh: "22號", special: false },
+  { kanji: "23日", kana: "にじゅうさんにち", romaji: "nijūsannichi", en: "23rd", zh: "23號", special: false },
+  { kanji: "24日", kana: "にじゅうよっか", romaji: "nijūyokka", en: "24th", zh: "24號", special: true },
+  { kanji: "25日", kana: "にじゅうごにち", romaji: "nijūgonichi", en: "25th", zh: "25號", special: false },
+  { kanji: "26日", kana: "にじゅうろくにち", romaji: "nijūrokunichi", en: "26th", zh: "26號", special: false },
+  { kanji: "27日", kana: "にじゅうしちにち", romaji: "nijūshichinichi", en: "27th", zh: "27號", special: false },
+  { kanji: "28日", kana: "にじゅうはちにち", romaji: "nijūhachinichi", en: "28th", zh: "28號", special: false },
+  { kanji: "29日", kana: "にじゅうくにち", romaji: "nijūkunichi", en: "29th", zh: "29號", special: false },
+  { kanji: "30日", kana: "さんじゅうにち", romaji: "sanjūnichi", en: "30th", zh: "30號", special: false },
+  { kanji: "31日", kana: "さんじゅういちにち", romaji: "sanjūichinichi", en: "31st", zh: "31號", special: false }
 ];
 
 /* ひらがな・カタカナ単語ヘルパー: [単語, 読み／意味] */
@@ -694,7 +897,7 @@ const KANA_WORDS = {
   "ユ": [["ユニフォーム","yunifōmu / uniform"],["ユーザー","yūzā / user"],["ユニット","yunitto / unit"]],
   "ヨ": [["ヨーグルト","yōguruto / yogurt"],["ヨーロッパ","Yōroppa / Europe"],["ヨット","yotto / yacht"]],
   "ラ": [["ラーメン","rāmen / ramen"],["ラジオ","rajio / radio"],["ランチ","ranchi / lunch"]],
-  "リ": [["リスト","risuto / list"],["リーダー","r īdā / leader"],["リビング","ribingu / living room"]],
+  "リ": [["リスト","risuto / list"],["リーダー","rīdā / leader"],["リビング","ribingu / living room"]],
   "ル": [["ルール","rūru / rule"],["ルーツ","rūtsu / roots"],["ルビー","rubī / ruby"]],
   "レ": [["レモン","remon / lemon"],["レッスン","ressun / lesson"],["レポート","repōto / report"]],
   "ロ": [["ロボット","robotto / robot"],["ロケット","roketto / rocket"],["ローション","rōshon / lotion"]],
@@ -862,6 +1065,37 @@ const data = {
 data.hiragana_random = [...data.yoon, ...data.sokuon, ...data.hiragana_choon];
 data.katakana_random = [...data.katakana_yoon, ...data.katakana_sokuon, ...data.katakana_choon];
 
+/* 日付・月モード用データの生成 */
+data.date_months = MONTH_ITEMS.map(m => [
+  m.kanji,
+  `${m.kana} (${m.romaji})`,
+  m.en,
+  m.zh
+]);
+
+data.date_days = DAY_ITEMS.map(d => [
+  d.kanji,
+  `${d.kana} (${d.romaji})`,
+  d.en,
+  d.zh
+]);
+
+function makeDateCombos(){
+  const list = [];
+  for(const m of MONTH_ITEMS){
+    for(const d of DAY_ITEMS){
+      list.push([
+        `${m.kanji}${d.kanji}`,
+        `${m.kana} ${d.kana} (${m.romaji} ${d.romaji})`,
+        `${m.en} ${d.en}`,
+        `${m.zh}${d.zh}`
+      ]);
+    }
+  }
+  return list;
+}
+data.date_combo = makeDateCombos();
+
 /* 数字（0〜9万）の読み方生成 */
 const DIGIT_ROMAJI = ["zero","ichi","ni","san","yon","go","roku","nana","hachi","kyū"];
 
@@ -928,6 +1162,10 @@ let pathLength = 0;
 let modeDrawerLocked = false, closeModeTimer = null;
 let settingsDrawerLocked = false, closeSettingsTimer = null;
 
+/* 日付一覧表のタブ状態 */
+let activeDateTab = "months";
+let dateTableVisible = true;
+
 function syncActionButtons(){
   const startBtn = $("startBtn");
   const pauseBtn = $("pauseBtn");
@@ -960,6 +1198,10 @@ function isKanaMode(mode = currentMode){
     mode === "katakana_choon" ||
     mode === "katakana_random"
   );
+}
+
+function isDateMode(mode = currentMode){
+  return mode.startsWith("date_");
 }
 
 function getModeLabel(modeVal){
@@ -998,6 +1240,8 @@ function buildModeMenu(){
       btn.textContent = item.text;
       btn.addEventListener("click", () => {
         currentMode = item.value;
+        if(currentMode === "date_days") activeDateTab = "days";
+        else if(currentMode === "date_months") activeDateTab = "months";
         updateActiveModeButton();
         reset();
         setModeDrawerState(false, false);
@@ -1054,6 +1298,7 @@ function renderSearchResults(query){
         });
       }
 
+      if(item.value === "date_combo") continue;
       const entries = data[item.value] || [];
       for(const entry of entries){
         const hay = `${entry[0] || ""} ${entry[1] || ""} ${entry[2] || ""} ${entry[3] || ""}`.toLowerCase();
@@ -1099,6 +1344,8 @@ function renderSearchResults(query){
       btn.innerHTML = `<span class="search-result-main">${m.label}</span><span class="search-result-sub">モード · ${m.sub}</span>`;
       btn.addEventListener("click", () => {
         currentMode = m.modeValue;
+        if(currentMode === "date_days") activeDateTab = "days";
+        else if(currentMode === "date_months") activeDateTab = "months";
         updateActiveModeButton();
         reset();
         box.classList.remove("open");
@@ -1117,6 +1364,8 @@ function renderSearchResults(query){
         timerInterval = null;
         syncActionButtons();
         currentMode = m.modeValue;
+        if(currentMode === "date_days") activeDateTab = "days";
+        else if(currentMode === "date_months") activeDateTab = "months";
         updateActiveModeButton();
         setStatus("");
         progress(0);
@@ -1236,6 +1485,7 @@ function showModeIntro(){
   applyCharScale(label, true);
   renderAnswer();
   renderExamples();
+  renderDateReferenceTable();
 }
 function setCurrent(item){
   isModeIntro = false;
@@ -1245,6 +1495,7 @@ function setCurrent(item){
   applyCharScale(item[0], false);
   renderAnswer();
   renderExamples();
+  renderDateReferenceTable();
 }
 function isNumberMode(){
   return currentMode.startsWith("num_");
@@ -1269,7 +1520,7 @@ function renderExamples(){
   const listEl = $("exampleList");
   const btn = $("exampleRevealBtn");
 
-  if(isModeIntro || isNumberMode()){
+  if(isModeIntro || isNumberMode() || isDateMode()){
     box.classList.remove("visible");
     listEl.innerHTML = "";
     return;
@@ -1310,6 +1561,55 @@ function renderExamples(){
 
   box.classList.remove("visible");
   listEl.innerHTML = "";
+}
+
+function renderDateReferenceTable(){
+  const box = $("dateRefBox");
+  if(!isDateMode()){
+    box.classList.remove("visible");
+    return;
+  }
+
+  box.classList.add("visible");
+  $("tabMonthsBtn").classList.toggle("active", activeDateTab === "months");
+  $("tabDaysBtn").classList.toggle("active", activeDateTab === "days");
+  $("toggleDateTableBtn").textContent = dateTableVisible ? "表を隠す" : "表を表示";
+  $("dateTableBodyWrap").style.display = dateTableVisible ? "" : "none";
+
+  if(!dateTableVisible) return;
+
+  const container = $("dateTableContainer");
+  const items = activeDateTab === "months" ? MONTH_ITEMS : DAY_ITEMS;
+  const cols = activeDateTab === "months" ? 4 : 5;
+  const rows = Math.ceil(items.length / cols);
+
+  const table = document.createElement("table");
+  table.className = "date-grid-table";
+
+  for(let r = 0; r < rows; r++){
+    const tr = document.createElement("tr");
+    for(let c = 0; c < cols; c++){
+      const idx = r * cols + c;
+      const td = document.createElement("td");
+      if(idx < items.length){
+        const it = items[idx];
+        if(it.special) td.classList.add("special-cell");
+        td.innerHTML = `
+          <div class="dt-kanji">${it.kanji}</div>
+          <div class="dt-kana">${it.kana}</div>
+          <div class="dt-romaji">${it.romaji}</div>
+          <div class="dt-zh">${it.zh}</div>
+        `;
+      }else{
+        td.classList.add("empty-cell");
+      }
+      tr.appendChild(td);
+    }
+    table.appendChild(tr);
+  }
+
+  container.innerHTML = "";
+  container.appendChild(table);
 }
 
 function handleExampleStepAction(){
@@ -1519,6 +1819,22 @@ $("exampleResetBtn").addEventListener("click", () => {
   resetExampleSteps();
   renderExamples();
 });
+
+$("tabMonthsBtn").addEventListener("click", () => {
+  activeDateTab = "months";
+  dateTableVisible = true;
+  renderDateReferenceTable();
+});
+$("tabDaysBtn").addEventListener("click", () => {
+  activeDateTab = "days";
+  dateTableVisible = true;
+  renderDateReferenceTable();
+});
+$("toggleDateTableBtn").addEventListener("click", () => {
+  dateTableVisible = !dateTableVisible;
+  renderDateReferenceTable();
+});
+
 $("modeSearchInput").addEventListener("input", e => renderSearchResults(e.target.value));
 toggleIds.forEach(id => $(id).addEventListener("change", renderAnswer));
 $("bulkToggleBtn").addEventListener("click", () => {
