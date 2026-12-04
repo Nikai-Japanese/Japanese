@@ -20,14 +20,11 @@ header{display:none}
 .app{width:min(960px,100%);margin:0 auto;display:block}
 .app>.panel{width:100%;padding:22px 28px}
 
-/* 四角（.wheel）左下角の丸い「←」矢印ボタン */
-.wheel-back-btn{
-  position:absolute;
-  left:18px;
-  bottom:18px;
-  z-index:3;
+/* スタートボタン左横の丸い「←」矢印ボタン */
+.back-circle-btn{
   width:var(--action-h);
   height:var(--action-h);
+  flex:none;
   border-radius:999px;
   display:inline-flex;
   align-items:center;
@@ -37,17 +34,16 @@ header{display:none}
   font-weight:800;
   line-height:1;
   color:var(--green);
-  background:rgba(17,24,39,.72);
+  background:rgba(255,255,255,.04);
   border:1.5px solid rgba(52,211,153,.55);
-  box-shadow:0 6px 16px rgba(0,0,0,.3);
   transition:background .14s,border-color .14s,transform .12s,color .14s
 }
-.wheel-back-btn:hover{
-  background:rgba(52,211,153,.22);
+.back-circle-btn:hover{
+  background:rgba(52,211,153,.18);
   border-color:rgba(52,211,153,.85);
   color:#a7f3d0
 }
-.wheel-back-btn:active{transform:scale(.95)}
+.back-circle-btn:active{transform:scale(.95)}
 
 /* スマホ用クイックバー（PCでは非表示） */
 .mobile-top-bar{display:none}
@@ -231,29 +227,29 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 
 .status{color:var(--muted);font-size:14px;min-height:16px;text-align:center}
 
-/* ボタン行：上の四角（.wheel）と同じ横幅に揃える */
+/* ボタン行：左端に丸い「←」＋元の3ボタン配置 */
 .actions{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
   gap:16px;
-  width:100%;
   margin:10px auto 6px
 }
 .btn{
-  width:100%;
-  height:var(--action-h);
-  padding:0 14px;
+  border:0;
   border-radius:12px;
+  padding:13px 22px;
+  min-height:var(--action-h);
   font-weight:750;
   font-size:15px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  white-space:nowrap;
   transition:transform .12s,filter .12s,background .15s,border-color .15s,color .15s
 }
 .btn:active{transform:scale(.97)}
-.btn-primary{border:0;background:var(--accent);color:#1f2937}
+.btn-primary{background:var(--accent);color:#1f2937}
 .btn-pause{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
 .btn-pause.active{background:rgba(251,146,60,.18);border-color:rgba(251,146,60,.65);color:var(--accent2)}
 .btn-quiet{background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--line)}
@@ -483,7 +479,7 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 
 /* スマホ（縦画面・幅768px以下）専用調整 */
 @media(max-width:768px){
-  :root{--action-h:46px}
+  :root{--action-h:42px}
   body{padding:10px 8px 24px;align-items:flex-start}
   .app{width:100%}
   .app>.panel{padding:14px 14px 18px;border-radius:20px}
@@ -515,11 +511,6 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
     inset:8px;
     border-radius:12px
   }
-  .wheel-back-btn{
-    left:14px;
-    bottom:14px;
-    font-size:18px
-  }
   .main-char{font-size:clamp(64px,18vw,104px)}
   .main-char.mode-banner{font-size:clamp(26px,6.8vw,40px)}
   .main-char.len-2{font-size:clamp(54px,14.5vw,86px)}
@@ -539,13 +530,11 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
   .wheel.has-answer .main-char.len-5{font-size:clamp(28px,7vw,38px)}
   .wheel.has-answer .main-char.len-6{font-size:clamp(24px,5.8vw,32px)}
 
-  /* スマホ3ボタンは押しやすさ優先・四角の幅に合わせる */
+  /* スマホボタン行は1行に収める */
   .status{min-height:14px;font-size:12.5px}
-  .actions{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:8px;margin:6px auto 0;width:100%
-  }
-  .btn{height:var(--action-h);font-size:13px;padding:0 6px;border-radius:12px}
+  .actions{flex-wrap:nowrap;gap:8px;margin:6px auto 0;max-width:100%}
+  .back-circle-btn{font-size:17px}
+  .btn{padding:10px 10px;font-size:12.5px;border-radius:11px}
 
   .cross-matrix-box{padding:14px 10px}
   .cross-layout{
@@ -619,7 +608,6 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
           <path class="ring-path" id="ringPath" d=""></path>
         </svg>
         <div class="wheel" id="wheelBox" title="クリック／タップで答えの表示・非表示を切り替え">
-          <a class="wheel-back-btn" id="wheelBackBtn" href="./index.html" aria-label="メインページに戻る" title="メインページに戻る">←</a>
           <div class="main-char mode-banner" id="mainChar">名詞</div>
           <div class="in-wheel-answer" id="inWheelAnswer">
             <div class="in-romaji" id="inRomaji"></div>
@@ -630,6 +618,7 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
     </div>
     <div class="status" id="status" aria-live="polite"></div>
     <div class="actions">
+      <a class="back-circle-btn" href="./index.html" aria-label="メインページに戻る" title="メインページに戻る">←</a>
       <button class="btn btn-primary" id="startBtn">▶ スタート</button>
       <button class="btn btn-pause" id="pauseBtn" type="button">❚❚ 一時停止</button>
       <button class="btn btn-quiet" id="resetBtn">リセット</button>
@@ -1565,9 +1554,6 @@ function reset(){
 }
 
 $("wheelBox").addEventListener("click", toggleHints);
-$("wheelBackBtn").addEventListener("click", e => {
-  e.stopPropagation();
-});
 $("startBtn").addEventListener("click", start);
 $("pauseBtn").addEventListener("click", pauseOrResume);
 $("resetBtn").addEventListener("click", reset);
