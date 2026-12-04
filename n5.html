@@ -20,6 +20,28 @@ header{display:none}
 .app{width:min(960px,100%);margin:0 auto;display:block}
 .app>.panel{width:100%;padding:22px 28px}
 
+/* メインページへ戻るボタン（PC・スマホ共通） */
+.top-nav-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:12px;flex-wrap:wrap
+}
+.back-home-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  text-decoration:none;
+  border:1px solid rgba(52,211,153,.45);
+  background:rgba(52,211,153,.12);
+  color:var(--green);
+  border-radius:999px;
+  padding:7px 14px;
+  font-size:13px;font-weight:700;
+  transition:background .15s,border-color .15s,transform .12s
+}
+.back-home-btn:hover{
+  background:rgba(52,211,153,.22);
+  border-color:rgba(52,211,153,.75)
+}
+.back-home-btn:active{transform:scale(.97)}
+
 /* スマホ用クイックバー（PCでは非表示） */
 .mobile-top-bar{display:none}
 .mobile-chip{
@@ -439,12 +461,16 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
   body{padding:10px 8px 24px;align-items:flex-start}
   .app{width:100%}
   .app>.panel{padding:14px 14px 18px;border-radius:20px}
+  .top-nav-row{display:none}
   .mobile-top-bar{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-    margin-bottom:8px
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    margin-bottom:8px;flex-wrap:wrap
+  }
+  .mobile-top-bar .back-home-btn{
+    padding:6px 11px;font-size:12px;min-height:36px
   }
   .mobile-chip{
-    padding:7px 12px;font-size:12.5px;min-height:36px;max-width:74%;
+    padding:7px 11px;font-size:12px;min-height:36px;max-width:46%;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap
   }
   .mobile-chip .current-mode-badge{overflow:hidden;text-overflow:ellipsis}
@@ -552,7 +578,12 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 
 <main class="app">
   <section class="panel" id="mainPanel">
+    <div class="top-nav-row">
+      <a class="back-home-btn" href="./index.html">← メインページに戻る</a>
+    </div>
+
     <div class="mobile-top-bar">
+      <a class="back-home-btn" href="./index.html">← 戻る</a>
       <button class="mobile-chip" id="mobileSettingsBtn" type="button">設定</button>
       <button class="mobile-chip" id="mobileModeBtn" type="button">
         <span>モード:</span>
