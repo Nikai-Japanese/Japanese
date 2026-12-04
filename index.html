@@ -480,9 +480,29 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 <script>
 const SUBPAGES = [
   {
-    beforeGroup: "JLPT N5",
-    label: "N5専用ページを開く",
+    beforeGroup: "文法・単語ページ",
+    label: "JLPT N5 ページを開く",
     href: "./n5.html"
+  },
+  {
+    beforeGroup: "文法・単語ページ",
+    label: "形容詞ページを開く",
+    href: "./adjective.html"
+  },
+  {
+    beforeGroup: "文法・単語ページ",
+    label: "動詞ページを開く",
+    href: "./verb.html"
+  },
+  {
+    beforeGroup: "文法・単語ページ",
+    label: "敬語（3パターン）ページを開く",
+    href: "./keigo.html"
+  },
+  {
+    beforeGroup: "文法・単語ページ",
+    label: "受身・使役・使役受身ページを開く",
+    href: "./voice.html"
   }
 ];
 
@@ -518,7 +538,7 @@ const modeSections = [
     ]
   },
   {
-    label: "JLPT N5",
+    label: "文法・単語ページ",
     items: []
   }
 ];
@@ -1008,6 +1028,17 @@ function renderSearchResults(query){
   const modeMatches = [];
   const wordMatches = [];
 
+  for(const sp of SUBPAGES){
+    if(`${sp.label} ${sp.beforeGroup}`.toLowerCase().includes(q)){
+      modeMatches.push({
+        type: "subpage",
+        label: sp.label,
+        href: sp.href,
+        sub: sp.beforeGroup
+      });
+    }
+  }
+
   for(const sec of modeSections){
     for(const item of sec.items){
       const modeHay = `${sec.label} ${item.text}`.toLowerCase();
@@ -1048,6 +1079,15 @@ function renderSearchResults(query){
   }
 
   combined.forEach(m => {
+    if(m.type === "subpage"){
+      const link = document.createElement("a");
+      link.className = "search-result-item";
+      link.href = m.href;
+      link.innerHTML = `<span class="search-result-main">${m.label}</span><span class="search-result-sub">ページ ↗</span>`;
+      box.appendChild(link);
+      return;
+    }
+
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "search-result-item";
