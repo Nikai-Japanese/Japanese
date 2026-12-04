@@ -9,10 +9,10 @@
   --bg:#111827;--panel:#1f2937;--panel2:#273449;--text:#f9fafb;
   --muted:#aab6c8;--accent:#facc15;--accent2:#fb923c;--green:#34d399;
   --line:rgba(255,255,255,.12);--shadow:0 18px 45px rgba(0,0,0,.28);
-  --drawer-w:340px
+  --drawer-w:340px;--action-h:50px
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-button:focus,button:focus-visible,select:focus,select:focus-visible,input:focus,input:focus-visible{outline:none;box-shadow:none}
+button:focus,button:focus-visible,select:focus,select:focus-visible,input:focus,input:focus-visible,a:focus,a:focus-visible{outline:none;box-shadow:none}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 16px 36px;background:radial-gradient(circle at 50% 45%,#334155 0,#111827 62%);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
 button,select,input{font:inherit}
 button{cursor:pointer}
@@ -20,27 +20,34 @@ header{display:none}
 .app{width:min(960px,100%);margin:0 auto;display:block}
 .app>.panel{width:100%;padding:22px 28px}
 
-/* メインページへ戻るボタン（PC・スマホ共通） */
-.top-nav-row{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-bottom:12px;flex-wrap:wrap
-}
-.back-home-btn{
-  display:inline-flex;align-items:center;gap:6px;
-  text-decoration:none;
-  border:1px solid rgba(52,211,153,.45);
-  background:rgba(52,211,153,.12);
-  color:var(--green);
+/* 四角（.wheel）左下角の丸い「←」矢印ボタン */
+.wheel-back-btn{
+  position:absolute;
+  left:18px;
+  bottom:18px;
+  z-index:3;
+  width:var(--action-h);
+  height:var(--action-h);
   border-radius:999px;
-  padding:7px 14px;
-  font-size:13px;font-weight:700;
-  transition:background .15s,border-color .15s,transform .12s
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  font-size:20px;
+  font-weight:800;
+  line-height:1;
+  color:var(--green);
+  background:rgba(17,24,39,.72);
+  border:1.5px solid rgba(52,211,153,.55);
+  box-shadow:0 6px 16px rgba(0,0,0,.3);
+  transition:background .14s,border-color .14s,transform .12s,color .14s
 }
-.back-home-btn:hover{
+.wheel-back-btn:hover{
   background:rgba(52,211,153,.22);
-  border-color:rgba(52,211,153,.75)
+  border-color:rgba(52,211,153,.85);
+  color:#a7f3d0
 }
-.back-home-btn:active{transform:scale(.97)}
+.wheel-back-btn:active{transform:scale(.95)}
 
 /* スマホ用クイックバー（PCでは非表示） */
 .mobile-top-bar{display:none}
@@ -117,7 +124,7 @@ header{display:none}
 
 .panel{background:rgba(31,41,55,.94);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
 select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid var(--line);background:#111827;color:var(--text);outline:none}
-.wheel-area{display:flex;justify-content:center;align-items:center;padding:10px 0 12px;min-height:min(38vh,280px)}
+.wheel-area{display:flex;justify-content:center;align-items:center;padding:6px 0 10px;min-height:min(38vh,280px)}
 
 /* 全モード角丸の長方形に統一 */
 .timer-ring{
@@ -224,9 +231,27 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 
 .status{color:var(--muted);font-size:14px;min-height:16px;text-align:center}
 
-/* ボタンサイズを揃える（スタート / 一時停止 / リセット） */
-.actions{display:grid;grid-template-columns:repeat(3,minmax(120px,180px));gap:14px;justify-content:center;margin:10px auto 6px;max-width:560px}
-.btn{width:100%;height:50px;padding:0 14px;border-radius:12px;font-weight:750;font-size:15px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,filter .12s,background .15s,border-color .15s,color .15s}
+/* ボタン行：上の四角（.wheel）と同じ横幅に揃える */
+.actions{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  width:100%;
+  margin:10px auto 6px
+}
+.btn{
+  width:100%;
+  height:var(--action-h);
+  padding:0 14px;
+  border-radius:12px;
+  font-weight:750;
+  font-size:15px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+  transition:transform .12s,filter .12s,background .15s,border-color .15s,color .15s
+}
 .btn:active{transform:scale(.97)}
 .btn-primary{border:0;background:var(--accent);color:#1f2937}
 .btn-pause{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
@@ -458,19 +483,16 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 
 /* スマホ（縦画面・幅768px以下）専用調整 */
 @media(max-width:768px){
+  :root{--action-h:46px}
   body{padding:10px 8px 24px;align-items:flex-start}
   .app{width:100%}
   .app>.panel{padding:14px 14px 18px;border-radius:20px}
-  .top-nav-row{display:none}
   .mobile-top-bar{
-    display:flex;align-items:center;justify-content:space-between;gap:6px;
-    margin-bottom:8px;flex-wrap:wrap
-  }
-  .mobile-top-bar .back-home-btn{
-    padding:6px 11px;font-size:12px;min-height:36px
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-bottom:8px
   }
   .mobile-chip{
-    padding:7px 11px;font-size:12px;min-height:36px;max-width:46%;
+    padding:7px 12px;font-size:12.5px;min-height:36px;max-width:74%;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap
   }
   .mobile-chip .current-mode-badge{overflow:hidden;text-overflow:ellipsis}
@@ -493,6 +515,11 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
     inset:8px;
     border-radius:12px
   }
+  .wheel-back-btn{
+    left:14px;
+    bottom:14px;
+    font-size:18px
+  }
   .main-char{font-size:clamp(64px,18vw,104px)}
   .main-char.mode-banner{font-size:clamp(26px,6.8vw,40px)}
   .main-char.len-2{font-size:clamp(54px,14.5vw,86px)}
@@ -512,13 +539,13 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
   .wheel.has-answer .main-char.len-5{font-size:clamp(28px,7vw,38px)}
   .wheel.has-answer .main-char.len-6{font-size:clamp(24px,5.8vw,32px)}
 
-  /* スマホ3ボタンは押しやすさ優先 */
+  /* スマホ3ボタンは押しやすさ優先・四角の幅に合わせる */
   .status{min-height:14px;font-size:12.5px}
   .actions{
     grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:8px;margin:6px auto 0;max-width:100%
+    gap:8px;margin:6px auto 0;width:100%
   }
-  .btn{height:46px;font-size:13px;padding:0 6px;border-radius:12px}
+  .btn{height:var(--action-h);font-size:13px;padding:0 6px;border-radius:12px}
 
   .cross-matrix-box{padding:14px 10px}
   .cross-layout{
@@ -578,12 +605,7 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 
 <main class="app">
   <section class="panel" id="mainPanel">
-    <div class="top-nav-row">
-      <a class="back-home-btn" href="./index.html">← メインページに戻る</a>
-    </div>
-
     <div class="mobile-top-bar">
-      <a class="back-home-btn" href="./index.html">← 戻る</a>
       <button class="mobile-chip" id="mobileSettingsBtn" type="button">設定</button>
       <button class="mobile-chip" id="mobileModeBtn" type="button">
         <span>モード:</span>
@@ -597,6 +619,7 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
           <path class="ring-path" id="ringPath" d=""></path>
         </svg>
         <div class="wheel" id="wheelBox" title="クリック／タップで答えの表示・非表示を切り替え">
+          <a class="wheel-back-btn" id="wheelBackBtn" href="./index.html" aria-label="メインページに戻る" title="メインページに戻る">←</a>
           <div class="main-char mode-banner" id="mainChar">名詞</div>
           <div class="in-wheel-answer" id="inWheelAnswer">
             <div class="in-romaji" id="inRomaji"></div>
@@ -1542,6 +1565,9 @@ function reset(){
 }
 
 $("wheelBox").addEventListener("click", toggleHints);
+$("wheelBackBtn").addEventListener("click", e => {
+  e.stopPropagation();
+});
 $("startBtn").addEventListener("click", start);
 $("pauseBtn").addEventListener("click", pauseOrResume);
 $("resetBtn").addEventListener("click", reset);
