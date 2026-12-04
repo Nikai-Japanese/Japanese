@@ -20,11 +20,11 @@ header{display:none}
 .app{width:min(960px,100%);margin:0 auto;display:block}
 .app>.panel{width:100%;padding:22px 28px}
 
-/* スタートボタン左横の丸い「←」矢印ボタン */
+/* 一番左（長方形左端の真下）に置く丸い「←」矢印ボタン */
 .back-circle-btn{
   width:var(--action-h);
   height:var(--action-h);
-  flex:none;
+  flex:0 0 var(--action-h);
   border-radius:999px;
   display:inline-flex;
   align-items:center;
@@ -227,25 +227,28 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 
 .status{color:var(--muted);font-size:14px;min-height:16px;text-align:center}
 
-/* ボタン行：左端に丸い「←」＋元の3ボタン配置 */
+/* ボタン行：一番左に丸い「←」、その隣に通常サイズのスタート・一時停止・リセット */
 .actions{
   display:flex;
   flex-wrap:wrap;
-  justify-content:center;
+  justify-content:flex-start;
   align-items:center;
   gap:16px;
+  width:100%;
   margin:10px auto 6px
 }
 .btn{
+  flex:0 0 auto;
   border:0;
   border-radius:12px;
-  padding:13px 22px;
+  padding:13px 26px;
   min-height:var(--action-h);
   font-weight:750;
   font-size:15px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
+  white-space:nowrap;
   transition:transform .12s,filter .12s,background .15s,border-color .15s,color .15s
 }
 .btn:active{transform:scale(.97)}
@@ -534,7 +537,7 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
   .status{min-height:14px;font-size:12.5px}
   .actions{flex-wrap:nowrap;gap:8px;margin:6px auto 0;max-width:100%}
   .back-circle-btn{font-size:17px}
-  .btn{padding:10px 10px;font-size:12.5px;border-radius:11px}
+  .btn{padding:10px 12px;font-size:12.5px;border-radius:11px}
 
   .cross-matrix-box{padding:14px 10px}
   .cross-layout{
