@@ -814,10 +814,10 @@ const modeSections = [
     label: "数字（0〜9万）",
     items: [
       { value: "num_1", text: "1刻み（0〜9）" },
-      { value: "num_10", text: "10刻み（0〜90）" },
-      { value: "num_100", text: "100刻み（0〜900）" },
-      { value: "num_1000", text: "1000刻み（0〜9000）" },
-      { value: "num_10000", text: "1万刻み（0〜90000）" },
+      { value: "num_10", text: "10刻み（10〜90）" },
+      { value: "num_100", text: "100刻み（100〜900）" },
+      { value: "num_1000", text: "1000刻み（1000〜9000）" },
+      { value: "num_10000", text: "1万刻み（10000〜90000）" },
       { value: "num_random_10000", text: "ランダム（1〜10000）" }
     ]
   },
@@ -1351,9 +1351,10 @@ function numberToRomaji(n){
   return parts.join(" ");
 }
 
-function makeStepNumbers(step){
+function makeStepNumbers(step, includeZero = false){
   const list = [];
-  for(let v = 0; v <= step * 9; v += step){
+  const startVal = includeZero ? 0 : step;
+  for(let v = startVal; v <= step * 9; v += step){
     list.push([String(v), numberToRomaji(v), "", ""]);
   }
   return list;
@@ -1367,7 +1368,7 @@ function makeRangeNumbers(min, max){
   return list;
 }
 
-data.num_1 = makeStepNumbers(1);
+data.num_1 = makeStepNumbers(1, true);
 data.num_10 = makeStepNumbers(10);
 data.num_100 = makeStepNumbers(100);
 data.num_1000 = makeStepNumbers(1000);
