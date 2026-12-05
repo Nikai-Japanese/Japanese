@@ -610,11 +610,11 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
       <div class="setting-title">制限時間</div>
       <div class="field">
         <select id="duration" aria-label="制限時間">
-          <option value="5" selected>5秒</option>
+          <option value="0" selected>時間制限なし</option>
+          <option value="5">5秒</option>
           <option value="10">10秒</option>
           <option value="15">15秒</option>
           <option value="20">20秒</option>
-          <option value="0">時間制限なし</option>
         </select>
       </div>
     </div>
@@ -1325,7 +1325,7 @@ let current = data.hiragana[0], running = false, paused = false, revealed = fals
 let visibleCount = 1;
 let currentStepAnswered = false;
 let showExampleBox = false;
-let timerInterval = null, startAt = 0, durationMs = 5000, elapsedBeforePause = 0, currentProgress = 0;
+let timerInterval = null, startAt = 0, durationMs = 0, elapsedBeforePause = 0, currentProgress = 0;
 let pathLength = 0;
 let modeDrawerLocked = false, closeModeTimer = null;
 let settingsDrawerLocked = false, closeSettingsTimer = null;
