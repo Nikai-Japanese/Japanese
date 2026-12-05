@@ -818,7 +818,7 @@ const modeSections = [
       { value: "num_100", text: "100刻み（100〜900）" },
       { value: "num_1000", text: "1000刻み（1000〜9000）" },
       { value: "num_10000", text: "1万刻み（10000〜90000）" },
-      { value: "num_random_10000", text: "ランダム（1〜10000）" }
+      { value: "num_random_10000", text: "ランダム（0〜10000）" }
     ]
   },
   {
@@ -1373,7 +1373,7 @@ data.num_10 = makeStepNumbers(10);
 data.num_100 = makeStepNumbers(100);
 data.num_1000 = makeStepNumbers(1000);
 data.num_10000 = makeStepNumbers(10000);
-data.num_random_10000 = makeRangeNumbers(1, 10000);
+data.num_random_10000 = makeRangeNumbers(0, 10000);
 
 const $ = id => document.getElementById(id);
 const hintIds = ["showRomaji","showEnglish","showChinese"];
