@@ -2101,7 +2101,7 @@ function renderAnswer(){
   $("wheelBox").classList.remove("is-intro");
 
   const numMode = isNumberMode();
-  const romajiVisible = $("showRomaji").checked || revealed;
+  const romajiVisible = $("showRomaji").checked || revealed || paused;
   const romajiText = current[1] || "";
   const extras = [];
   if(!numMode && revealed){
@@ -2166,6 +2166,7 @@ function start(){
     running = true;
     syncActionButtons();
     setStatus("");
+    renderAnswer();
     durationMs = Number($("duration").value) * 1000;
     runTimerInterval();
     return;
@@ -2230,6 +2231,7 @@ function pauseOrResume(){
     running = true;
     syncActionButtons();
     setStatus("");
+    renderAnswer();
     runTimerInterval();
   }
 }
