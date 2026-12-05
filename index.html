@@ -23,14 +23,47 @@ header{display:none}
 .app{width:min(960px,100%);margin:0 auto;display:block}
 .app>.panel{width:100%;padding:22px 28px}
 
-/* スマホ用クイックバー（PCでは非表示） */
-.mobile-top-bar{display:none}
-.mobile-chip{
-  display:inline-flex;align-items:center;gap:6px;
-  border:1px solid var(--line);background:rgba(17,24,39,.85);color:var(--text);
-  border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700
+/* 左右端のクイックボタン（PC・スマホ共通） */
+.mobile-top-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  position:fixed;top:14px;left:0;right:0;z-index:36;
+  pointer-events:none
 }
-.mobile-chip .current-mode-badge{color:var(--accent);font-weight:700}
+.mobile-chip{
+  pointer-events:auto;
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:40px;white-space:nowrap;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(17,24,39,.88);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:var(--text);
+  font-size:13.5px;font-weight:700;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+  transition:transform .12s,background .15s,border-color .15s
+}
+.mobile-chip:hover{background:rgba(31,41,55,.95);border-color:rgba(255,255,255,.32)}
+.mobile-chip:active{transform:scale(.96)}
+.mobile-chip svg{flex-shrink:0;opacity:.9}
+.mobile-chip .current-mode-badge{
+  color:var(--accent);font-weight:800;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+#mobileSettingsBtn{
+  border-left:none;
+  border-radius:0 999px 999px 0;
+  padding:8px 16px 8px 13px
+}
+#mobileModeBtn{
+  border-right:none;
+  border-radius:999px 0 0 999px;
+  padding:8px 13px 8px 16px;
+  max-width:64vw;
+  border-color:rgba(250,204,21,.35)
+}
+@media(max-width:1260px){
+  body{padding-top:64px}
+}
 
 /* 左端ホバー／クリックで出る設定ドロワー */
 .left-edge-trigger{position:fixed;left:0;top:0;width:18px;height:100vh;height:100dvh;z-index:35;background:transparent}
@@ -514,18 +547,32 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 
 /* スマホ（縦画面・幅768px以下）専用調整 */
 @media(max-width:768px){
-  body{padding:10px 8px 24px;align-items:flex-start}
+  body{padding:56px 8px 24px;align-items:flex-start}
+  .left-edge-trigger,.edge-trigger{display:none}
   .app{width:100%}
   .app>.panel{padding:14px 14px 18px;border-radius:20px}
   .mobile-top-bar{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-    margin-bottom:8px
+    display:flex;align-items:center;justify-content:space-between;
+    position:fixed;top:10px;left:0;right:0;z-index:36;
+    pointer-events:none
   }
   .mobile-chip{
-    padding:7px 12px;font-size:12.5px;min-height:36px;max-width:74%;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+    pointer-events:auto;
+    min-height:38px;
+    white-space:nowrap
   }
-  .mobile-chip .current-mode-badge{overflow:hidden;text-overflow:ellipsis}
+  #mobileSettingsBtn{
+    border-left:none;
+    border-radius:0 999px 999px 0;
+    padding:7px 15px 7px 12px
+  }
+  #mobileModeBtn{
+    border-right:none;
+    border-radius:999px 0 0 999px;
+    padding:7px 12px 7px 15px;
+    max-width:64vw;
+    border-color:rgba(250,204,21,.35)
+  }
   .wheel-area{padding:6px 0 8px;min-height:auto}
 
   /* スマホも全モード角丸長方形 */
@@ -632,10 +679,20 @@ select{width:100%;padding:9px 34px 9px 12px;border-radius:11px;border:1px solid 
 <main class="app">
   <section class="panel" id="mainPanel">
     <div class="mobile-top-bar">
-      <button class="mobile-chip" id="mobileSettingsBtn" type="button">設定</button>
-      <button class="mobile-chip" id="mobileModeBtn" type="button">
-        <span>モード:</span>
+      <button class="mobile-chip" id="mobileSettingsBtn" type="button" aria-label="設定を開く">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .69.4 1.31 1.02 1.59.17.08.36.12.56.12H21a2 2 0 1 1 0 4h-.09c-.66 0-1.26.39-1.51 1z"></path>
+        </svg>
+        <span>設定</span>
+      </button>
+      <button class="mobile-chip" id="mobileModeBtn" type="button" aria-label="出題モードを開く">
         <span class="current-mode-badge" id="mobileModeLabel">ひらがな</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="8" y1="12" x2="20" y2="12"></line>
+          <line x1="12" y1="17" x2="20" y2="17"></line>
+        </svg>
       </button>
     </div>
 
